@@ -12,7 +12,7 @@ module.exports = {
       ? [
           {
             source: '/privacy',
-            destination: '/_not-found',   // or '/404'
+            destination: '/_not-found',
             permanent: false,
           },
           {

@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: TopicPageProps): Promise<Meta
 			type: 'website',
 		},
 		alternates: {
-			canonical: `/blog/topic/${topic.slug}`,
+			canonical: `/writing/topic/${topic.slug}`,
 		},
 	}
 }

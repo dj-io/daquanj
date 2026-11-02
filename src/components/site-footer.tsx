@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import {
 	CAREER_START_YEAR,
 	SOCIAL_LINKS,
+	WRITING_PATH,
 	YOE_GAP_YEARS,
 } from '@/lib/constants'
 import type { SocialLink } from '@/lib/types'
@@ -47,9 +48,11 @@ export function SiteFooter({
 	...motionProps
 }: SiteFooterProps) {
 	const pathname = usePathname()
-	const onBlog = pathname.startsWith('/blog')
-	const links = onBlog
-		? SOCIAL_LINKS.map((link) => (link.name === 'Blog' ? HOME_LINK : link))
+	const onWriting = pathname.startsWith(WRITING_PATH)
+	const links = onWriting
+		? SOCIAL_LINKS.map((link) =>
+				link.name === 'Writing' ? HOME_LINK : link,
+			)
 		: SOCIAL_LINKS
 
 	if (variant === 'fixed') {

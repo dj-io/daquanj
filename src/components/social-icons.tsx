@@ -8,6 +8,7 @@ import XformerlyTwitter from '@/app/svg/X'
 export const SOCIAL_ICON_MAP = {
 	X: XformerlyTwitter,
 	Blog,
+	Writing: Blog,
 	Home,
 	Medium,
 	GitHub,

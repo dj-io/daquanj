@@ -67,7 +67,7 @@ export function PostCard({ post, variant = 'tile' }: PostCardProps) {
 
 	return (
 		<Link
-			href={`/blog/${post.slug}`}
+			href={`/writing/${post.slug}`}
 			className={cn(
 				'group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card',
 				'transition-colors duration-300 hover:border-border',
@@ -104,12 +104,12 @@ export function PostCard({ post, variant = 'tile' }: PostCardProps) {
 				>
 					{post.description}
 				</p>
-				<p className="mt-auto flex items-center gap-2 pt-4 text-xs text-muted-foreground">
+				<div className="mt-auto flex items-center gap-2 pt-4 text-xs text-muted-foreground">
 					<AuthorAvatars ids={post.authors} avatarClassName="size-5 ring-1 ring-background" />
 					<span>
 						{authors.map((author) => author.name).join(', ')} · {post.readingTime} min read
 					</span>
-				</p>
+				</div>
 			</div>
 		</Link>
 	)

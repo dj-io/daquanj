@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { cache } from 'react'
 import matter from 'gray-matter'
+import { WRITING_PATH } from './constants'
 import {
 	coverFromFigures,
 	coverVisualFromFigures,
@@ -225,7 +226,7 @@ function readArticleFile(slug: string): BlogPost {
 	validateFigurePlaceholders(slug, placeholders, figures)
 	const figureIds = placeholders.map((placeholder) => placeholder.id)
 	const { wordCount, readingTime } = readingStats(content)
-	const canonicalUrl = `${blogOrigin()}/blog/${slug}`
+	const canonicalUrl = `${blogOrigin()}${WRITING_PATH}/${slug}`
 	const markdown = buildMarkdown(frontmatter, content, canonicalUrl)
 	const headings = extractHeadings(content)
 	const topic = topicFromTag(frontmatter.tag)

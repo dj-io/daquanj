@@ -1,6 +1,6 @@
 # Writing
 
-Posts live in `content/blog/<slug>/article.json`. Drop a folder, fill the document, it shows up on `/blog`.
+Posts live in `content/blog/<slug>/article.json`. Drop a folder, fill the document, it shows up on `/writing`.
 
 ## Add a post
 
@@ -28,7 +28,7 @@ Posts live in `content/blog/<slug>/article.json`. Drop a folder, fill the docume
 }
 ```
 
-The `markdown` field is the source of truth for the essay. YAML at the top is stripped before render. Reading time, headings, canonical URL, and `/blog/<slug>/article.json` + `/index.md` are derived on read.
+The `markdown` field is the source of truth for the essay. YAML at the top is stripped before render. Reading time, headings, canonical URL, and `/writing/<slug>/article.json` + `/index.md` are derived on read.
 
 `What's on this page` uses `##` / `###` headings. If a post has no headings, pull-quotes (`> …`) become the section list.
 
@@ -256,8 +256,8 @@ No other wiring. The markdown placeholder already accepts any catalog kind.
 
 ## Routes
 
-- `/blog` — lead card, then tiles, then filter + search once there are four posts
-- `/blog/topic/<research|building|notes>`
-- `/blog/<slug>`
-- `/blog/rss.xml`
-- `/blog/<slug>/article.json` and `/blog/<slug>/index.md`
+- `/writing` — lead card, then tiles, then filter + search once there are four posts
+- `/writing/topic/<research|building|notes>`
+- `/writing/<slug>`
+- `/writing/rss.xml`
+- `/writing/<slug>/article.json` and `/writing/<slug>/index.md`

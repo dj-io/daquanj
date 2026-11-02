@@ -35,7 +35,7 @@ export function PostList({
 								className="border-b border-border last:border-b-0"
 							>
 								<Link
-									href={`/blog/${post.slug}`}
+									href={`/writing/${post.slug}`}
 									className="group block px-5 py-6 transition-colors hover:bg-muted/40"
 								>
 									<p className="text-[13px] text-muted-foreground">
@@ -46,12 +46,12 @@ export function PostList({
 									<h2 className="mt-2 text-[1.15rem] font-semibold leading-snug tracking-tight text-foreground">
 										{post.title}
 									</h2>
-									<p className="mt-2 flex items-center gap-2 text-[13px] text-muted-foreground">
+									<div className="mt-2 flex items-center gap-2 text-[13px] text-muted-foreground">
 										<AuthorAvatars ids={post.authors} avatarClassName="size-5 ring-1 ring-background" />
 										<span>
 											{authors.map((author) => author.name).join(', ')} · {post.readingTime}m
 										</span>
-									</p>
+									</div>
 								</Link>
 							</li>
 						)

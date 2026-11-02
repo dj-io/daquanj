@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 		type: 'website',
 	},
 	alternates: {
-		canonical: '/blog',
+		canonical: '/writing',
 		types: {
-			'application/rss+xml': '/blog/rss.xml',
+			'application/rss+xml': '/writing/rss.xml',
 		},
 	},
 }

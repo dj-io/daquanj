@@ -1,12 +1,16 @@
 import type { ComponentType } from 'react'
 
+export type HeroRole = 'ai' | 'pe' | 'home'
+
+export type CopyLink = {
+	label: string
+	href: string
+}
+
 export interface Copy {
 	heading: string
 	body: string
-	bodyLink?: {
-		label: string
-		href: string
-	}
+	bodyLinks?: CopyLink[]
 	subline?: string
 }
 

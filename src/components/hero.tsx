@@ -8,11 +8,16 @@ import { HeroTitle } from './hero-title'
 import { HeroBody } from './hero-body'
 import { SiteFooter } from './site-footer'
 import { cn } from '@/lib/utils'
+import type { HeroRole } from '@/lib/types'
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useIntro } from './intro-provider'
 
-export function HeroSection () {
+interface HeroSectionProps {
+	role: HeroRole
+}
+
+export function HeroSection ({ role }: HeroSectionProps) {
 	const shouldReduceMotion = useReducedMotion()
 	const { completeIntro, isIntroComplete } = useIntro()
 	const [introComplete, setIntroComplete] = useState(false)
@@ -43,7 +48,7 @@ export function HeroSection () {
 			>
 				<div className="mx-auto max-w-5xl px-4 py-10 md:py-20 sm:px-6 lg:px-8 space-y-12">
 					<div className="flex flex-col items-center text-center justify-center">
-						<HeroTitle introComplete={introComplete} />
+						<HeroTitle introComplete={introComplete} role={role} />
 						<HeroBody introComplete={introComplete} />
 					</div>
 				</div>

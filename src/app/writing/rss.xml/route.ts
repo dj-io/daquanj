@@ -15,7 +15,7 @@ export function GET() {
 
 	const items = posts
 		.map((post) => {
-			const url = `${origin}/blog/${post.slug}`
+			const url = `${origin}/writing/${post.slug}`
 			return `
 		<item>
 			<title>${escapeXml(post.title)}</title>
@@ -32,8 +32,8 @@ export function GET() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Da'Quan Johnson — Writing</title>
-		<link>${origin}/blog</link>
-		<atom:link href="${origin}/blog/rss.xml" rel="self" type="application/rss+xml" />
+		<link>${origin}/writing</link>
+		<atom:link href="${origin}/writing/rss.xml" rel="self" type="application/rss+xml" />
 		<description>Field notes from applied AI, shipping software, and the work of thinking clearly.</description>
 		<language>en-us</language>
 		<lastBuildDate>${lastBuildDate}</lastBuildDate>

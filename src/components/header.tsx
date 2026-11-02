@@ -5,7 +5,11 @@ import { useTheme } from 'next-themes'
 import { Button } from './ui/button'
 import { ContactDialog } from './contact-dialog'
 import { captureEvent } from '@/lib/posthog'
-import { INTRO_FADE_DELAY, INTRO_FADE_DURATION } from '@/lib/constants'
+import {
+	INTRO_FADE_DELAY,
+	INTRO_FADE_DURATION,
+	WRITING_PATH,
+} from '@/lib/constants'
 import { cn } from '@/lib/utils'
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
@@ -15,7 +19,7 @@ export function Header() {
 	const pathname = usePathname()
 	const shouldReduceMotion = useReducedMotion()
 	const isHome = pathname === '/'
-	const isBlog = pathname.startsWith('/blog')
+	const isBlog = pathname.startsWith(WRITING_PATH)
 	const [released, setReleased] = useState(false)
 	const hidden = isBlog && released
 	const skipIntroDelay = Boolean(shouldReduceMotion) || !isHome

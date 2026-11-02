@@ -12,11 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			lastModified: latest,
 		},
 		{
-			url: `${origin}/blog`,
+			url: `${origin}/writing`,
 			lastModified: latest,
 		},
 		...posts.map((post) => ({
-			url: `${origin}/blog/${post.slug}`,
+			url: `${origin}/writing/${post.slug}`,
 			lastModified: toUtcDate(post.date),
 		})),
 		...Object.values(BLOG_TOPICS).flatMap((topic) => {
@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			if (!newest) return []
 			return [
 				{
-					url: `${origin}/blog/topic/${topic.slug}`,
+					url: `${origin}/writing/topic/${topic.slug}`,
 					lastModified: toUtcDate(newest.date),
 				},
 			]

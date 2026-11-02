@@ -25,7 +25,7 @@ type ArticlePageProps = {
 
 function articleJsonLd(post: BlogPost) {
 	const origin = blogOrigin()
-	const url = `${origin}/blog/${post.slug}`
+	const url = `${origin}/writing/${post.slug}`
 	const image = post.image
 		? post.image.startsWith('http')
 			? post.image
@@ -90,10 +90,10 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 			images: post.image ? [post.image] : undefined,
 		},
 		alternates: {
-			canonical: `/blog/${post.slug}`,
+			canonical: `/writing/${post.slug}`,
 			types: {
-				'application/json': `/blog/${post.slug}/article.json`,
-				'text/markdown': `/blog/${post.slug}/index.md`,
+				'application/json': `/writing/${post.slug}/article.json`,
+				'text/markdown': `/writing/${post.slug}/index.md`,
 			},
 		},
 	}
@@ -122,7 +122,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
 				<p className="mt-10 text-sm text-muted-foreground">
 					<Link
-						href={`/blog/topic/${topic.slug}`}
+						href={`/writing/topic/${topic.slug}`}
 						className="transition-colors hover:text-foreground"
 					>
 						{topic.label}

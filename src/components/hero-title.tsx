@@ -1,45 +1,65 @@
 'use client'
 
 import { COPY, INTRO_FADE_DURATION } from '@/lib/constants'
-import type { Copy } from '@/lib/types'
+import type { Copy, HeroRole } from '@/lib/types'
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'motion/react'
 import { useIntro } from './intro-provider'
 
 function HeroCopyBody ({ copy }: { copy: Copy }) {
-	const { body, bodyLink } = copy
-	if (!bodyLink) return body
+	const { body, bodyLinks } = copy
+	if (!bodyLinks?.length) return body
 
-	const index = body.indexOf(bodyLink.label)
-	if (index === -1) return body
+	const hits = bodyLinks
+		.map((link) => ({
+			...link,
+			index: body.indexOf(link.label),
+		}))
+		.filter((link) => link.index !== -1)
+		.sort((a, b) => a.index - b.index)
 
-	return (
-		<>
-			{body.slice(0, index)}
+	if (!hits.length) return body
+
+	const nodes = []
+	let cursor = 0
+
+	for (const hit of hits) {
+		if (hit.index > cursor) {
+			nodes.push(body.slice(cursor, hit.index))
+		}
+
+		nodes.push(
 			<a
-				href={bodyLink.href}
+				key={hit.label}
+				href={hit.href}
 				target="_blank"
 				rel="noreferrer"
 				className="underline decoration-dashed decoration-current/70 underline-offset-[0.22em] transition-colors hover:text-grit hover:decoration-grit"
 			>
-				{bodyLink.label}
-			</a>
-			{body.slice(index + bodyLink.label.length)}
-		</>
-	)
+				{hit.label}
+			</a>,
+		)
+		cursor = hit.index + hit.label.length
+	}
+
+	if (cursor < body.length) nodes.push(body.slice(cursor))
+
+	return <>{nodes}</>
 }
 
 interface HeroTitleProps {
 	introComplete: boolean
+	role: HeroRole
 }
 
-export function HeroTitle ({ introComplete }: HeroTitleProps) {
+export function HeroTitle ({ introComplete, role }: HeroTitleProps) {
 	const shouldReduceMotion = useReducedMotion()
 	const { completeIntro } = useIntro()
 	const showContent = introComplete || shouldReduceMotion
+	const copy = COPY[role]
 
 	return (
-		<div className='z-10 flex flex-col gap-18 items-center text-center justify-center max-w-2xl'>
+		<div className='z-10 flex flex-col gap-18 items-center text-center justify-center max-w-3xl'>
 			<motion.div
 				layout
 				initial={false}
@@ -75,9 +95,9 @@ export function HeroTitle ({ introComplete }: HeroTitleProps) {
 				}}
 				className="text-2xl md:text-3xl text-grit leading-snug italic font-crimson"
 			>
-				{COPY?.[0]?.heading}{' '}
+				{copy.heading}{' '}
 				<span className="text-muted-foreground">
-					<HeroCopyBody copy={COPY[0]} />
+					<HeroCopyBody copy={copy} />
 				</span>
 			</motion.h1>
 		</div>
