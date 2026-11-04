@@ -32,7 +32,7 @@ export const COPY: Record<HeroRole, Copy> = {
 		bodyLinks: [GRIT_LINK, XCELERATE_LINK],
 	},
 	ai: {
-		heading: 'AI Engineer with experience taking AI products from idea to production. ',
+		heading: 'AI Engineer with experience taking AI-powered systems from idea to production. ',
 		body: 'I\'m currently working on Grit, an AI research agent built from the ground up with tool calling, and agentic retrieval. Previously I worked with customers to shape and ship Xcelerate, Waterfield\'s CCaaS product on Twilio Flex.',
 		bodyLinks: [GRIT_LINK, XCELERATE_LINK],
 	},
