@@ -34,7 +34,7 @@ export const BLOG_AUTHORS = {
 	'daquan-johnson': {
 		id: 'daquan-johnson',
 		name: "Da'Quan Johnson",
-		url: 'https://x.com/d16nx',
+		url: 'https://x.com/djdoesproduct',
 		initial: 'D',
 		image: '/images/gleam_crypto_punk.jpg',
 	},

@@ -71,8 +71,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
 	},
 	{
 		name: 'X',
-		url: 'https://x.com/@d16nx',
-		handle: '@D16NX',
+		url: 'https://x.com/djdoesproduct',
+		handle: '@DJDOESPRODUCT',
 	},
 ]
 

@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     title: "DaquanJ",
     description: "Life Long Learner",
     images: [`${siteUrl}/images/gleam_crypto_punk.jpg`],
-    creator: "@djxlabs",
+    creator: "@djdoesproduct",
   },
   alternates: {
     canonical: siteUrl,
