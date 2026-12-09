@@ -8,6 +8,7 @@ import {
 	TOPIC_FILTERS,
 	type TopicFilter,
 } from '@/writing/WritingIndex/Archive/TopicDropdown/topicFilters'
+import { WRITING_INDEX_COPY } from '@/writing/WritingIndex/writingIndexCopy'
 
 type TopicDropdownProps = {
 	active: TopicFilter
@@ -21,7 +22,7 @@ export function TopicDropdown({ active, onChange }: TopicDropdownProps) {
 
 	return (
 		<DropdownMenu>
-			<PillMenuTrigger aria-label='Filter writing by topic'>
+			<PillMenuTrigger aria-label={WRITING_INDEX_COPY.topicFilter}>
 				{current.label}
 			</PillMenuTrigger>
 			<PillMenuContent align='start' sideOffset={8}>

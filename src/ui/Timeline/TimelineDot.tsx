@@ -1,5 +1,5 @@
 import { cn } from '@/ui/cn'
-import { ON_TRACK } from '@/ui/Timeline/timelineStyles'
+import { ON_TRACK } from '@/ui/Timeline/onTrack'
 
 /** A moment on the track, too short to draw as a bar, at `at` percent. */
 export function TimelineDot({ at }: { at: number }) {

@@ -1,28 +1,16 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
-};
-
-const isProd = process.env.NODE_ENV === 'production'
-
-module.exports = {
-  async redirects() {
-    return isProd
-      ? [
-          {
-            source: '/privacy',
-            destination: '/_not-found',
-            permanent: false,
-          },
-          {
-            source: '/terms',
-            destination: '/_not-found',
-            permanent: false,
-          },
-        ]
-      : []
-  },
+	// Every page's metadata is static, so there's nothing to stream: put it
+	// in <head> for every client, not only the crawlers Next lists. Streamed
+	// metadata lands in <body>, where Lighthouse and some unfurlers miss it.
+	htmlLimitedBots: /.*/,
+	experimental: {
+		// The site's CSS is one small Tailwind file (about 13 KB gzipped).
+		// Inlined, a phone paints from the HTML alone instead of waiting a
+		// round trip for the stylesheet.
+		inlineCss: true,
+	},
 }
 
-export default nextConfig;
+export default nextConfig

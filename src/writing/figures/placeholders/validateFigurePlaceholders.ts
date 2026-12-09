@@ -1,4 +1,4 @@
-import type { BlogFigures } from '@/writing/figures/model/FigureRecord'
+import type { BlogFigures } from '@/writing/figures/model/BlogFigures'
 import { FIGURE_ID_PATTERN } from '@/writing/figures/model/figureIdPattern'
 import { isRenderableFigureKind } from '@/writing/figures/model/isRenderableFigureKind'
 import type { FigurePlaceholder } from '@/writing/figures/placeholders/FigurePlaceholder'

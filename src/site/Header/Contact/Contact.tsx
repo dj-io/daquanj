@@ -27,7 +27,7 @@ export function Contact() {
 		<>
 			<SwatchButton label={CONTACT_COPY.action} swatch='apollo' onClick={openDialog} />
 			{open && (
-				<Modal>
+				<Modal label={CONTACT_COPY.title} onClose={close}>
 					<ContactDialogHeader onClose={close} />
 					<ContactForm contact={contact} onCancel={close} />
 				</Modal>

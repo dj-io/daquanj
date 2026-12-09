@@ -8,7 +8,7 @@ import { Box } from '@/ui/primitives/Box'
 export function MediaCardArt({ children }: { children: ReactNode }) {
 	return (
 		<Box
-			className='absolute inset-0 overflow-hidden bg-[#090909] transition-transform duration-500 group-hover:scale-[1.03]'
+			className='absolute inset-0 overflow-hidden bg-artboard transition-transform duration-500 group-hover:scale-[1.03]'
 			aria-hidden
 		>
 			<Box className='absolute left-1/2 top-[48%] w-[118%] -translate-x-1/2 -translate-y-1/2'>

@@ -4,8 +4,8 @@ import { MediaCardFooter } from '@/ui/MediaCard/MediaCardFooter'
 import { MediaCardSummary } from '@/ui/MediaCard/MediaCardSummary'
 import { MediaCardTitle } from '@/ui/MediaCard/MediaCardTitle'
 import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
-import { PostAuthorLine } from '@/writing/WritingIndex/PostMeta/PostAuthorLine'
-import { PostDateTopic } from '@/writing/WritingIndex/PostMeta/PostDateTopic'
+import { PostAuthorLine } from '@/writing/WritingIndex/postMeta/PostAuthorLine'
+import { PostDateTopic } from '@/writing/WritingIndex/postMeta/PostDateTopic'
 import { PostCardCover } from '@/writing/WritingIndex/PostCard/PostCardCover'
 import {
 	POST_CARD_VARIANTS,

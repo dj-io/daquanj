@@ -1,7 +1,7 @@
 import { Button } from '@/ui/shadcn/button'
 import { Text } from '@/ui/primitives/Text'
 
-type SortButtonProps = {
+type DataTableSortButtonProps = {
 	label: string
 	/** How the table is sorted by this column, if it is. */
 	direction?: 'asc' | 'desc'
@@ -9,7 +9,7 @@ type SortButtonProps = {
 }
 
 /** A column heading that sorts the table, with an arrow for its order. */
-export function SortButton({ label, direction, onSort }: SortButtonProps) {
+export function DataTableSortButton({ label, direction, onSort }: DataTableSortButtonProps) {
 	const arrow = direction === 'asc' ? '↑' : direction === 'desc' ? '↓' : '↕'
 
 	return (

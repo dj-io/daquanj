@@ -1,11 +1,25 @@
+'use client'
+
+import dynamic from 'next/dynamic'
 import type { FigureRecord } from '@/writing/figures/model/FigureRecord'
 import { AlgorithmFigure } from '@/writing/figures/AlgorithmFigure/AlgorithmFigure'
-import { ChartFigure } from '@/writing/figures/ChartFigure/ChartFigure'
-import { CompassFigure } from '@/writing/figures/CompassFigure/CompassFigure'
 import { ImageFigure } from '@/writing/figures/ImageFigure/ImageFigure'
 import { PaintingFigure } from '@/writing/figures/PaintingFigure/PaintingFigure'
 import { StatGridFigure } from '@/writing/figures/StatGridFigure/StatGridFigure'
-import { TableFigure } from '@/writing/figures/TableFigure/TableFigure'
+
+// The interactive figures carry their own libraries (recharts, d3), so each
+// is split into its own chunk: a post loads only the ones it draws. They
+// still render on the server. The split needs a client module: a server
+// component's dynamic import ships the chunk with the page anyway.
+const ChartFigure = dynamic(() =>
+	import('@/writing/figures/ChartFigure/ChartFigure').then((module) => module.ChartFigure),
+)
+const CompassFigure = dynamic(() =>
+	import('@/writing/figures/CompassFigure/CompassFigure').then((module) => module.CompassFigure),
+)
+const TableFigure = dynamic(() =>
+	import('@/writing/figures/TableFigure/TableFigure').then((module) => module.TableFigure),
+)
 
 type FigureVizProps = {
 	id: string

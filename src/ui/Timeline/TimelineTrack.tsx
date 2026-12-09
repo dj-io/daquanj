@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/ui/cn'
-import { ON_TRACK } from '@/ui/Timeline/timelineStyles'
+import { ON_TRACK } from '@/ui/Timeline/onTrack'
 
 type TimelineTrackProps = {
 	/** Tick positions along the track, in percent. */

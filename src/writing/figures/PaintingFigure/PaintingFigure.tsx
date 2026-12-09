@@ -10,12 +10,11 @@ import { Hieroglyphs } from '@/writing/figures/PaintingFigure/layers/Hieroglyphs
 import { ImpastoSwipes } from '@/writing/figures/PaintingFigure/layers/ImpastoSwipes'
 import { Mask } from '@/writing/figures/PaintingFigure/layers/Mask/Mask'
 import { Palimpsest } from '@/writing/figures/PaintingFigure/layers/Palimpsest/Palimpsest'
-import { ScrawledLabels } from '@/writing/figures/PaintingFigure/layers/ScrawledLabels'
+import { ScrawledLabels } from '@/writing/figures/PaintingFigure/layers/ScrawledLabels/ScrawledLabels'
 import { Skull } from '@/writing/figures/PaintingFigure/layers/Skull/Skull'
 import { Underdrawing } from '@/writing/figures/PaintingFigure/layers/Underdrawing'
 import { paintKitContext } from '@/writing/figures/PaintingFigure/paint/paintKitContext'
 import { PaintingFilters } from '@/writing/figures/PaintingFigure/PaintingFilters'
-import { easeCubicOut, select } from 'd3'
 import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 import type { PaintKit } from '@/writing/figures/PaintingFigure/PaintKit'
 import { Permanent_Marker } from 'next/font/google'
@@ -31,6 +30,9 @@ type PaintingFigureProps = {
 const STROKE_MS = 1850
 const REVEAL_MS = 900
 
+/** d3's `easeCubicOut` as a CSS curve: fast, then settling. */
+const EASE_OUT_CUBIC = 'cubic-bezier(0.33, 1, 0.68, 1)'
+
 /** The marker hand the painting's labels are scrawled in. */
 const scrawlFont = Permanent_Marker({
 	weight: '400',
@@ -44,10 +46,16 @@ function delayOf(node: Element) {
 	return Number.isFinite(ms) ? ms : 0
 }
 
+// How a layer plays: after its own delay, and held once painted.
+function timingOf(node: Element, duration: number): KeyframeAnimationOptions {
+	return { delay: delayOf(node), duration, easing: EASE_OUT_CUBIC, fill: 'forwards' }
+}
+
 /**
  * Paints the picture in the first time it scrolls into view: strokes draw
  * on and shapes fade in, each after its own `animationDelay`. With reduced
- * motion it's shown finished.
+ * motion it's shown finished. The browser's own animations play it, so the
+ * painting ships no animation library.
  */
 function usePaintEntrance(
 	svgRef: RefObject<SVGSVGElement | null>,
@@ -59,29 +67,17 @@ function usePaintEntrance(
 		const svg = svgRef.current
 		if (!svg || !animate || reduceMotion) return
 
-		const root = select(svg)
-		const strokes = root.selectAll<SVGGeometryElement, unknown>('.paint-stroke')
-		const reveals = root.selectAll<SVGElement, unknown>('.paint-reveal')
-		strokes.style('stroke-dasharray', 1).style('stroke-dashoffset', 1)
-		reveals.style('opacity', 0)
-
+		const playing: Animation[] = []
 		const play = () => {
-			strokes.each(function () {
-				select(this)
-					.transition()
-					.delay(delayOf(this))
-					.duration(STROKE_MS)
-					.ease(easeCubicOut)
-					.style('stroke-dashoffset', 0)
-			})
-			reveals.each(function () {
-				select(this)
-					.transition()
-					.delay(delayOf(this))
-					.duration(REVEAL_MS)
-					.ease(easeCubicOut)
-					.style('opacity', 1)
-			})
+			for (const stroke of svg.querySelectorAll('.paint-stroke')) {
+				playing.push(stroke.animate(
+					{ strokeDashoffset: [1, 0] },
+					timingOf(stroke, STROKE_MS),
+				))
+			}
+			for (const shape of svg.querySelectorAll('.paint-reveal')) {
+				playing.push(shape.animate({ opacity: [0, 1] }, timingOf(shape, REVEAL_MS)))
+			}
 		}
 
 		const observer = new IntersectionObserver(
@@ -95,8 +91,7 @@ function usePaintEntrance(
 		observer.observe(svg)
 		return () => {
 			observer.disconnect()
-			strokes.interrupt()
-			reveals.interrupt()
+			for (const animation of playing) animation.cancel()
 		}
 	}, [svgRef, animate, reduceMotion])
 }

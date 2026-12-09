@@ -1,5 +1,5 @@
 import { cn } from '@/ui/cn'
-import { ON_TRACK } from '@/ui/Timeline/timelineStyles'
+import { ON_TRACK } from '@/ui/Timeline/onTrack'
 
 /** A stretch of the track, from `from` to `to` percent. */
 export function TimelineBar({ from, to }: { from: number; to: number }) {

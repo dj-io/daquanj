@@ -6,6 +6,7 @@ import { EmailPreformatted } from '@/ui/email/EmailPreformatted'
 import { EmailSection } from '@/ui/email/EmailSection'
 import { EmailText } from '@/ui/email/EmailText'
 import type { ContactMessage } from '@/site/Header/Contact/ContactMessage'
+import { CONTACT_EMAIL_COPY } from '@/app/api/contact/contactEmailCopy'
 
 type ContactEmailProps = Omit<ContactMessage, 'name'> & { name?: string }
 
@@ -14,22 +15,19 @@ export function ContactEmail({ name, email, message }: ContactEmailProps) {
 	return (
 		<EmailBody>
 			<EmailSection>
-				<EmailHeading>Someone reached out</EmailHeading>
-				<EmailCard label='From' spaced>
+				<EmailHeading>{CONTACT_EMAIL_COPY.heading}</EmailHeading>
+				<EmailCard label={CONTACT_EMAIL_COPY.from} spaced>
 					<EmailText variant='body'>
 						{name ? `${name} · ` : ''}
 						{email}
 					</EmailText>
 				</EmailCard>
-				<EmailCard label='Message'>
+				<EmailCard label={CONTACT_EMAIL_COPY.message}>
 					<EmailPreformatted>{message}</EmailPreformatted>
 				</EmailCard>
-				<EmailText variant='note'>
-					Reply directly to this email to respond (Reply-To is set to the
-					sender).
-				</EmailText>
+				<EmailText variant='note'>{CONTACT_EMAIL_COPY.replyNote}</EmailText>
 			</EmailSection>
-			<EmailFooter>DaquanJ · Contact Form</EmailFooter>
+			<EmailFooter>{CONTACT_EMAIL_COPY.footer}</EmailFooter>
 		</EmailBody>
 	)
 }
