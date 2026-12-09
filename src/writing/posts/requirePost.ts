@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import type { SlugParams } from '@/writing/feeds/SlugParams'
+import type { SlugParams } from '@/writing/posts/SlugParams'
 import type { BlogPost } from '@/writing/posts/BlogPost'
 import { getPostBySlug } from '@/writing/posts/getPostBySlug'
 

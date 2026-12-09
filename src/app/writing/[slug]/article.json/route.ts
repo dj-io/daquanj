@@ -1,13 +1,16 @@
-import { articleJsonResponse } from '@/writing/feeds/articleJsonResponse'
-import type { SlugParams } from '@/writing/feeds/SlugParams'
+import { FEED_CACHE_CONTROL } from '@/app/writing/feedCacheControl'
+import { requirePost } from '@/writing/posts/requirePost'
 import { postStaticParams } from '@/writing/posts/postStaticParams'
+import type { SlugParams } from '@/writing/posts/SlugParams'
 
 /** One file per published post. */
-export function generateStaticParams() {
-	return postStaticParams()
-}
+export const generateStaticParams = postStaticParams
 
-/** The post as JSON. */
+/** The post as JSON: front matter, Markdown, headings and figures. */
 export async function GET(_request: Request, context: SlugParams) {
-	return articleJsonResponse(context)
+	const post = await requirePost(context)
+
+	return Response.json(post.document, {
+		headers: { 'Cache-Control': FEED_CACHE_CONTROL },
+	})
 }

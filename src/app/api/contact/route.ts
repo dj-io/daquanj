@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { NextResponse } from 'next/server'
-import type { ContactMessage } from '@/contact/ContactMessage'
-import { ContactEmail } from '@/contact/ContactEmail/ContactEmail'
+import type { ContactMessage } from '@/site/Header/ContactDialog/ContactMessage'
+import { ContactEmail } from '@/app/api/contact/ContactEmail/ContactEmail'
 import { Resend } from 'resend'
 
 /** Sends the contact emails. */

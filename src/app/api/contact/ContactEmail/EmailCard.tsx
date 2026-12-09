@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { EMAIL_THEME } from '@/contact/ContactEmail/emailTheme'
+import { EMAIL_THEME } from '@/app/api/contact/ContactEmail/emailTheme'
 
 type EmailCardProps = {
 	label: string

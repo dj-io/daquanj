@@ -1,8 +1,8 @@
-import type { ContactMessage } from '@/contact/ContactMessage'
-import { EmailCard } from '@/contact/ContactEmail/EmailCard'
-import { EmailFooter } from '@/contact/ContactEmail/EmailFooter'
-import { EmailMessage } from '@/contact/ContactEmail/EmailMessage'
-import { EMAIL_THEME } from '@/contact/ContactEmail/emailTheme'
+import type { ContactMessage } from '@/site/Header/ContactDialog/ContactMessage'
+import { EmailCard } from '@/app/api/contact/ContactEmail/EmailCard'
+import { EmailFooter } from '@/app/api/contact/ContactEmail/EmailFooter'
+import { EmailMessage } from '@/app/api/contact/ContactEmail/EmailMessage'
+import { EMAIL_THEME } from '@/app/api/contact/ContactEmail/emailTheme'
 
 type ContactEmailProps = Omit<ContactMessage, 'name'> & { name?: string }
 

@@ -1,4 +1,4 @@
-import { EMAIL_THEME } from '@/contact/ContactEmail/emailTheme'
+import { EMAIL_THEME } from '@/app/api/contact/ContactEmail/emailTheme'
 
 /** The visitor's message, line breaks kept. */
 export function EmailMessage({ children }: { children: string }) {

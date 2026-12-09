@@ -1,13 +1,19 @@
-import { articleMarkdownResponse } from '@/writing/feeds/articleMarkdownResponse'
-import type { SlugParams } from '@/writing/feeds/SlugParams'
+import { FEED_CACHE_CONTROL } from '@/app/writing/feedCacheControl'
+import { requirePost } from '@/writing/posts/requirePost'
 import { postStaticParams } from '@/writing/posts/postStaticParams'
+import type { SlugParams } from '@/writing/posts/SlugParams'
 
 /** One file per published post. */
-export function generateStaticParams() {
-	return postStaticParams()
-}
+export const generateStaticParams = postStaticParams
 
-/** The post as Markdown. */
+/** The post as Markdown with front matter. */
 export async function GET(_request: Request, context: SlugParams) {
-	return articleMarkdownResponse(context)
+	const post = await requirePost(context)
+
+	return new Response(post.markdown, {
+		headers: {
+			'Content-Type': 'text/markdown; charset=utf-8',
+			'Cache-Control': FEED_CACHE_CONTROL,
+		},
+	})
 }

@@ -1,13 +1,36 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import { Box } from '@/ui/primitives/Box'
+import { FullHeightColumn } from '@/ui/primitives/FullHeightColumn'
 import { SiteFooter } from '@/site/SiteFooter/SiteFooter'
-import { WritingLayout } from '@/writing/WritingLayout'
-import { WRITING_METADATA } from '@/writing/writingMetadata'
 
-/** The writing section's metadata. */
-export const metadata: Metadata = WRITING_METADATA
+const TITLE = "Writing · Da'Quan Johnson"
+const DESCRIPTION =
+	'Field notes from applied AI, shipping software, and the work of thinking clearly.'
 
-/** Every writing page, with the site's footer below. */
+/** The writing section's title, social card, canonical URL and feed. */
+export const metadata: Metadata = {
+	title: TITLE,
+	description: DESCRIPTION,
+	openGraph: { title: TITLE, description: DESCRIPTION, type: 'website' },
+	alternates: {
+		canonical: '/writing',
+		types: { 'application/rss+xml': '/writing/rss.xml' },
+	},
+}
+
+/**
+ * Every writing page, with the site's footer below. The mark at the top of
+ * the content is what the header watches to know when to slide away.
+ */
 export default function Layout({ children }: { children: ReactNode }) {
-	return <WritingLayout footer={<SiteFooter />}>{children}</WritingLayout>
+	return (
+		<FullHeightColumn>
+			<Box className='flex-1 px-5 pb-8 pt-24 sm:px-8 sm:pt-20'>
+				<Box id='blog-content-start' className='h-px w-px' aria-hidden />
+				{children}
+			</Box>
+			<SiteFooter />
+		</FullHeightColumn>
+	)
 }

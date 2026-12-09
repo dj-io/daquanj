@@ -1,7 +1,7 @@
 import nextVitals from 'eslint-config-next/core-web-vitals'
 import nextTypescript from 'eslint-config-next/typescript'
 
-const FEATURES = ['home', 'writing', 'contact', 'analytics', 'site']
+const FEATURES = ['home', 'writing', 'analytics', 'site']
 
 // DOM elements only primitives in ui/ may style. SVG internals are artwork.
 const STYLED_ELEMENTS = [
@@ -113,7 +113,7 @@ eslintConfig.push({
 
 eslintConfig.push({
 	// Email clients ignore classes: the contact email styles inline.
-	files: ['src/contact/ContactEmail/**'],
+	files: ['src/app/api/contact/ContactEmail/**'],
 	rules: { 'react/forbid-dom-props': 'off' },
 })
 

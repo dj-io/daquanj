@@ -1,7 +1,10 @@
 import type { MetadataRoute } from 'next'
-import { SITE_ROBOTS } from '@/site/siteRobots'
+import { SITE_URL } from '@/site/siteUrl'
 
-/** robots.txt. */
+/** robots.txt: lets every crawler in and points it at the sitemap. */
 export default function robots(): MetadataRoute.Robots {
-	return SITE_ROBOTS
+	return {
+		rules: { userAgent: '*', allow: '/' },
+		sitemap: `${SITE_URL}/sitemap.xml`,
+	}
 }

@@ -2,7 +2,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { captureEvent } from '@/analytics/captureEvent'
-import type { ContactMessage } from '@/contact/ContactMessage'
+import type { ContactMessage } from '@/site/Header/ContactDialog/ContactMessage'
 import { CONTACT_DIALOG_COPY } from '@/site/Header/ContactDialog/contactDialogCopy'
 
 const EMPTY_FORM: ContactMessage = { name: '', email: '', message: '' }
