@@ -5,7 +5,7 @@ type ProjectDetailProps = {
 	children: string
 }
 
-/** A labelled fact about the project: 'Role: Founder'. */
+/** A labelled fact about the project: 'Role: Product Engineer'. */
 export function ProjectDetail({ label, children }: ProjectDetailProps) {
 	return (
 		<Text as='p' size='xs'>
