@@ -19,56 +19,63 @@ const crimsonText = Crimson_Text({
 	variable: '--font-crimson',
 })
 
+const NAME = "Da'Quan Johnson"
+const TITLE = `${NAME} · Product Engineer`
+const DESCRIPTION =
+	'Product engineer with 0 → 1 experience turning customer problems into shippable software.'
+const IMAGE = `${SITE_URL}/images/gleam_crypto_punk.jpg`
+
 /** The site's metadata: title, social cards, icons and canonical URL. */
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
-	themeColor: [
-		{ media: '(prefers-color-scheme: light)', color: 'oklch(0.9472 0.0093 106.58)' },
-		{ media: '(prefers-color-scheme: dark)',  color: 'oklch(0.1595 0.0021 286.16)' },
+	title: TITLE,
+	description: DESCRIPTION,
+	authors: [{ name: NAME, url: SITE_URL }],
+	keywords: [
+		NAME,
+		'DaquanJ',
+		'Product Engineer',
+		'Product Engineering',
+		'Product-minded engineer',
+		'0 to 1',
+		'Customer discovery',
+		'AI products',
+		'AI agents',
+		'Grit',
+		'JAC',
 	],
-	title: "a'Quan Johnson",
-	description: 'Life Long Learner',
-	authors: [{ name: 'Stratum Labs', url: 'https://stratumlabs.ai' }],
-	keywords: ['DaquanJ', 'Life Long Learner', 'AI', 'Research', 'Write', 'Learn', 'Keep Thinking', 'Anthropic', 'OpenAI', 'Google', 'xAI', 'Gemini', 'Prompt to Conclusion', 'Write with AI', 'Learn with AI', 'Research with AI', 'AI Workspace', 'AI Co-worker', 'AI Research', 'AI Writing', 'AI Learning', 'NotebookLM'],
-	applicationName: 'DaquanJ',
+	applicationName: NAME,
 	generator: 'Next.js',
 	robots: 'index, follow',
-	icons: {
-		icon: '/favicon.ico',
-	},
+	icons: { icon: '/favicon.ico' },
 	openGraph: {
-		title: 'DaquanJ',
-		description: 'Life Long Learner',
+		title: TITLE,
+		description: DESCRIPTION,
 		url: SITE_URL,
-		siteName: 'DaquanJ',
-		images: [
-			{
-				url: `${SITE_URL}/images/gleam_crypto_punk.jpg`,
-				width: 1200,
-				height: 630,
-				alt: 'DaquanJ',
-			},
-		],
+		siteName: NAME,
+		images: [{ url: IMAGE, width: 1200, height: 630, alt: NAME }],
 		type: 'website',
 	},
 	twitter: {
 		card: 'summary_large_image',
-		title: 'DaquanJ',
-		description: 'Life Long Learner',
-		images: [`${SITE_URL}/images/gleam_crypto_punk.jpg`],
+		title: TITLE,
+		description: DESCRIPTION,
+		images: [IMAGE],
 		creator: '@djdoesproduct',
 	},
-	alternates: {
-		canonical: SITE_URL,
-	},
+	alternates: { canonical: SITE_URL },
 }
 
-/** Fixed-scale viewport for phones. */
+/** Fixed-scale viewport for phones, and the browser chrome's colour. */
 export const viewport: Viewport = {
 	width: 'device-width',
 	initialScale: 1,
 	maximumScale: 1,
 	userScalable: false,
+	themeColor: [
+		{ media: '(prefers-color-scheme: light)', color: 'oklch(0.9472 0.0093 106.58)' },
+		{ media: '(prefers-color-scheme: dark)', color: 'oklch(0.1595 0.0021 286.16)' },
+	],
 }
 
 /**

@@ -20,8 +20,8 @@ export const PROJECTS: Project[] = [
 		info: {
 			about: "A lightweight AI Agent SDK",
 			dates: { start: '2026-11' },
-			role: "Founder",
-			contributions: "Extracted the agent harness powering Grit into its own standalone Python library, with TypeScript in preview. Responsible for API design, the streaming event model, and the client tool bridge."
+			role: "Creator & Product Engineer",
+			contributions: "Extracted the agent harness powering Grit into its own standalone Python library, with TypeScript in preview. Responsible for API design across both SDKs, the error model, usage and cost tracking, typed streaming events, and the docs."
 		}
 	},
 	{
@@ -31,8 +31,8 @@ export const PROJECTS: Project[] = [
 		info: {
 			about: "The AI Research Agent",
 			dates: { start: '2025-09' },
-			role: "Founder",
-			contributions: "0→1 product strategy, customer discovery, fundraising, and full product delivery."
+			role: "Creator & Product Engineer",
+			contributions: "0→1 product strategy, customer discovery, and full product delivery."
 		}
 	},
 	{
@@ -51,7 +51,7 @@ export const PROJECTS: Project[] = [
 		url: 'https://perscholas.org',
 		handle: 'PER SCHOLAS',
 		info: {
-			about: "Tech training nonprofit",
+			about: "Immersive Technical Training & Workforce Development",
 			dates: { start: '2020-12', end: '2021-08' },
 			role: "Instructional Associate",
 			contributions: "Supported 30+ students through DSA, OOP, and software architecture, with twice-weekly office hours for one-on-one help on concepts and assignments.",
