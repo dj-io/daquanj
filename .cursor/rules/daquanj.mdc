@@ -96,8 +96,10 @@ alwaysApply: true
 <!-- Testing -->
 
 <testing>
-<unit>Vitest + React Testing Library</unit>
-<integration>Focus on user workflows & regressions; mock external APIs.</integration>
+<rule>Three suites, by what they guard. `bun run test:rules` (bun test, fast): the rules in this file, read from the source's syntax tree, in `tests/rules/` by rule: `structure/`, `idioms/` (barrels, routes, composition), `unix/` (units, file order, function size, JSDoc). ESLint enforces the rest (dependencies, `@/` imports, placement-only className). `bun run test:e2e`: Playwright against the production build on the local Chrome, in `tests/e2e/` by surface (`home/`, `writing/`, `site/`) plus `audits/` (axe on every page in both schemes and with the dialogs open, zero layout shift at desktop and phone widths, Lighthouse on desktop and a throttled phone). `bun run test:visual`: every page, both schemes, desktop and phone, against its screenshot in `tests/visual/snapshots/`.</rule>
+<rule>Tests read pages from the sitemap and words from the copy files, so a new post, topic or line of copy is covered without editing a test. Mock external APIs (`page.route('/api/contact', …)`); never send real email.</rule>
+<rule>Budgets live in `tests/e2e/budgets.ts`: Lighthouse 100 in every category on desktop and phone (performance holds at 98 for run-to-run noise), layout shift 0. Raise one only with a reason in the change.</rule>
+<rule>Run `bun run check` (types, lint, rules) on every change; `bun run test:e2e` for anything touching a page, its motion, colours or layout; `bun run test:visual` for anything that changes a look, then `--update-snapshots=all` after a deliberate change, and look at what changed.</rule>
 </testing>
 
 <!-- Accessibility -->
