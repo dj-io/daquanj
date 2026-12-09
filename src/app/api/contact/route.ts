@@ -1,53 +1,48 @@
-import React from 'react';
-import { NextResponse } from 'next/server';
-import { resend } from '@/app/api/lib/client';
-import { ContactEmail } from '@/components/email-templates/contact-email';
+import { createElement } from 'react'
+import { NextResponse } from 'next/server'
+import type { ContactMessage } from '@/site/Header/Contact/ContactMessage'
+import { ContactEmail } from '@/app/api/contact/ContactEmail'
+import { Resend } from 'resend'
 
-export async function POST(req: Request) {
-  try {
-    const { name, email, message } = await req.json();
+/** Sends the contact emails. */
+const resendClient = new Resend(process.env.RESEND_API_KEY as string)
 
-    if (!email || !message) {
-      return NextResponse.json(
-        { error: 'Email and message are required' },
-        { status: 400 }
-      );
-    }
+/** Emails a contact form submission to the site's owner. */
+export async function POST(request: Request) {
+	try {
+		const { name, email, message }: ContactMessage = await request.json()
+		if (!email || !message) {
+			return reply({ error: 'Email and message are required' }, 400)
+		}
 
-    const target = process.env.CONTACT_TARGET_EMAIL;
+		const target = process.env.CONTACT_TARGET_EMAIL
+		if (!target) {
+			console.error('Missing CONTACT_TARGET_EMAIL env var')
+			return reply({ error: 'Contact email not configured' }, 500)
+		}
 
-    if (!target) {
-      console.error('Missing CONTACT_TARGET_EMAIL env var');
-      return NextResponse.json(
-        { error: 'Contact email not configured' },
-        { status: 500 }
-      );
-    }
+		const { data, error } = await resendClient.emails.send({
+			from: `Message from DaquanJ <${process.env.FROM_EMAIL!}>`,
+			to: [target],
+			replyTo: [email],
+			subject: `New contact from ${name || email}`,
+			react: createElement(ContactEmail, { name, email, message }),
+		})
+		if (error) {
+			console.error('Resend error', error)
+			return reply(
+				{ error: 'Failed to send contact email', details: error.message },
+				500,
+			)
+		}
 
-    const { data, error } = await resend.emails.send({
-      from: `Message from DaquanJ <${process.env.FROM_EMAIL!}>`,
-      to: [target],
-      replyTo: [email],
-      subject: `New contact from ${name || email}`,
-      react: React.createElement(ContactEmail, { name, email, message }),
-    });
-
-    if (error) {
-      console.error('Resend error', error);
-      return NextResponse.json(
-        { error: 'Failed to send contact email', details: error.message },
-        { status: 500 }
-      );
-    }
-
-    return NextResponse.json({ message: 'Message sent', data }, { status: 200 });
-  } catch (err) {
-    console.error('Unexpected error in /api/contact', err);
-    return NextResponse.json(
-      { error: 'Unexpected error' },
-      { status: 500 }
-    );
-  }
+		return reply({ message: 'Message sent', data }, 200)
+	} catch (error) {
+		console.error('Unexpected error in /api/contact', error)
+		return reply({ error: 'Unexpected error' }, 500)
+	}
 }
 
-
+function reply(body: Record<string, unknown>, status: number) {
+	return NextResponse.json(body, { status })
+}

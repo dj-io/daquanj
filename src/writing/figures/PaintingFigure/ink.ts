@@ -1,0 +1,21 @@
+/** The painting's pigments: raw colours, since this is artwork. */
+export const INK = {
+	canvas: '#EFE6D2',
+	canvasEdge: '#CDBF9E',
+	field: '#090909',
+	chalk: '#F7F1E3',
+	bone: '#E6DCC8',
+	cyan: '#3EC8FF',
+	cyanHot: '#8AEBFF',
+	blue: '#2F6DFF',
+	blueDeep: '#17356F',
+	red: '#E31820',
+	magenta: '#D10F6A',
+	yellow: '#F4CF2A',
+	gold: '#E0A41A',
+	green: '#7DFF4A',
+	greenHot: '#D4FF73',
+	brown: '#6A3114',
+	ochre: '#A45A22',
+	white: '#FFFEF6',
+}

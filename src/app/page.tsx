@@ -1,16 +1,21 @@
-import { HeroSection } from "@/components/hero";
-import { resolveHeroRole } from "@/lib/constants";
+import { CenteredScreen } from '@/ui/layout/CenteredScreen'
+import { Hero } from '@/home/Hero/Hero'
+import { resolveHeroRole } from '@/home/Hero/heroRole/resolveHeroRole'
+import { FixedSiteFooter } from '@/site/FixedSiteFooter'
 
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<{ role?: string | string[] }>;
-}) {
-  const { role } = await searchParams
+type HomeProps = {
+	searchParams: Promise<{ role?: string | string[] }>
+}
 
-  return (
-    <main className="flex items-center justify-center min-h-svh overflow-x-clip bg-background">
-      <HeroSection role={resolveHeroRole(role)} />
-    </main>
-  );
+/** The home page: the hero for the `?role=` asked for, over the pinned footer. */
+export default async function Home({ searchParams }: HomeProps) {
+	const { role } = await searchParams
+
+	return (
+		<CenteredScreen>
+			<Hero role={resolveHeroRole(role)} />
+			<FixedSiteFooter />
+		</CenteredScreen>
+
+	)
 }

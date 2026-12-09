@@ -1,36 +1,38 @@
 import type { Metadata } from 'next'
-import { SiteFooter } from '@/components/site-footer'
+import type { ReactNode } from 'react'
+import { PageGutter } from '@/ui/layout/PageGutter'
+import { Box } from '@/ui/primitives/Box'
+import { FullHeightColumn } from '@/ui/primitives/FullHeightColumn'
+import { SiteFooter } from '@/site/SiteFooter/SiteFooter'
 
+const TITLE = "Writing · Da'Quan Johnson"
+const DESCRIPTION =
+	'Field notes from applied AI, shipping software, and the work of thinking clearly.'
+
+/** The writing section's title, social card, canonical URL and feed. */
 export const metadata: Metadata = {
-	title: "Writing · Da'Quan Johnson",
-	description:
-		'Field notes from applied AI, shipping software, and the work of thinking clearly.',
-	openGraph: {
-		title: "Writing · Da'Quan Johnson",
-		description:
-			'Field notes from applied AI, shipping software, and the work of thinking clearly.',
-		type: 'website',
-	},
+	title: TITLE,
+	description: DESCRIPTION,
+	openGraph: { title: TITLE, description: DESCRIPTION, type: 'website' },
 	alternates: {
 		canonical: '/writing',
-		types: {
-			'application/rss+xml': '/writing/rss.xml',
-		},
+		types: { 'application/rss+xml': '/writing/rss.xml' },
 	},
 }
 
-export default function BlogLayout({
-	children,
-}: {
-	children: React.ReactNode
-}) {
+/**
+ * Every writing page, with the site's footer below. The mark at the top of
+ * the content is what the header watches to know when to slide away.
+ */
+export default function Layout({ children }: { children: ReactNode }) {
 	return (
-		<div className="flex min-h-dvh flex-col bg-background">
-			<div className="flex-1 px-5 pb-8 pt-24 sm:px-8 sm:pt-20">
-				<div id="blog-content-start" className="h-px w-px" aria-hidden />
+		<FullHeightColumn>
+			<PageGutter>
+				<Box id='blog-content-start' className='h-px w-px' aria-hidden />
 				{children}
-			</div>
+			</PageGutter>
+
 			<SiteFooter />
-		</div>
+		</FullHeightColumn>
 	)
 }

@@ -1,22 +1,16 @@
-import { notFound } from 'next/navigation'
-import { getAllPosts, getPostBySlug, serializeArticle } from '@/lib/blog'
+import { FEED_CACHE_CONTROL } from '@/app/writing/feedCacheControl'
+import { requirePost } from '@/writing/posts/query/requirePost'
+import { postStaticParams } from '@/writing/posts/query/postStaticParams'
+import type { SlugParams } from '@/writing/posts/model/SlugParams'
 
-type ArticleJsonProps = {
-	params: Promise<{ slug: string }>
-}
+/** One file per published post. */
+export const generateStaticParams = postStaticParams
 
-export function generateStaticParams() {
-	return getAllPosts().map((post) => ({ slug: post.slug }))
-}
+/** The post as JSON: front matter, Markdown, headings and figures. */
+export async function GET(_request: Request, context: SlugParams) {
+	const post = await requirePost(context)
 
-export async function GET(_request: Request, { params }: ArticleJsonProps) {
-	const { slug } = await params
-	const post = getPostBySlug(slug)
-	if (!post) notFound()
-
-	return Response.json(serializeArticle(post), {
-		headers: {
-			'Cache-Control': 's-maxage=3600, stale-while-revalidate',
-		},
+	return Response.json(post.document, {
+		headers: { 'Cache-Control': FEED_CACHE_CONTROL },
 	})
 }

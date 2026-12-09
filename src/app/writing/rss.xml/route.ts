@@ -1,22 +1,38 @@
-import { BLOG_TOPICS, blogOrigin, getAllPosts, toUtcDate } from '@/lib/blog'
+import { FEED_CACHE_CONTROL } from '@/app/writing/feedCacheControl'
+import { SITE_URL } from '@/site/siteUrl'
+import { toUtcDate } from '@/writing/dates/toUtcDate'
+import type { BlogPost } from '@/writing/posts/model/BlogPost'
+import { getAllPosts } from '@/writing/posts/query/getAllPosts'
+import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 
-function escapeXml(value: string) {
-	return value
-		.replaceAll('&', '&amp;')
-		.replaceAll('<', '&lt;')
-		.replaceAll('>', '&gt;')
-		.replaceAll('"', '&quot;')
+/** The writing section's RSS feed. */
+export function GET() {
+	const posts = getAllPosts()
+	const latest = posts[0] ? toUtcDate(posts[0].date) : new Date()
+	const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Da'Quan Johnson — Writing</title>
+		<link>${SITE_URL}/writing</link>
+		<atom:link href="${SITE_URL}/writing/rss.xml" rel="self" type="application/rss+xml" />
+		<description>Field notes from applied AI, shipping software, and the work of thinking clearly.</description>
+		<language>en-us</language>
+		<lastBuildDate>${latest.toUTCString()}</lastBuildDate>
+		${posts.map(feedItem).join('')}
+	</channel>
+</rss>`
+
+	return new Response(feed, {
+		headers: {
+			'Content-Type': 'application/rss+xml; charset=utf-8',
+			'Cache-Control': FEED_CACHE_CONTROL,
+		},
+	})
 }
 
-export function GET() {
-	const origin = blogOrigin()
-	const posts = getAllPosts()
-	const lastBuildDate = (posts[0] ? toUtcDate(posts[0].date) : new Date()).toUTCString()
-
-	const items = posts
-		.map((post) => {
-			const url = `${origin}/writing/${post.slug}`
-			return `
+function feedItem(post: BlogPost) {
+	const url = `${SITE_URL}/writing/${post.slug}`
+	return `
 		<item>
 			<title>${escapeXml(post.title)}</title>
 			<link>${url}</link>
@@ -25,26 +41,12 @@ export function GET() {
 			<category>${escapeXml(BLOG_TOPICS[post.topic].label)}</category>
 			<description>${escapeXml(post.description)}</description>
 		</item>`
-		})
-		.join('')
+}
 
-	const feed = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-	<channel>
-		<title>Da'Quan Johnson — Writing</title>
-		<link>${origin}/writing</link>
-		<atom:link href="${origin}/writing/rss.xml" rel="self" type="application/rss+xml" />
-		<description>Field notes from applied AI, shipping software, and the work of thinking clearly.</description>
-		<language>en-us</language>
-		<lastBuildDate>${lastBuildDate}</lastBuildDate>
-		${items}
-	</channel>
-</rss>`
-
-	return new Response(feed, {
-		headers: {
-			'Content-Type': 'application/rss+xml; charset=utf-8',
-			'Cache-Control': 's-maxage=3600, stale-while-revalidate',
-		},
-	})
+function escapeXml(value: string) {
+	return value
+		.replaceAll('&', '&amp;')
+		.replaceAll('<', '&lt;')
+		.replaceAll('>', '&gt;')
+		.replaceAll('"', '&quot;')
 }

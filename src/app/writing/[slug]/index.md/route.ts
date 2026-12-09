@@ -1,23 +1,19 @@
-import { notFound } from 'next/navigation'
-import { getAllPosts, getPostBySlug, serializeArticleMarkdown } from '@/lib/blog'
+import { FEED_CACHE_CONTROL } from '@/app/writing/feedCacheControl'
+import { requirePost } from '@/writing/posts/query/requirePost'
+import { postStaticParams } from '@/writing/posts/query/postStaticParams'
+import type { SlugParams } from '@/writing/posts/model/SlugParams'
 
-type ArticleMarkdownProps = {
-	params: Promise<{ slug: string }>
-}
+/** One file per published post. */
+export const generateStaticParams = postStaticParams
 
-export function generateStaticParams() {
-	return getAllPosts().map((post) => ({ slug: post.slug }))
-}
+/** The post as Markdown with front matter. */
+export async function GET(_request: Request, context: SlugParams) {
+	const post = await requirePost(context)
 
-export async function GET(_request: Request, { params }: ArticleMarkdownProps) {
-	const { slug } = await params
-	const post = getPostBySlug(slug)
-	if (!post) notFound()
-
-	return new Response(serializeArticleMarkdown(post), {
+	return new Response(post.markdown, {
 		headers: {
 			'Content-Type': 'text/markdown; charset=utf-8',
-			'Cache-Control': 's-maxage=3600, stale-while-revalidate',
+			'Cache-Control': FEED_CACHE_CONTROL,
 		},
 	})
 }

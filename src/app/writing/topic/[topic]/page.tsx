@@ -1,39 +1,34 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { BlogIndex } from '@/components/blog/blog-index'
-import { BLOG_TOPICS, getPostsByTopic, getTopic } from '@/lib/blog'
+import { getPostsByTopic } from '@/writing/posts/query/getPostsByTopic'
+import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
+import { getTopic } from '@/writing/topics/getTopic'
+import { WritingIndex } from '@/writing/WritingIndex/WritingIndex'
 
-type TopicPageProps = {
-	params: Promise<{ topic: string }>
-}
+type TopicParams = { params: Promise<{ topic: string }> }
 
+/** One page per topic. */
 export function generateStaticParams() {
 	return Object.keys(BLOG_TOPICS).map((topic) => ({ topic }))
 }
 
-export async function generateMetadata({ params }: TopicPageProps): Promise<Metadata> {
-	const { topic: slug } = await params
-	const topic = getTopic(slug)
+/** A topic page's title, description and canonical URL. */
+export async function generateMetadata({ params }: TopicParams): Promise<Metadata> {
+	const topic = getTopic((await params).topic)
 	if (!topic) return {}
 
+	const title = `${topic.label} · Writing`
 	return {
-		title: `${topic.label} · Writing`,
+		title,
 		description: topic.description,
-		openGraph: {
-			title: `${topic.label} · Writing`,
-			description: topic.description,
-			type: 'website',
-		},
-		alternates: {
-			canonical: `/writing/topic/${topic.slug}`,
-		},
+		openGraph: { title, description: topic.description, type: 'website' },
+		alternates: { canonical: `/writing/topic/${topic.slug}` },
 	}
 }
 
-export default async function TopicPage({ params }: TopicPageProps) {
-	const { topic: slug } = await params
-	const topic = getTopic(slug)
+/** The writing index, filtered to one topic. */
+export default async function Page({ params }: TopicParams) {
+	const topic = getTopic((await params).topic)
 	if (!topic) notFound()
-
-	return <BlogIndex posts={getPostsByTopic(topic.slug)} topic={topic.slug} />
+	return <WritingIndex posts={getPostsByTopic(topic.slug)} topic={topic.slug} />
 }

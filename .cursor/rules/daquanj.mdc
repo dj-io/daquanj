@@ -25,14 +25,48 @@ alwaysApply: true
 <strings>single-quotes</strings>
 <semicolons>omit unless required</semicolons>
 <max-line-length>80</max-line-length>
-<file-order>Stepdown rule (Clean Code, ch. 3 and 5): read top to bottom like a newspaper. Order a module as imports → types → constants → exported functions → private helpers. Place each helper below its first caller, in call order, so every function is followed by the ones it calls. Use function declarations for helpers so they hoist.</file-order>
+<file-order>Order depends on what the file exports. Every file starts imports → types → constants. A function module (a plain function, a route handler) follows the stepdown rule (Clean Code, ch. 3 and 5): the exported function comes next, then each helper below its first caller, in call order, so the file reads top-down from what it does to how. A component, hook, class or data object comes last, with its helpers above it, each helper above the ones that call it, so the file reads up to what it builds. Use function declarations for helpers so they hoist.</file-order>
 <naming>
-<pascal>Components, Types, Interfaces</pascal>
-<kebab>dirs & filenames</kebab>
-<camel>vars, fns, hooks, props</camel>
-<upper>ENV vars & constants</upper>
+<pascal>Components, Types, Interfaces. A component's file and its folder (`Hero/Hero.tsx`)</pascal>
+<camel>vars, fns, hooks, props. Every other file and folder (`useIntro.ts`, `heroCopy.ts`, `figures/`)</camel>
+<upper>ENV vars & constants. An UPPER_SNAKE constant lives in its camelCase file (`PROJECT_LINKS` in `projectLinks.ts`)</upper>
+<rule>A file is named exactly as its export. No kebab-case or snake_case anywhere. Next's route files keep the names Next gives them.</rule>
+<rule>No two files in a folder may differ only by case (`TimelineDomain.ts` beside `timelineDomain.ts`): macOS filesystems are case-insensitive, so one silently overwrites the other. Name the function for what it does (`projectTimelineDomain`, `buildPaintKit`).</rule>
 </naming>
 </styling>
+
+<!-- Repo structure -->
+<structure>
+<rule>Feature-driven: code is grouped by what it is about, not by what kind of file it is, so the tree mirrors the site. Each feature module sits directly under `src/`: `home/` (the landing page), `writing/` (the blog), `analytics/`, `site/` (the frame on every page: header, footer, intro). There is no top-level `components/`, `hooks/`, `lib/`, `utils/` or `types/`, and no catch-all module (`common/`, `shared/`). New concept? New module under `src/`.</rule>
+<rule>`app/` is the entry level. A route file exports only the names Next reads (`default`, `metadata`, `generateMetadata`, `generateStaticParams`, `GET`, `POST`, …) and is itself the entry: a page or layout composes feature components directly, and a route handler holds its own request logic. No feature module exists only to be wrapped by a route (`<ArticlePage {...props} />`, `return SITE_ROBOTS`): what a single route renders or returns graduates into that route file. What only a route uses lives in `app/`, in the route file or beside it (`api/contact/ContactEmail/`, `writing/feedCacheControl.ts`); what a feature also uses stays in the feature (`SlugParams`, `ContactMessage`). A Next name may alias a shared feature function rather than wrap it (`export const generateStaticParams = postStaticParams`).</rule>
+<rule>`ui/` is the site's design system: primitives, shadcn components, icons, and kits like the timeline track, the media card and the prose elements. It knows the site's look but nothing about its features, data or routes.</rule>
+<rule>Dependencies point one way: `app → feature modules → ui`. `ui/` never imports a feature module; feature modules never import `app/`. A feature may read another feature's data or model, never its components: only `ui/` components are shared. Inside `src/`, import by the `@/` alias only. ESLint enforces these.</rule>
+<rule>Data and copy live in plain `.ts` files beside the components that render them (`projectLinks.ts`, `heroCopy.ts`). Components don't hardcode copy or product facts.</rule>
+<rule>A component with more than a few parts gets a folder named for it, entry file first (`ProjectRow/ProjectRow.tsx`). Each part with parts of its own gets its own folder in turn, so the folder tree mirrors the rendered UI one to one: what the header renders lives under `Header/` (`Header/Contact/`, `Header/Theme/`), and data only one part uses sits in that part's folder.</rule>
+<rule>A folder holds one concern. When a folder's loose files cover several concerns (reading posts and querying them, text and table prose), group them into sub-modules named for each concern rather than leaving a long flat list.</rule>
+<rule>One export per file (a component, hook, function, or one data object, named for the file); types that describe that one thing may sit beside it. At most one component per file, exported or not. A helper used by one module lives in it, unexported. It moves to its own file once a second module needs it.</rule>
+<rule>No sidecars: a hook or helper with a single caller lives in that caller's file, unexported, placed as `<file-order>` says. It moves to its own file once a second module needs it, or when it is a concept the site names: a model or query, a step in a pipeline (a job with steps is a folder of modules), a `ui/` kit operation, copy or data, or what a route hands off to.</rule>
+<rule>No barrels: import from the file that defines the name. No `index` modules, no `export … from`, no export lists.</rule>
+<rule>Vendored exception: shadcn components in `ui/shadcn/` keep their upstream shape (several exports per file, kebab-case names) so the shadcn CLI can keep updating them.</rule>
+</structure>
+
+<!-- Unix philosophy -->
+<unix>
+<rule>Small units that do one thing well beat files that hold several concerns. A unit is easy to name, test, move and delete when it has one job; mixed concerns hide each other and make every change touch more than it should.</rule>
+<rule>A file that grows a second responsibility gets split, not sectioned with comments. If you need a comment to separate parts of a file or a component's JSX, those parts are units.</rule>
+<rule>Size limits follow from this, they aren't the goal: a function past ~50 lines or a module past ~300 is a sign it's doing several things, so find them and name them.</rule>
+<rule>Small, named, single-purpose modules over flexible multi-mode ones. Delete code rather than add a flag to it.</rule>
+</unix>
+
+<!-- Named components -->
+<composition>
+<rule>Components compose named components, not runs of bare `div`s and `span`s. A group of elements that draws one thing (a header, a row, a card, a list) is its own named component, so reading a component top-down reads the page.</rule>
+<rule>Named all the way down: a named component that is itself a run of raw elements (`div`s, or `g` and `path` in artwork) is split again into the parts a reader can point at (`Crown` → `CrownPoints`, `CrownJewel`). Refactoring from the top usually leaves components that are made of several more.</rule>
+<rule>DRY: no style or combination of elements is written twice. The second time it appears it becomes a named primitive or part, or a variant prop on an existing one (`FigureCard`, `QuietLink`, `Eye`, `Text tight`). The same goes for logic: repeated steps become one named function (`requirePost`, `trackLinkClick`).</rule>
+<rule>APIs: props are the API. Prefer variant props backed by a style map (`variant='ruled'`, `size='sm'`) over interacting booleans, and derive the prop type from the map so the map is the source of truth.</rule>
+<rule>`ui/` is the design system: every look the site has is a named element there (primitives like `Text` and `Stack`, and kits like `MediaCard`, `LinkList`, `DataTable`, `prose/`, `email/`), with variant props for its versions. Feature components and routes only compose those elements, so no rendered component outside `ui/` is a run of raw `div`s and `span`s, and no Tailwind style drifts between copies of the same thing.</rule>
+<rule>Outside `ui/`, `className` (and any `*ClassName` prop) only places an element in its parent: margin, gap and space, width and height, flex or grid placement, position, z-index and visibility, at any breakpoint. Anything that styles it (colour, background, border, radius, shadow, type, padding, overflow, transitions, hover, focus and theme states) belongs to a `ui/` element or a variant of one. Only `ui/` puts `className` or `style` on DOM elements. ESLint enforces both (`eslint/placementOnlyClassName.mjs`). SVG shapes inside artwork are exempt: their classes draw.</rule>
+</composition>
 
 <!-- React best practices -->
 <react>
