@@ -9,7 +9,8 @@ import { HeroBody } from './hero-body'
 import { SiteFooter } from './site-footer'
 import { cn } from '@/lib/utils'
 import type { HeroRole } from '@/lib/types'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 import { useEffect, useState } from 'react'
 import { useIntro } from './intro-provider'
 
@@ -18,7 +19,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection ({ role }: HeroSectionProps) {
-	const shouldReduceMotion = useReducedMotion()
+	const shouldReduceMotion = usePrefersReducedMotion()
 	const { completeIntro, isIntroComplete } = useIntro()
 	const [introComplete, setIntroComplete] = useState(false)
 

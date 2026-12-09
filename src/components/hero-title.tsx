@@ -3,7 +3,8 @@
 import { COPY, INTRO_FADE_DURATION } from '@/lib/constants'
 import type { Copy, HeroRole } from '@/lib/types'
 import Image from 'next/image'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 import { useIntro } from './intro-provider'
 
 function HeroCopyBody ({ copy }: { copy: Copy }) {
@@ -53,7 +54,7 @@ interface HeroTitleProps {
 }
 
 export function HeroTitle ({ introComplete, role }: HeroTitleProps) {
-	const shouldReduceMotion = useReducedMotion()
+	const shouldReduceMotion = usePrefersReducedMotion()
 	const { completeIntro } = useIntro()
 	const showContent = introComplete || shouldReduceMotion
 	const copy = COPY[role]
