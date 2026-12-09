@@ -1,4 +1,4 @@
-import type { BlogPost } from '@/writing/posts/BlogPost'
+import type { BlogPost } from '@/writing/posts/model/BlogPost'
 import { SITE_URL } from '@/site/siteUrl'
 import { getAuthor } from '@/writing/authors/getAuthor'
 

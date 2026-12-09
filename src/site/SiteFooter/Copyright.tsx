@@ -1,5 +1,11 @@
 import { Text } from '@/ui/primitives/Text'
-import { CAREER } from '@/site/career'
+
+/** Career facts behind the years of experience. */
+const CAREER = {
+	startYear: 2021,
+	/** Years away from the field, left out of the count. */
+	gapYears: 1,
+}
 
 /** Name, years of experience and the year, as the footer's last item. */
 export function Copyright() {

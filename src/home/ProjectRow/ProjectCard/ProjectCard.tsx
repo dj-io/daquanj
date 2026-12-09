@@ -1,5 +1,5 @@
 import { Box } from '@/ui/primitives/Box'
-import type { TimelineDomain } from '@/home/projectDates/TimelineDomain'
+import type { TimelineDomain } from '@/home/ProjectRow/projectDates/TimelineDomain'
 import type { Project } from '@/home/ProjectRow/projects'
 import { ProjectCardHeader } from '@/home/ProjectRow/ProjectCard/ProjectCardHeader'
 import { ProjectDetail } from '@/home/ProjectRow/ProjectCard/ProjectDetail'

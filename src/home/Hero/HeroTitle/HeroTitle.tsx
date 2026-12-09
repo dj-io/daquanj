@@ -3,7 +3,7 @@
 import { Stack } from '@/ui/primitives/Stack'
 import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 import { useIntro } from '@/site/intro/useIntro'
-import type { HeroRole } from '@/home/heroRole/HeroRole'
+import type { HeroRole } from '@/home/Hero/heroRole/HeroRole'
 import { HERO_COPY } from '@/home/Hero/heroCopy'
 import { HeroAvatar } from '@/home/Hero/HeroTitle/HeroAvatar'
 import { HeroHeading } from '@/home/Hero/HeroTitle/HeroHeading'

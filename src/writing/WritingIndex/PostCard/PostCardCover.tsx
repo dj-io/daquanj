@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
 import { asString } from '@/writing/figures/spec/asString'
-import type { BlogPostMeta } from '@/writing/posts/BlogPostMeta'
+import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
 import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 import { PaintingCover } from '@/writing/WritingIndex/PostCard/PaintingCover'
 import {

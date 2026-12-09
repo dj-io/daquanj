@@ -1,4 +1,4 @@
-import type { BlogFigures } from '@/writing/figures/FigureRecord'
+import type { BlogFigures } from '@/writing/figures/model/FigureRecord'
 import { uniqueIds } from '@/writing/figures/cover/uniqueIds'
 import { asString } from '@/writing/figures/spec/asString'
 

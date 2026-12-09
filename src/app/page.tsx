@@ -1,7 +1,7 @@
 import { Stack } from '@/ui/primitives/Stack'
 import { Hero } from '@/home/Hero/Hero'
-import { resolveHeroRole } from '@/home/heroRole/resolveHeroRole'
-import { FixedSiteFooter } from '@/site/SiteFooter/FixedSiteFooter'
+import { resolveHeroRole } from '@/home/Hero/heroRole/resolveHeroRole'
+import { FixedSiteFooter } from '@/site/FixedSiteFooter/FixedSiteFooter'
 
 type HomeProps = {
 	searchParams: Promise<{ role?: string | string[] }>

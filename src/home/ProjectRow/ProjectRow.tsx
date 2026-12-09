@@ -5,7 +5,7 @@ import { riseInProps } from '@/ui/motion/riseInProps'
 import { Stack } from '@/ui/primitives/Stack'
 import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 import { INTRO_FADE } from '@/site/intro/introFade'
-import { projectTimelineDomain } from '@/home/projectDates/projectTimelineDomain'
+import { projectTimelineDomain } from '@/home/ProjectRow/projectDates/projectTimelineDomain'
 import { PROJECTS } from '@/home/ProjectRow/projects'
 import { ProjectPopover } from '@/home/ProjectRow/ProjectPopover'
 

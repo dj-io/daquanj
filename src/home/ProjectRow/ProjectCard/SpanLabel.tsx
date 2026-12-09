@@ -1,5 +1,5 @@
 import { Text } from '@/ui/primitives/Text'
-import type { ResolvedSpan } from '@/home/projectDates/resolveSpan'
+import type { ResolvedSpan } from '@/home/ProjectRow/projectDates/resolveSpan'
 
 /** 'Sep 2025 – Present · 1 yr 3 mo', with Present emphasized. */
 export function SpanLabel({ span }: { span: ResolvedSpan }) {

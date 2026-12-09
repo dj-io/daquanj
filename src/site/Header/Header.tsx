@@ -6,27 +6,13 @@ import { cn } from '@/ui/cn'
 import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 import { INTRO_FADE } from '@/site/intro/introFade'
 import { WRITING_PATH } from '@/site/writingPath'
-import { ContactDialog } from '@/site/Header/ContactDialog/ContactDialog'
-import { HeaderAction } from '@/site/Header/HeaderAction'
-import { HEADER_COPY } from '@/site/Header/headerCopy'
-import { useTheme } from 'next-themes'
-import { captureEvent } from '@/analytics/captureEvent'
+import { Contact } from '@/site/Header/Contact/Contact'
+import { Theme } from '@/site/Header/Theme/Theme'
 import { useEffect, useState } from 'react'
 
 // Writing pages mark where their content starts; the header slides away
 // once that mark scrolls out of view.
 const CONTENT_START_ID = 'blog-content-start'
-
-/** Flips between light and dark, and records the switch. */
-function useThemeToggle() {
-	const { setTheme, resolvedTheme } = useTheme()
-
-	return () => {
-		const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
-		setTheme(nextTheme)
-		captureEvent('toggle_theme', { from: resolvedTheme, to: nextTheme })
-	}
-}
 
 /**
  * Whether the element with `sentinelId` has scrolled out through the top of
@@ -64,7 +50,6 @@ function useScrolledPastSentinel(
 export function Header() {
 	const pathname = usePathname()
 	const reduceMotion = usePrefersReducedMotion()
-	const toggleTheme = useThemeToggle()
 	const onWriting = pathname.startsWith(WRITING_PATH)
 	const hidden = useScrolledPastSentinel(CONTENT_START_ID, onWriting, pathname)
 	const skipIntroDelay = reduceMotion || pathname !== '/'
@@ -83,15 +68,8 @@ export function Header() {
 				hidden && 'pointer-events-none',
 			)}
 		>
-			<ContactDialog>
-				<HeaderAction label={HEADER_COPY.contact} swatch='bg-apollo' />
-			</ContactDialog>
-			<HeaderAction
-				label={HEADER_COPY.theme}
-				swatch='bg-black dark:bg-white'
-				className='-mt-2'
-				onClick={toggleTheme}
-			/>
+			<Contact />
+			<Theme className='-mt-2' />
 		</motion.nav>
 	)
 }

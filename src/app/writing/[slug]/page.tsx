@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 import { Box } from '@/ui/primitives/Box'
 import { getAuthor } from '@/writing/authors/getAuthor'
-import { ArticleBody } from '@/writing/Article/ArticleBody'
+import { ArticleBody } from '@/writing/Article/ArticleBody/ArticleBody'
 import { ArticleHeader } from '@/writing/Article/ArticleHeader'
 import { ArticleJsonLd } from '@/writing/Article/ArticleJsonLd'
 import { ArticlePager } from '@/writing/Article/ArticlePager/ArticlePager'
 import { ArticleToc } from '@/writing/Article/ArticleToc'
-import { getAdjacentPosts } from '@/writing/posts/getAdjacentPosts'
-import { getPostBySlug } from '@/writing/posts/getPostBySlug'
-import { requirePost } from '@/writing/posts/requirePost'
-import { postStaticParams } from '@/writing/posts/postStaticParams'
-import type { SlugParams } from '@/writing/posts/SlugParams'
+import { getAdjacentPosts } from '@/writing/posts/query/getAdjacentPosts'
+import { getPostBySlug } from '@/writing/posts/query/getPostBySlug'
+import { requirePost } from '@/writing/posts/query/requirePost'
+import { postStaticParams } from '@/writing/posts/query/postStaticParams'
+import type { SlugParams } from '@/writing/posts/model/SlugParams'
 
 /** One page per published post. */
 export const generateStaticParams = postStaticParams

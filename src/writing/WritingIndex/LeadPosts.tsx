@@ -1,5 +1,5 @@
 import { Box } from '@/ui/primitives/Box'
-import type { BlogPostMeta } from '@/writing/posts/BlogPostMeta'
+import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
 import { PostCard } from '@/writing/WritingIndex/PostCard/PostCard'
 
 type LeadPostsProps = {

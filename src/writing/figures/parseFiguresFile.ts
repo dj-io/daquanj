@@ -1,6 +1,6 @@
-import type { BlogFigures } from '@/writing/figures/FigureRecord'
-import { FIGURE_ID_PATTERN } from '@/writing/figures/figureIdPattern'
-import { isRenderableFigureKind } from '@/writing/figures/isRenderableFigureKind'
+import type { BlogFigures } from '@/writing/figures/model/FigureRecord'
+import { FIGURE_ID_PATTERN } from '@/writing/figures/model/figureIdPattern'
+import { isRenderableFigureKind } from '@/writing/figures/model/isRenderableFigureKind'
 
 /** Reads and checks a post's `figures`. Throws on anything malformed. */
 export function parseFiguresFile(slug: string, data: unknown): BlogFigures {

@@ -1,4 +1,4 @@
-import type { FigureKind } from '@/writing/figures/figureKinds'
+import type { FigureKind } from '@/writing/figures/model/figureKinds'
 
 /** The figure drawn on a post's card. */
 export type BlogCoverFigure = {

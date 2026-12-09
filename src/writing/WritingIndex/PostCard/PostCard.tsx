@@ -2,9 +2,9 @@ import Link from 'next/link'
 import { cn } from '@/ui/cn'
 import { Stack } from '@/ui/primitives/Stack'
 import { Text } from '@/ui/primitives/Text'
-import type { BlogPostMeta } from '@/writing/posts/BlogPostMeta'
-import { PostAuthorLine } from '@/writing/posts/PostMeta/PostAuthorLine'
-import { PostDateTopic } from '@/writing/posts/PostMeta/PostDateTopic'
+import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
+import { PostAuthorLine } from '@/writing/WritingIndex/PostMeta/PostAuthorLine'
+import { PostDateTopic } from '@/writing/WritingIndex/PostMeta/PostDateTopic'
 import { PostCardCover } from '@/writing/WritingIndex/PostCard/PostCardCover'
 import {
 	POST_CARD_VARIANTS,

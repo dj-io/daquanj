@@ -1,6 +1,6 @@
 import { Box } from '@/ui/primitives/Box'
 import { Text } from '@/ui/primitives/Text'
-import type { BlogPostMeta } from '@/writing/posts/BlogPostMeta'
+import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
 import { PostListItem } from '@/writing/WritingIndex/Archive/PostList/PostListItem'
 
 type PostListProps = {

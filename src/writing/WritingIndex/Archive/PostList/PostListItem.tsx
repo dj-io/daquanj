@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import { Box } from '@/ui/primitives/Box'
 import { Text } from '@/ui/primitives/Text'
-import type { BlogPostMeta } from '@/writing/posts/BlogPostMeta'
-import { PostAuthorLine } from '@/writing/posts/PostMeta/PostAuthorLine'
-import { PostDateTopic } from '@/writing/posts/PostMeta/PostDateTopic'
+import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
+import { PostAuthorLine } from '@/writing/WritingIndex/PostMeta/PostAuthorLine'
+import { PostDateTopic } from '@/writing/WritingIndex/PostMeta/PostDateTopic'
 
 /** A post as a row in the archive: date and topic, title, authors. */
 export function PostListItem({ post }: { post: BlogPostMeta }) {

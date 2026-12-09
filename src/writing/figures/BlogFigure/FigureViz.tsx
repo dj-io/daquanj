@@ -1,4 +1,4 @@
-import type { FigureRecord } from '@/writing/figures/FigureRecord'
+import type { FigureRecord } from '@/writing/figures/model/FigureRecord'
 import { AlgorithmFigure } from '@/writing/figures/AlgorithmFigure/AlgorithmFigure'
 import { ChartFigure } from '@/writing/figures/ChartFigure/ChartFigure'
 import { CompassFigure } from '@/writing/figures/CompassFigure/CompassFigure'

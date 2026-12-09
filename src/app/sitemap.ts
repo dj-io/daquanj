@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/site/siteUrl'
 import { toUtcDate } from '@/writing/dates/toUtcDate'
-import { getAllPosts } from '@/writing/posts/getAllPosts'
+import { getAllPosts } from '@/writing/posts/query/getAllPosts'
 import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 
 /** sitemap.xml: home, the writing index, each post, and each topic with posts. */

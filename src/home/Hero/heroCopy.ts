@@ -1,4 +1,4 @@
-import type { HeroRole } from '@/home/heroRole/HeroRole'
+import type { HeroRole } from '@/home/Hero/heroRole/HeroRole'
 
 type HeroCopyLink = {
 	label: string

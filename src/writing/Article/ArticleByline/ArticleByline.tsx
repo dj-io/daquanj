@@ -1,9 +1,9 @@
 import { Stack } from '@/ui/primitives/Stack'
 import { Text } from '@/ui/primitives/Text'
-import { AuthorAvatars } from '@/writing/authors/AuthorAvatars'
+import { AuthorAvatars } from '@/writing/authors/AuthorAvatars/AuthorAvatars'
 import { postAuthors } from '@/writing/authors/postAuthors'
 import { formatPostDateLong } from '@/writing/dates/formatPostDateLong'
-import type { BlogPostMeta } from '@/writing/posts/BlogPostMeta'
+import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
 import { BylineAuthors } from '@/writing/Article/ArticleByline/BylineAuthors'
 
 type ArticleBylineProps = {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getPostsByTopic } from '@/writing/posts/getPostsByTopic'
+import { getPostsByTopic } from '@/writing/posts/query/getPostsByTopic'
 import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 import { getTopic } from '@/writing/topics/getTopic'
 import { WritingIndex } from '@/writing/WritingIndex/WritingIndex'

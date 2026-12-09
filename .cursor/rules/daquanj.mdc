@@ -28,7 +28,7 @@ alwaysApply: true
 <file-order>Order depends on what the file exports. Every file starts imports → types → constants. A function module (a plain function, a route handler) follows the stepdown rule (Clean Code, ch. 3 and 5): the exported function comes next, then each helper below its first caller, in call order, so the file reads top-down from what it does to how. A component, hook, class or data object comes last, with its helpers above it, each helper above the ones that call it, so the file reads up to what it builds. Use function declarations for helpers so they hoist.</file-order>
 <naming>
 <pascal>Components, Types, Interfaces. A component's file and its folder (`Hero/Hero.tsx`)</pascal>
-<camel>vars, fns, hooks, props. Every other file and folder (`useIntro.ts`, `projectDates.ts`, `figures/`)</camel>
+<camel>vars, fns, hooks, props. Every other file and folder (`useIntro.ts`, `heroCopy.ts`, `figures/`)</camel>
 <upper>ENV vars & constants. An UPPER_SNAKE constant lives in its camelCase file (`PROJECT_LINKS` in `projectLinks.ts`)</upper>
 <rule>A file is named exactly as its export. No kebab-case or snake_case anywhere. Next's route files keep the names Next gives them.</rule>
 <rule>No two files in a folder may differ only by case (`TimelineDomain.ts` beside `timelineDomain.ts`): macOS filesystems are case-insensitive, so one silently overwrites the other. Name the function for what it does (`projectTimelineDomain`, `buildPaintKit`).</rule>

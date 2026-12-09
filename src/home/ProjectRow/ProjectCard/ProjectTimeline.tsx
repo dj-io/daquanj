@@ -5,9 +5,9 @@ import { TimelineLabel } from '@/ui/Timeline/TimelineLabel'
 import { TimelineLiveEdge } from '@/ui/Timeline/TimelineLiveEdge'
 import { TimelineTrack } from '@/ui/Timeline/TimelineTrack'
 import { trackPercent } from '@/ui/Timeline/trackPercent'
-import type { ProjectDates } from '@/home/projectDates/ProjectDates'
-import type { TimelineDomain } from '@/home/projectDates/TimelineDomain'
-import { resolveSpan } from '@/home/projectDates/resolveSpan'
+import type { ProjectDates } from '@/home/ProjectRow/projectDates/ProjectDates'
+import type { TimelineDomain } from '@/home/ProjectRow/projectDates/TimelineDomain'
+import { resolveSpan } from '@/home/ProjectRow/projectDates/resolveSpan'
 import { SpanLabel } from '@/home/ProjectRow/ProjectCard/SpanLabel'
 
 // Spans narrower than this (% of the track) draw as a dot, not a bar.

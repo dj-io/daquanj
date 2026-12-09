@@ -1,6 +1,6 @@
-import type { BlogFigures } from '@/writing/figures/FigureRecord'
-import { FIGURE_ID_PATTERN } from '@/writing/figures/figureIdPattern'
-import { isRenderableFigureKind } from '@/writing/figures/isRenderableFigureKind'
+import type { BlogFigures } from '@/writing/figures/model/FigureRecord'
+import { FIGURE_ID_PATTERN } from '@/writing/figures/model/figureIdPattern'
+import { isRenderableFigureKind } from '@/writing/figures/model/isRenderableFigureKind'
 import type { FigurePlaceholder } from '@/writing/figures/placeholders/FigurePlaceholder'
 
 /**

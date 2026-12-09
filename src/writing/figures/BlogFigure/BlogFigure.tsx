@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
-import type { FigureRecord } from '@/writing/figures/FigureRecord'
+import type { FigureRecord } from '@/writing/figures/model/FigureRecord'
 import { asString } from '@/writing/figures/spec/asString'
 import { FigureViz } from '@/writing/figures/BlogFigure/FigureViz'
 

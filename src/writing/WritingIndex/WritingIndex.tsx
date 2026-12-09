@@ -1,6 +1,6 @@
 import { Box } from '@/ui/primitives/Box'
 import { Text } from '@/ui/primitives/Text'
-import type { BlogPostMeta } from '@/writing/posts/BlogPostMeta'
+import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
 import type { BlogTopicSlug } from '@/writing/topics/blogTopics'
 import { Archive } from '@/writing/WritingIndex/Archive/Archive'
 import { LeadPosts } from '@/writing/WritingIndex/LeadPosts'

@@ -3,7 +3,7 @@
 import { Box } from '@/ui/primitives/Box'
 import { Stack } from '@/ui/primitives/Stack'
 import { SearchField } from '@/ui/form/SearchField'
-import type { BlogPostMeta } from '@/writing/posts/BlogPostMeta'
+import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
 import { type BlogTopicSlug, BLOG_TOPICS } from '@/writing/topics/blogTopics'
 import { PostList } from '@/writing/WritingIndex/Archive/PostList/PostList'
 import { TopicDropdown } from '@/writing/WritingIndex/Archive/TopicDropdown/TopicDropdown'

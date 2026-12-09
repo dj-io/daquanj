@@ -1,6 +1,6 @@
 import { QuietLink } from '@/ui/primitives/QuietLink'
 import { Text } from '@/ui/primitives/Text'
-import type { BlogPost } from '@/writing/posts/BlogPost'
+import type { BlogPost } from '@/writing/posts/model/BlogPost'
 import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 import { ArticleByline } from '@/writing/Article/ArticleByline/ArticleByline'
 

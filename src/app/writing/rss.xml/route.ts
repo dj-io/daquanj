@@ -1,8 +1,8 @@
 import { FEED_CACHE_CONTROL } from '@/app/writing/feedCacheControl'
 import { SITE_URL } from '@/site/siteUrl'
 import { toUtcDate } from '@/writing/dates/toUtcDate'
-import type { BlogPost } from '@/writing/posts/BlogPost'
-import { getAllPosts } from '@/writing/posts/getAllPosts'
+import type { BlogPost } from '@/writing/posts/model/BlogPost'
+import { getAllPosts } from '@/writing/posts/query/getAllPosts'
 import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 
 /** The writing section's RSS feed. */

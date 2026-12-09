@@ -1,4 +1,4 @@
-import { getAllPosts } from '@/writing/posts/getAllPosts'
+import { getAllPosts } from '@/writing/posts/query/getAllPosts'
 import { WritingIndex } from '@/writing/WritingIndex/WritingIndex'
 
 /** The writing index. */

@@ -1,5 +1,5 @@
 import type { NavLink } from '@/ui/IconLink/NavLink'
-import type { ProjectDates } from '@/home/projectDates/ProjectDates'
+import type { ProjectDates } from '@/home/ProjectRow/projectDates/ProjectDates'
 
 /** A project in the row, and what its hover card says about it. */
 export type Project = NavLink & {

@@ -1,4 +1,4 @@
-import type { ContactMessage } from '@/site/Header/ContactDialog/ContactMessage'
+import type { ContactMessage } from '@/site/Header/Contact/ContactMessage'
 import { EmailCard } from '@/app/api/contact/ContactEmail/EmailCard'
 import { EmailFooter } from '@/app/api/contact/ContactEmail/EmailFooter'
 import { EmailMessage } from '@/app/api/contact/ContactEmail/EmailMessage'
