@@ -1,36 +1,13 @@
 import type { Metadata } from 'next'
-import { SiteFooter } from '@/components/site-footer'
+import type { ReactNode } from 'react'
+import { SiteFooter } from '@/site/SiteFooter/SiteFooter'
+import { WritingLayout } from '@/writing/WritingLayout'
+import { WRITING_METADATA } from '@/writing/writingMetadata'
 
-export const metadata: Metadata = {
-	title: "Writing · Da'Quan Johnson",
-	description:
-		'Field notes from applied AI, shipping software, and the work of thinking clearly.',
-	openGraph: {
-		title: "Writing · Da'Quan Johnson",
-		description:
-			'Field notes from applied AI, shipping software, and the work of thinking clearly.',
-		type: 'website',
-	},
-	alternates: {
-		canonical: '/writing',
-		types: {
-			'application/rss+xml': '/writing/rss.xml',
-		},
-	},
-}
+/** The writing section's metadata. */
+export const metadata: Metadata = WRITING_METADATA
 
-export default function BlogLayout({
-	children,
-}: {
-	children: React.ReactNode
-}) {
-	return (
-		<div className="flex min-h-dvh flex-col bg-background">
-			<div className="flex-1 px-5 pb-8 pt-24 sm:px-8 sm:pt-20">
-				<div id="blog-content-start" className="h-px w-px" aria-hidden />
-				{children}
-			</div>
-			<SiteFooter />
-		</div>
-	)
+/** Every writing page, with the site's footer below. */
+export default function Layout({ children }: { children: ReactNode }) {
+	return <WritingLayout footer={<SiteFooter />}>{children}</WritingLayout>
 }

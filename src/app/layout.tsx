@@ -1,97 +1,25 @@
+import '@/ui/global/globals.css'
+import type { Metadata, Viewport } from 'next'
+import type { ReactNode } from 'react'
+import { PostHogProvider } from '@/analytics/PostHogProvider'
+import { SiteDocument } from '@/site/SiteDocument'
+import { SITE_METADATA } from '@/site/siteMetadata'
+import { SiteShell } from '@/site/SiteShell'
+import { SITE_VIEWPORT } from '@/site/siteViewport'
 
-import type { Metadata, Viewport } from "next";
-import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Header } from "@/components/header";
-import { PostHogProvider } from "@/components/posthog-provider";
-import { IntroProvider } from "@/components/intro-provider";
-import { Crimson_Text } from "next/font/google";
+/** The site's metadata. */
+export const metadata: Metadata = SITE_METADATA
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000')
+/** The site's viewport. */
+export const viewport: Viewport = SITE_VIEWPORT
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "oklch(0.9472 0.0093 106.58)" },
-    { media: "(prefers-color-scheme: dark)",  color: "oklch(0.1595 0.0021 286.16)" },
-  ],
-  title: "a'Quan Johnson",
-  description: "Life Long Learner",
-  authors: [{ name: "Stratum Labs", url: "https://stratumlabs.ai" }],
-  keywords: ["DaquanJ", "Life Long Learner", "AI", "Research", "Write", "Learn", "Keep Thinking", "Anthropic", "OpenAI", "Google", "xAI", "Gemini", "Prompt to Conclusion", "Write with AI", "Learn with AI", "Research with AI", "AI Workspace", "AI Co-worker", "AI Research", "AI Writing", "AI Learning", "NotebookLM"],
-  applicationName: "DaquanJ",
-  generator: "Next.js",
-  robots: "index, follow",
-  icons: {
-    icon: "/favicon.ico",
-  },
-  openGraph: {
-    title: "DaquanJ",
-    description: "Life Long Learner",
-    url: siteUrl,
-    siteName: "DaquanJ",
-    images: [
-      {
-        url: `${siteUrl}/images/gleam_crypto_punk.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "DaquanJ",
-      },
-    ],
-    type: 'website',
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "DaquanJ",
-    description: "Life Long Learner",
-    images: [`${siteUrl}/images/gleam_crypto_punk.jpg`],
-    creator: "@djdoesproduct",
-  },
-  alternates: {
-    canonical: siteUrl,
-  },
-};
-
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-};
-
-const crimsonText = Crimson_Text({
-  weight: ['400', '600', '700'],
-  style: ['normal', 'italic'],
-  subsets: ['latin'],
-  variable: '--font-crimson',
-})
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en" suppressHydrationWarning className={crimsonText.variable}>
-      <body className="font-[family-name:var(--font-family-base)] antialiased bg-background">
-        <PostHogProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            disableTransitionOnChange
-          >
-            <div className="flex min-h-dvh flex-col bg-background">
-              <IntroProvider>
-                <Header />
-                <div className="flex-1 overflow-x-clip bg-background">
-                  {children}
-                </div>
-              </IntroProvider>
-            </div>
-          </ThemeProvider>
-        </PostHogProvider>
-      </body>
-    </html>
-  );
+/** Every page: the document, analytics, then the site's frame. */
+export default function RootLayout({ children }: { children: ReactNode }) {
+	return (
+		<SiteDocument>
+			<PostHogProvider>
+				<SiteShell>{children}</SiteShell>
+			</PostHogProvider>
+		</SiteDocument>
+	)
 }

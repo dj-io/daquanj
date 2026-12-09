@@ -1,6 +1,7 @@
-import { BlogIndex } from '@/components/blog/blog-index'
-import { getAllPosts } from '@/lib/blog'
+import { getAllPosts } from '@/writing/posts/getAllPosts'
+import { WritingIndex } from '@/writing/WritingIndex/WritingIndex'
 
-export default function BlogPage() {
-	return <BlogIndex posts={getAllPosts()} />
+/** The writing index. */
+export default function Page() {
+	return <WritingIndex posts={getAllPosts()} />
 }

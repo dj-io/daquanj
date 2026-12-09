@@ -1,12 +1,7 @@
 import type { MetadataRoute } from 'next'
-import { blogOrigin } from '@/lib/blog'
+import { SITE_ROBOTS } from '@/site/siteRobots'
 
+/** robots.txt. */
 export default function robots(): MetadataRoute.Robots {
-	return {
-		rules: {
-			userAgent: '*',
-			allow: '/',
-		},
-		sitemap: `${blogOrigin()}/sitemap.xml`,
-	}
+	return SITE_ROBOTS
 }

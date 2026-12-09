@@ -1,22 +1,13 @@
-import { notFound } from 'next/navigation'
-import { getAllPosts, getPostBySlug, serializeArticle } from '@/lib/blog'
+import { articleJsonResponse } from '@/writing/feeds/articleJsonResponse'
+import type { SlugParams } from '@/writing/feeds/SlugParams'
+import { postStaticParams } from '@/writing/posts/postStaticParams'
 
-type ArticleJsonProps = {
-	params: Promise<{ slug: string }>
-}
-
+/** One file per published post. */
 export function generateStaticParams() {
-	return getAllPosts().map((post) => ({ slug: post.slug }))
+	return postStaticParams()
 }
 
-export async function GET(_request: Request, { params }: ArticleJsonProps) {
-	const { slug } = await params
-	const post = getPostBySlug(slug)
-	if (!post) notFound()
-
-	return Response.json(serializeArticle(post), {
-		headers: {
-			'Cache-Control': 's-maxage=3600, stale-while-revalidate',
-		},
-	})
+/** The post as JSON. */
+export async function GET(_request: Request, context: SlugParams) {
+	return articleJsonResponse(context)
 }

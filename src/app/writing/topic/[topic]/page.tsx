@@ -1,39 +1,20 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import { BlogIndex } from '@/components/blog/blog-index'
-import { BLOG_TOPICS, getPostsByTopic, getTopic } from '@/lib/blog'
+import { TopicPage } from '@/writing/topics/TopicPage'
+import { topicMetadata } from '@/writing/topics/topicMetadata'
+import type { TopicParams } from '@/writing/topics/TopicParams'
+import { topicStaticParams } from '@/writing/topics/topicStaticParams'
 
-type TopicPageProps = {
-	params: Promise<{ topic: string }>
-}
-
+/** One page per topic. */
 export function generateStaticParams() {
-	return Object.keys(BLOG_TOPICS).map((topic) => ({ topic }))
+	return topicStaticParams()
 }
 
-export async function generateMetadata({ params }: TopicPageProps): Promise<Metadata> {
-	const { topic: slug } = await params
-	const topic = getTopic(slug)
-	if (!topic) return {}
-
-	return {
-		title: `${topic.label} · Writing`,
-		description: topic.description,
-		openGraph: {
-			title: `${topic.label} · Writing`,
-			description: topic.description,
-			type: 'website',
-		},
-		alternates: {
-			canonical: `/writing/topic/${topic.slug}`,
-		},
-	}
+/** The topic page's title and description. */
+export async function generateMetadata(props: TopicParams): Promise<Metadata> {
+	return topicMetadata(props)
 }
 
-export default async function TopicPage({ params }: TopicPageProps) {
-	const { topic: slug } = await params
-	const topic = getTopic(slug)
-	if (!topic) notFound()
-
-	return <BlogIndex posts={getPostsByTopic(topic.slug)} topic={topic.slug} />
+/** The writing index for one topic. */
+export default function Page(props: TopicParams) {
+	return <TopicPage {...props} />
 }

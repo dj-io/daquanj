@@ -27,12 +27,44 @@ alwaysApply: true
 <max-line-length>80</max-line-length>
 <file-order>Stepdown rule (Clean Code, ch. 3 and 5): read top to bottom like a newspaper. Order a module as imports → types → constants → exported functions → private helpers. Place each helper below its first caller, in call order, so every function is followed by the ones it calls. Use function declarations for helpers so they hoist.</file-order>
 <naming>
-<pascal>Components, Types, Interfaces</pascal>
-<kebab>dirs & filenames</kebab>
-<camel>vars, fns, hooks, props</camel>
-<upper>ENV vars & constants</upper>
+<pascal>Components, Types, Interfaces. A component's file and its folder (`Hero/Hero.tsx`)</pascal>
+<camel>vars, fns, hooks, props. Every other file and folder (`useIntro.ts`, `projectDates.ts`, `figures/`)</camel>
+<upper>ENV vars & constants. An UPPER_SNAKE constant lives in its camelCase file (`PROJECT_LINKS` in `projectLinks.ts`)</upper>
+<rule>A file is named exactly as its export. No kebab-case or snake_case anywhere. Next's route files keep the names Next gives them.</rule>
+<rule>No two files in a folder may differ only by case (`TimelineDomain.ts` beside `timelineDomain.ts`): macOS filesystems are case-insensitive, so one silently overwrites the other. Name the function for what it does (`projectTimelineDomain`, `buildPaintKit`).</rule>
 </naming>
 </styling>
+
+<!-- Repo structure -->
+<structure>
+<rule>Feature-driven: code is grouped by what it is about, not by what kind of file it is, so the tree mirrors the site. Each feature module sits directly under `src/`: `home/` (the landing page), `writing/` (the blog), `contact/`, `analytics/`, `site/` (the frame on every page: header, footer, providers). There is no top-level `components/`, `hooks/`, `lib/`, `utils/` or `types/`, and no catch-all module (`common/`, `shared/`). New concept? New module under `src/`.</rule>
+<rule>`app/` is routes only. A route file exports only the names Next reads (`default`, `metadata`, `generateStaticParams`, `GET`, …) and hands off to a feature module.</rule>
+<rule>`ui/` is the site-agnostic toolkit: primitives, shadcn components, icons, and kits like the timeline track. It knows nothing about the site.</rule>
+<rule>Dependencies point one way: `app → feature modules → ui`. `ui/` never imports a feature module; feature modules never import `app/`. A feature may read another feature's data or model, never its components: only `ui/` components are shared. Inside `src/`, import by the `@/` alias only. ESLint enforces these.</rule>
+<rule>Data and copy live in plain `.ts` files beside the components that render them (`projectLinks.ts`, `heroCopy.ts`). Components don't hardcode copy or product facts.</rule>
+<rule>A component with more than a few parts gets a folder named for it, entry file first (`ProjectRow/ProjectRow.tsx`). Each part with parts of its own gets its own folder in turn.</rule>
+<rule>One export per file (a component, hook, function, or one data object, named for the file); types that describe that one thing may sit beside it. At most one component per file, exported or not. A helper used by one module lives in it, unexported. It moves to its own file once a second module needs it.</rule>
+<rule>No sidecars: a hook or helper with a single caller lives in that caller's file, unexported, below the export (stepdown). It moves to its own file once a second module needs it, or when it is a concept the site names: a model or query, a step in a pipeline (a job with steps is a folder of modules), a `ui/` kit operation, copy or data, or what a route hands off to.</rule>
+<rule>No barrels: import from the file that defines the name. No `index` modules, no `export … from`, no export lists.</rule>
+<rule>Vendored exception: shadcn components in `ui/shadcn/` keep their upstream shape (several exports per file, kebab-case names) so the shadcn CLI can keep updating them.</rule>
+</structure>
+
+<!-- Unix philosophy -->
+<unix>
+<rule>Small units that do one thing well beat files that hold several concerns. A unit is easy to name, test, move and delete when it has one job; mixed concerns hide each other and make every change touch more than it should.</rule>
+<rule>A file that grows a second responsibility gets split, not sectioned with comments. If you need a comment to separate parts of a file or a component's JSX, those parts are units.</rule>
+<rule>Size limits follow from this, they aren't the goal: a function past ~50 lines or a module past ~300 is a sign it's doing several things, so find them and name them.</rule>
+<rule>Small, named, single-purpose modules over flexible multi-mode ones. Delete code rather than add a flag to it.</rule>
+</unix>
+
+<!-- Named components -->
+<composition>
+<rule>Components compose named components, not runs of bare `div`s and `span`s. A group of elements that draws one thing (a header, a row, a card, a list) is its own named component, so reading a component top-down reads the page.</rule>
+<rule>Named all the way down: a named component that is itself a run of raw elements (`div`s, or `g` and `path` in artwork) is split again into the parts a reader can point at (`Crown` → `CrownPoints`, `CrownJewel`). Refactoring from the top usually leaves components that are made of several more.</rule>
+<rule>DRY: no style or combination of elements is written twice. The second time it appears it becomes a named primitive or part, or a variant prop on an existing one (`FigureCard`, `QuietLink`, `Eye`, `Text tight`). The same goes for logic: repeated steps become one named function (`requirePost`, `trackLinkClick`).</rule>
+<rule>APIs: props are the API. Prefer variant props backed by a style map (`variant='ruled'`, `size='sm'`) over interacting booleans, and derive the prop type from the map so the map is the source of truth.</rule>
+<rule>Only primitives in `ui/` put `className` or `style` on DOM elements (`div`, `span`, `p`, `section`, …). Feature components draw through primitives and named components, passing a `className` to a primitive only for a small, local adjustment. ESLint enforces this outside `ui/`.</rule>
+</composition>
 
 <!-- React best practices -->
 <react>

@@ -1,16 +1,11 @@
-import { HeroSection } from "@/components/hero";
-import { resolveHeroRole } from "@/lib/constants";
+import { HomePage } from '@/home/HomePage'
+import { FixedSiteFooter } from '@/site/SiteFooter/FixedSiteFooter'
 
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<{ role?: string | string[] }>;
-}) {
-  const { role } = await searchParams
+type HomeProps = {
+	searchParams: Promise<{ role?: string | string[] }>
+}
 
-  return (
-    <main className="flex items-center justify-center min-h-svh overflow-x-clip bg-background">
-      <HeroSection role={resolveHeroRole(role)} />
-    </main>
-  );
+/** The home page, with the site's footer pinned below it. */
+export default function Home({ searchParams }: HomeProps) {
+	return <HomePage searchParams={searchParams} footer={<FixedSiteFooter />} />
 }
