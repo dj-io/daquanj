@@ -1,5 +1,3 @@
-import type { ComponentType } from 'react'
-
 export type HeroRole = 'ai' | 'pe' | 'home'
 
 export type CopyLink = {
@@ -23,11 +21,17 @@ export type SocialLink = {
 	internal?: boolean
 }
 
+// 'YYYY-MM' or 'YYYY-MM-DD'. Omit `end` for ongoing work.
+export type ProjectDates = {
+	start: string
+	end?: string
+}
+
 export type ProjectLink = SocialLink & {
 	info: {
 		about: string
-		timelineIcon: ComponentType<{ className?: string }>
 		timeline: ProjectTimeline
+		dates?: ProjectDates
 		role: string
 		contributions: string
 	}

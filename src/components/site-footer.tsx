@@ -25,18 +25,21 @@ const HOME_LINK = {
 }
 
 function FooterContent({ links }: { links: SocialLink[] }) {
-	const yoe = new Date().getFullYear() - CAREER_START_YEAR - YOE_GAP_YEARS
+	const year = new Date().getFullYear()
+	const yoe = year - CAREER_START_YEAR - YOE_GAP_YEARS
 
 	return (
-		<div className="mx-auto max-w-4xl px-4 py-8 text-center space-y-4">
-			<p className="text-xs text-muted-foreground/60 transition-colors duration-300">
-				Da&apos;Quan Johnson · {yoe} YOE &copy;{' '}
-				{new Date().getFullYear()}
-			</p>
+		<div className='w-full px-4 sm:px-6 pt-8 pb-4 sm:pb-6 text-center'>
 			<SocialLinks
-				className="text-sm"
+				// Mobile: wrap + center. sm and up: span edge to edge.
+				className='w-full flex-wrap gap-y-2 text-sm sm:justify-between'
 				LINKS={links}
 				iconMap={SOCIAL_ICON_MAP}
+				trailing={
+					<span className='uppercase text-grit dark:text-[#9CA3AF]'>
+						Da&apos;Quan Johnson · {yoe} YOE &copy; {year}
+					</span>
+				}
 			/>
 		</div>
 	)
@@ -58,7 +61,7 @@ export function SiteFooter({
 	if (variant === 'fixed') {
 		return (
 			<motion.footer
-				className={cn('fixed bottom-4 left-0 right-0 z-20', className)}
+				className={cn('fixed bottom-0 left-0 right-0 z-20', className)}
 				{...motionProps}
 			>
 				<FooterContent links={links} />

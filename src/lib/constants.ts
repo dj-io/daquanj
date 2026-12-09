@@ -5,7 +5,6 @@ import {
 	ProjectTimeline,
 	SocialLink,
 } from './types'
-import { CheckCircleIcon } from 'lucide-react'
 
 export const INTRO_FADE_DURATION = 0.45
 export const INTRO_FADE_DELAY = 1.7
@@ -79,13 +78,37 @@ export const SOCIAL_LINKS: SocialLink[] = [
 // Project links
 export const PROJECT_LINKS: ProjectLink[] = [
 	{
+		name: 'JAC',
+		url: 'https://jac-dev.vercel.app',
+		handle: 'JAC',
+		info: {
+            about: "A lightweight AI Agent SDK",
+			timeline: 'Active' satisfies ProjectTimeline,
+			dates: { start: '2026-11' },
+            role: "Founder",
+            contributions: "Extracted the agent harness powering Grit into its own standalone Python library, with TypeScript in preview. Responsible for API design, the streaming event model, and the client tool bridge."
+        }
+	},
+	// {
+	// 	name: '@prose-motions/core',
+	// 	url: 'https://www.npmjs.com/package/@prose-motions/core',
+	// 	handle: '@PROSE-MOTIONS/CORE',
+	// 	info: {
+	//             about: "Vim keybindings extension for ProseMirror",
+	// 		timeline: 'Sidelined' satisfies ProjectTimeline,
+	// 		dates: { start: '2025-06-01', end: '2025-06-02' },
+	//             role: "Maintainer",
+	//             contributions: "Created drop-in Vim motions library for ProseMirror, addressing 2-year community request. Ongoing maintenance and support."
+	//         }
+	// },
+	{
 		name: 'Grit',
 		url: 'https://gritai.app',
 		handle: 'GRIT',
 		info: {
             about: "The AI Research Agent",
-			timelineIcon: CheckCircleIcon,
 			timeline: 'Active' satisfies ProjectTimeline,
+			dates: { start: '2025-09' },
             role: "Founder",
             contributions: "0→1 product strategy, customer discovery, fundraising, and full product delivery."
         }
@@ -96,43 +119,41 @@ export const PROJECT_LINKS: ProjectLink[] = [
 		handle: 'WTI',
 		info: {
             about: "Xcelerate — CCaaS on Twilio Flex",
-			timelineIcon: CheckCircleIcon,
 			timeline: 'Completed' satisfies ProjectTimeline,
+			dates: { start: '2021-08', end: '2024-11' },
             role: "Software Engineer II",
             contributions: "Built a CRM-agnostic, multi-tenant integration layer for Salesforce, HubSpot, and Zendesk, plus agent notifications and custom client solutions.",
         }
 	},
 	{
-		name: 'FreightFi',
-		url: 'https://freightfi.app',
-		handle: 'FREIGHTFI',
+		name: 'Per Scholas',
+		url: 'https://perscholas.org',
+		handle: 'PER SCHOLAS',
 		info: {
-            about: "AI Freight Reconciliation for Billing Teams & Brokers",
-			timelineIcon: CheckCircleIcon,
-            timeline: 'Completed' satisfies ProjectTimeline,
-            role: "AI Consultant",
-			contributions: "Translated founder's vision into an AI-first product roadmap, securing pilot deals & VC interest. Completed 6 weeks of product delivery support.",
+            about: "Tech training nonprofit",
+			timeline: 'Completed' satisfies ProjectTimeline,
+			dates: { start: '2020-12', end: '2021-08' },
+            role: "Instructional Associate",
+            contributions: "Supported 30+ students through DSA, OOP, and software architecture, with twice-weekly office hours for one-on-one help on concepts and assignments.",
         }
 	},
-	{
-		name: '@prose-motions/core',
-		url: 'https://www.npmjs.com/package/@prose-motions/core',
-		handle: '@PROSE-MOTIONS/CORE',
-		info: {
-            about: "Vim keybindings extension for ProseMirror",
-			timelineIcon: CheckCircleIcon,
-			timeline: 'Sidelined' satisfies ProjectTimeline,
-            role: "Maintainer",
-            contributions: "Created drop-in Vim motions library for ProseMirror, addressing 2-year community request. Ongoing maintenance and support."
-        }
-	},
+	// {
+	// 	name: 'FreightFi',
+	// 	url: 'https://freightfi.app',
+	// 	handle: 'FREIGHTFI',
+	// 	info: {
+	//         about: "AI Freight Reconciliation for Billing Teams & Brokers",
+	//         timeline: 'Completed' satisfies ProjectTimeline,
+	//         role: "AI Consultant",
+	// 		contributions: "Translated founder's vision into an AI-first product roadmap, securing pilot deals & VC interest. Completed 6 weeks of product delivery support.",
+	//     }
+	// },
 	// {
 	// 	name: 'Stratum Labs',
 	// 	url: 'https://stratumlabs.ai',
 	// 	handle: 'STRATUM LABS',
 	// 	info: {
 	//         about: "AI Consulting Agency",
-	//         timelineIcon: CheckCircleIcon,
 	//         timeline: "Active",
 	//         role: "Founder",
 	//         contributions: "Customer discovery, product strategy, and full product delivery."

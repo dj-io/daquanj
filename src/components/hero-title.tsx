@@ -72,7 +72,7 @@ export function HeroTitle ({ introComplete, role }: HeroTitleProps) {
 				}}
 				className={
 					showContent
-						? 'relative h-24 w-24'
+						? 'relative h-28 w-28'
 						: 'fixed inset-0 z-50 m-auto h-[min(72vw,70svh,440px)] w-[min(72vw,70svh,440px)]'
 				}
 			>

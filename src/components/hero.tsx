@@ -46,7 +46,7 @@ export function HeroSection ({ role }: HeroSectionProps) {
 						: 'overflow-visible',
 				)}
 			>
-				<div className="mx-auto max-w-5xl px-4 py-10 md:py-20 sm:px-6 lg:px-8 space-y-12">
+				<div className="mx-auto max-w-5xl px-4 pt-16 pb-10 md:pt-36 md:pb-20 sm:px-6 lg:px-8 space-y-12">
 					<div className="flex flex-col items-center text-center justify-center">
 						<HeroTitle introComplete={introComplete} role={role} />
 						<HeroBody introComplete={introComplete} />
@@ -72,7 +72,7 @@ export function HeroSection ({ role }: HeroSectionProps) {
 					duration: INTRO_FADE_DURATION,
 					delay: shouldReduceMotion ? 0 : INTRO_FADE_DELAY,
 				}}
-				className="pointer-events-none fixed left-0 right-0 h-30 z-20 backdrop-blur-2xl bg-background/40"
+				className="pointer-events-none fixed left-0 right-0 h-26 z-20 backdrop-blur-2xl bg-background/40"
 				style={{
 					bottom: '-2px',
 					WebkitMaskImage:

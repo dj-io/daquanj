@@ -9,7 +9,7 @@ export default async function Home({
   const { role } = await searchParams
 
   return (
-    <main className="flex items-center justify-center min-h-[95vh] overflow-x-clip bg-background">
+    <main className="flex items-center justify-center min-h-svh overflow-x-clip bg-background">
       <HeroSection role={resolveHeroRole(role)} />
     </main>
   );
