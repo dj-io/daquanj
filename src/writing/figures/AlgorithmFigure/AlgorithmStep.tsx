@@ -16,6 +16,18 @@ type AlgorithmStepProps = {
 	fallbackNumber: number
 }
 
+function withBold(text: string) {
+	return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+		part.startsWith('**') && part.endsWith('**') ? (
+			<Text key={index} as='strong' tone='default' weight='semibold'>
+				{part.slice(2, -2)}
+			</Text>
+		) : (
+			part
+		),
+	)
+}
+
 /** One numbered line of pseudocode; `**words**` are set in bold. */
 export function AlgorithmStep({ line, fallbackNumber }: AlgorithmStepProps) {
 	const indent = typeof line.indent === 'number' ? line.indent : 0
@@ -32,17 +44,5 @@ export function AlgorithmStep({ line, fallbackNumber }: AlgorithmStepProps) {
 			</Text>
 			<Text className='text-foreground/90'>{withBold(line.text ?? '')}</Text>
 		</Stack>
-	)
-}
-
-function withBold(text: string) {
-	return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
-		part.startsWith('**') && part.endsWith('**') ? (
-			<Text key={index} as='strong' tone='default' weight='semibold'>
-				{part.slice(2, -2)}
-			</Text>
-		) : (
-			part
-		),
 	)
 }

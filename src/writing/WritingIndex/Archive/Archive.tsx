@@ -15,25 +15,11 @@ type ArchiveProps = {
 	topic?: BlogTopicSlug
 }
 
-/** Older posts, filterable by topic and searchable. */
-export function Archive({ posts, topic }: ArchiveProps) {
-	const filter = useArchiveFilter(posts, topic)
-	if (posts.length === 0 && !filter.filtering) return null
-
-	return (
-		<Box className='mt-10'>
-			<Stack direction='row' align='center' className='mb-6 gap-3'>
-				<TopicDropdown active={filter.activeTopic} onChange={filter.setActiveTopic} />
-				<SearchField
-					value={filter.query}
-					onChange={filter.setQuery}
-					label='Search writing'
-					className='ml-auto w-[min(100%,13.5rem)] sm:w-56'
-				/>
-			</Stack>
-			<PostList posts={filter.visiblePosts} />
-		</Box>
-	)
+function matchesQuery(post: BlogPostMeta, needle: string) {
+	const topic = BLOG_TOPICS[post.topic].label
+	return `${post.title} ${post.description} ${topic}`
+		.toLowerCase()
+		.includes(needle)
 }
 
 /** The archive's search and topic filter, and the posts that pass both. */
@@ -62,9 +48,23 @@ function useArchiveFilter(posts: BlogPostMeta[], topic?: BlogTopicSlug) {
 	}
 }
 
-function matchesQuery(post: BlogPostMeta, needle: string) {
-	const topic = BLOG_TOPICS[post.topic].label
-	return `${post.title} ${post.description} ${topic}`
-		.toLowerCase()
-		.includes(needle)
+/** Older posts, filterable by topic and searchable. */
+export function Archive({ posts, topic }: ArchiveProps) {
+	const filter = useArchiveFilter(posts, topic)
+	if (posts.length === 0 && !filter.filtering) return null
+
+	return (
+		<Box className='mt-10'>
+			<Stack direction='row' align='center' className='mb-6 gap-3'>
+				<TopicDropdown active={filter.activeTopic} onChange={filter.setActiveTopic} />
+				<SearchField
+					value={filter.query}
+					onChange={filter.setQuery}
+					label='Search writing'
+					className='ml-auto w-[min(100%,13.5rem)] sm:w-56'
+				/>
+			</Stack>
+			<PostList posts={filter.visiblePosts} />
+		</Box>
+	)
 }

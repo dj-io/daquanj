@@ -37,44 +37,10 @@ const scrawlFont = Permanent_Marker({
 	display: 'swap',
 })
 
-/**
- * A neo-expressionist painting drawn in SVG, layer over layer, that paints
- * itself in when it scrolls into view.
- */
-export function PaintingFigure({ spec, id = 'painting' }: PaintingFigureProps) {
-	const svgRef = useRef<SVGSVGElement>(null)
-	const kit = buildPaintKit(id, asBoolean(spec.animate) ?? true)
-	usePaintEntrance(svgRef, kit.animate)
-
-	return (
-		<paintKitContext.Provider value={kit}>
-		<svg
-			ref={svgRef}
-			viewBox='0 0 800 820'
-			className={cn(scrawlFont.className, 'h-auto w-full overflow-visible')}
-			aria-hidden
-		>
-			<PaintingFilters />
-			<Canvas />
-			<g
-				fill='none'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-				filter={`url(#${kit.stick})`}
-			>
-				<ImpastoSwipes />
-				<Underdrawing />
-				<Skull />
-				<Mask />
-				<BoxAndPyramid />
-				<Crown />
-				<Palimpsest />
-				<Hieroglyphs />
-			</g>
-			<ScrawledLabels />
-		</svg>
-		</paintKitContext.Provider>
-	)
+// A layer's `animationDelay`, in ms; 0 if it has none.
+function delayOf(node: Element) {
+	const ms = Number.parseFloat((node as SVGElement).style.animationDelay)
+	return Number.isFinite(ms) ? ms : 0
 }
 
 /**
@@ -134,10 +100,8 @@ function usePaintEntrance(
 	}, [svgRef, animate, reduceMotion])
 }
 
-// A layer's `animationDelay`, in ms; 0 if it has none.
-function delayOf(node: Element) {
-	const ms = Number.parseFloat((node as SVGElement).style.animationDelay)
-	return Number.isFinite(ms) ? ms : 0
+function filterId(id: string, name: string) {
+	return `${id.replace(/[^a-zA-Z0-9_-]+/g, '-')}-${name}`
 }
 
 /**
@@ -157,6 +121,42 @@ function buildPaintKit(id: string, animate: boolean): PaintKit {
 	}
 }
 
-function filterId(id: string, name: string) {
-	return `${id.replace(/[^a-zA-Z0-9_-]+/g, '-')}-${name}`
+/**
+ * A neo-expressionist painting drawn in SVG, layer over layer, that paints
+ * itself in when it scrolls into view.
+ */
+export function PaintingFigure({ spec, id = 'painting' }: PaintingFigureProps) {
+	const svgRef = useRef<SVGSVGElement>(null)
+	const kit = buildPaintKit(id, asBoolean(spec.animate) ?? true)
+	usePaintEntrance(svgRef, kit.animate)
+
+	return (
+		<paintKitContext.Provider value={kit}>
+		<svg
+			ref={svgRef}
+			viewBox='0 0 800 820'
+			className={cn(scrawlFont.className, 'h-auto w-full overflow-visible')}
+			aria-hidden
+		>
+			<PaintingFilters />
+			<Canvas />
+			<g
+				fill='none'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				filter={`url(#${kit.stick})`}
+			>
+				<ImpastoSwipes />
+				<Underdrawing />
+				<Skull />
+				<Mask />
+				<BoxAndPyramid />
+				<Crown />
+				<Palimpsest />
+				<Hieroglyphs />
+			</g>
+			<ScrawledLabels />
+		</svg>
+		</paintKitContext.Provider>
+	)
 }

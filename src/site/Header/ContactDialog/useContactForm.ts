@@ -9,6 +9,14 @@ const EMPTY_FORM: ContactMessage = { name: '', email: '', message: '' }
 
 type Status = { tone: 'error' | 'success'; text: string }
 
+function postContact(form: ContactMessage) {
+	return fetch('/api/contact', {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(form),
+	})
+}
+
 /** The contact form's fields and submission, posted to /api/contact. */
 export function useContactForm() {
 	const [form, setForm] = useState(EMPTY_FORM)
@@ -55,12 +63,4 @@ export function useContactForm() {
 		submit,
 		clearStatus: () => setStatus(undefined),
 	}
-}
-
-function postContact(form: ContactMessage) {
-	return fetch('/api/contact', {
-		method: 'POST',
-		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify(form),
-	})
 }

@@ -17,6 +17,15 @@ const HOME_LINK: NavLink = {
 	internal: true,
 }
 
+/** The footer's links; on writing pages, Writing becomes a way home. */
+function useFooterLinks(): NavLink[] {
+	const pathname = usePathname()
+	if (!pathname.startsWith(WRITING_PATH)) return SOCIAL_LINKS
+	return SOCIAL_LINKS.map((link) =>
+		link.name === 'Writing' ? HOME_LINK : link,
+	)
+}
+
 /**
  * The footer's row: social links, then the copyright. Wraps and centers on
  * mobile; from `sm` up it spans the page edge to edge.
@@ -41,14 +50,5 @@ export function FooterLinks() {
 			))}
 			<Copyright />
 		</Stack>
-	)
-}
-
-/** The footer's links; on writing pages, Writing becomes a way home. */
-function useFooterLinks(): NavLink[] {
-	const pathname = usePathname()
-	if (!pathname.startsWith(WRITING_PATH)) return SOCIAL_LINKS
-	return SOCIAL_LINKS.map((link) =>
-		link.name === 'Writing' ? HOME_LINK : link,
 	)
 }

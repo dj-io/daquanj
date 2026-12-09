@@ -13,50 +13,6 @@ import { useMemo, useState } from 'react'
 import type { TableRowSpec } from '@/writing/figures/TableFigure/TableRowSpec'
 import type { TableColumnSpec } from '@/writing/figures/TableFigure/TableColumnSpec'
 
-/** A data table; with `sortable`, each heading sorts by its column. */
-export function TableFigure({ spec }: { spec: Record<string, unknown> }) {
-	const title = asString(spec.title)
-	const sortable = asBoolean(spec.sortable) ?? false
-	const columns = readColumns(spec)
-	const { sortedRows, sortKey, direction, sortBy } = useSortedRows(readRows(spec))
-
-	return (
-		<FigureCard>
-			{title ? <FigureCardHeader title={title} /> : null}
-			<Table>
-				<TableHeader>
-					<TableRow className='bg-muted/60 hover:bg-muted/60'>
-						{columns.map((column) => (
-							<TableHead
-								key={column.key}
-								className={cn(
-									'h-auto whitespace-normal px-4 py-3 text-[0.72rem] font-semibold uppercase tracking-wider text-muted-foreground',
-									ALIGN_STYLES[column.align],
-								)}
-							>
-								{sortable ? (
-									<SortButton
-										label={column.label}
-										direction={sortKey === column.key ? direction : undefined}
-										onSort={() => sortBy(column.key)}
-									/>
-								) : (
-									column.label
-								)}
-							</TableHead>
-						))}
-					</TableRow>
-				</TableHeader>
-				<TableBody>
-					{sortedRows.map((row, index) => (
-						<TableFigureRow key={index} row={row} columns={columns} />
-					))}
-				</TableBody>
-			</Table>
-		</FigureCard>
-	)
-}
-
 /** Sortable rows: sort by a column, or flip the order if already sorted by it. */
 function useSortedRows(rows: TableRowSpec[]) {
 	const [sortKey, setSortKey] = useState<string>()
@@ -118,4 +74,48 @@ function readRows(spec: Record<string, unknown>): TableRowSpec[] {
 				: {}
 		return [{ cells, highlight: Boolean(record.highlight) }]
 	})
+}
+
+/** A data table; with `sortable`, each heading sorts by its column. */
+export function TableFigure({ spec }: { spec: Record<string, unknown> }) {
+	const title = asString(spec.title)
+	const sortable = asBoolean(spec.sortable) ?? false
+	const columns = readColumns(spec)
+	const { sortedRows, sortKey, direction, sortBy } = useSortedRows(readRows(spec))
+
+	return (
+		<FigureCard>
+			{title ? <FigureCardHeader title={title} /> : null}
+			<Table>
+				<TableHeader>
+					<TableRow className='bg-muted/60 hover:bg-muted/60'>
+						{columns.map((column) => (
+							<TableHead
+								key={column.key}
+								className={cn(
+									'h-auto whitespace-normal px-4 py-3 text-[0.72rem] font-semibold uppercase tracking-wider text-muted-foreground',
+									ALIGN_STYLES[column.align],
+								)}
+							>
+								{sortable ? (
+									<SortButton
+										label={column.label}
+										direction={sortKey === column.key ? direction : undefined}
+										onSort={() => sortBy(column.key)}
+									/>
+								) : (
+									column.label
+								)}
+							</TableHead>
+						))}
+					</TableRow>
+				</TableHeader>
+				<TableBody>
+					{sortedRows.map((row, index) => (
+						<TableFigureRow key={index} row={row} columns={columns} />
+					))}
+				</TableBody>
+			</Table>
+		</FigureCard>
+	)
 }

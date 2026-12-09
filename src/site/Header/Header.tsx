@@ -17,42 +17,6 @@ import { useEffect, useState } from 'react'
 // once that mark scrolls out of view.
 const CONTENT_START_ID = 'blog-content-start'
 
-/** The top-left actions: contact and theme. Fades in after the intro. */
-export function Header() {
-	const pathname = usePathname()
-	const reduceMotion = usePrefersReducedMotion()
-	const toggleTheme = useThemeToggle()
-	const onWriting = pathname.startsWith(WRITING_PATH)
-	const hidden = useScrolledPastSentinel(CONTENT_START_ID, onWriting, pathname)
-	const skipIntroDelay = reduceMotion || pathname !== '/'
-
-	return (
-		<motion.nav
-			initial={reduceMotion ? false : { opacity: 0, y: 0 }}
-			animate={hidden ? { opacity: 0, y: '-120%' } : { opacity: 1, y: 0 }}
-			transition={{
-				duration: hidden ? 0.3 : INTRO_FADE.duration,
-				delay: hidden || skipIntroDelay ? 0 : INTRO_FADE.delay,
-				ease: 'easeOut',
-			}}
-			className={cn(
-				'fixed left-4 top-2 z-50 flex flex-col items-center bg-transparent',
-				hidden && 'pointer-events-none',
-			)}
-		>
-			<ContactDialog>
-				<HeaderAction label={HEADER_COPY.contact} swatch='bg-apollo' />
-			</ContactDialog>
-			<HeaderAction
-				label={HEADER_COPY.theme}
-				swatch='bg-black dark:bg-white'
-				className='-mt-2'
-				onClick={toggleTheme}
-			/>
-		</motion.nav>
-	)
-}
-
 /** Flips between light and dark, and records the switch. */
 function useThemeToggle() {
 	const { setTheme, resolvedTheme } = useTheme()
@@ -94,4 +58,40 @@ function useScrolledPastSentinel(
 	}, [sentinelId, enabled, pathname])
 
 	return enabled && scrolledPastOn === pathname
+}
+
+/** The top-left actions: contact and theme. Fades in after the intro. */
+export function Header() {
+	const pathname = usePathname()
+	const reduceMotion = usePrefersReducedMotion()
+	const toggleTheme = useThemeToggle()
+	const onWriting = pathname.startsWith(WRITING_PATH)
+	const hidden = useScrolledPastSentinel(CONTENT_START_ID, onWriting, pathname)
+	const skipIntroDelay = reduceMotion || pathname !== '/'
+
+	return (
+		<motion.nav
+			initial={reduceMotion ? false : { opacity: 0, y: 0 }}
+			animate={hidden ? { opacity: 0, y: '-120%' } : { opacity: 1, y: 0 }}
+			transition={{
+				duration: hidden ? 0.3 : INTRO_FADE.duration,
+				delay: hidden || skipIntroDelay ? 0 : INTRO_FADE.delay,
+				ease: 'easeOut',
+			}}
+			className={cn(
+				'fixed left-4 top-2 z-50 flex flex-col items-center bg-transparent',
+				hidden && 'pointer-events-none',
+			)}
+		>
+			<ContactDialog>
+				<HeaderAction label={HEADER_COPY.contact} swatch='bg-apollo' />
+			</ContactDialog>
+			<HeaderAction
+				label={HEADER_COPY.theme}
+				swatch='bg-black dark:bg-white'
+				className='-mt-2'
+				onClick={toggleTheme}
+			/>
+		</motion.nav>
+	)
 }

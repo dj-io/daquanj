@@ -19,24 +19,15 @@ const MAX_STEP = 0.033
 
 const { degreesPerRadian, origin, restOpening, restSpin } = COMPASS_GEOMETRY
 
-/** A compass that drops in and opens, beside a short label. */
-export function CompassFigure({ spec }: { spec: Record<string, unknown> }) {
-	const rootRef = useRef<HTMLDivElement>(null)
-	const svgRef = useRef<SVGSVGElement>(null)
-	const animate = asBoolean(spec.animate) ?? true
-	const label = asString(spec.label) ?? DEFAULT_LABEL
-	useCompassEntrance(rootRef, svgRef, animate)
-
-	return (
-		<Stack ref={rootRef} direction='row' align='center' gap='none' className='gap-3'>
-			<CompassDrawing ref={svgRef} animate={animate} />
-			{label ? (
-				<Text className='whitespace-nowrap text-[1.05rem] leading-[1.7] text-foreground/90'>
-					{label}
-				</Text>
-			) : null}
-		</Stack>
-	)
+/** Moves the drawing's parts to a pose. */
+function poseCompass(
+	svg: Selection<SVGSVGElement, unknown, null, undefined>,
+	{ opening, y }: CompassPose,
+) {
+	svg.select('[data-part="world"]').attr('transform', `translate(${origin.x} ${origin.y + y})`)
+	svg.select('[data-part="spin"]').attr('transform', `rotate(${restSpin * degreesPerRadian})`)
+	svg.select('[data-part="pencil"]').attr('transform', `rotate(${-opening * degreesPerRadian})`)
+	svg.select('[data-part="guide"]').attr('opacity', 0.45 * Math.min(1, opening / restOpening))
 }
 
 /**
@@ -96,13 +87,22 @@ function useCompassEntrance(
 	}, [rootRef, svgRef, enabled, reduceMotion])
 }
 
-/** Moves the drawing's parts to a pose. */
-function poseCompass(
-	svg: Selection<SVGSVGElement, unknown, null, undefined>,
-	{ opening, y }: CompassPose,
-) {
-	svg.select('[data-part="world"]').attr('transform', `translate(${origin.x} ${origin.y + y})`)
-	svg.select('[data-part="spin"]').attr('transform', `rotate(${restSpin * degreesPerRadian})`)
-	svg.select('[data-part="pencil"]').attr('transform', `rotate(${-opening * degreesPerRadian})`)
-	svg.select('[data-part="guide"]').attr('opacity', 0.45 * Math.min(1, opening / restOpening))
+/** A compass that drops in and opens, beside a short label. */
+export function CompassFigure({ spec }: { spec: Record<string, unknown> }) {
+	const rootRef = useRef<HTMLDivElement>(null)
+	const svgRef = useRef<SVGSVGElement>(null)
+	const animate = asBoolean(spec.animate) ?? true
+	const label = asString(spec.label) ?? DEFAULT_LABEL
+	useCompassEntrance(rootRef, svgRef, animate)
+
+	return (
+		<Stack ref={rootRef} direction='row' align='center' gap='none' className='gap-3'>
+			<CompassDrawing ref={svgRef} animate={animate} />
+			{label ? (
+				<Text className='whitespace-nowrap text-[1.05rem] leading-[1.7] text-foreground/90'>
+					{label}
+				</Text>
+			) : null}
+		</Stack>
+	)
 }

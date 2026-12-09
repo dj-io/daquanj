@@ -2,6 +2,14 @@ import type { ReactNode } from 'react'
 import { DashedLink } from '@/ui/primitives/DashedLink'
 import type { HeroCopy } from '@/home/Hero/heroCopy'
 
+// Each link's first place in the body, in reading order.
+function findLinks({ body, bodyLinks = [] }: HeroCopy) {
+	return bodyLinks
+		.map((link) => ({ ...link, index: body.indexOf(link.label) }))
+		.filter((link) => link.index !== -1)
+		.sort((a, b) => a.index - b.index)
+}
+
 /** The hero's body, with each `bodyLinks` label turned into its link. */
 export function LinkedCopy({ copy }: { copy: HeroCopy }) {
 	const hits = findLinks(copy)
@@ -21,12 +29,4 @@ export function LinkedCopy({ copy }: { copy: HeroCopy }) {
 	if (cursor < copy.body.length) nodes.push(copy.body.slice(cursor))
 
 	return <>{nodes}</>
-}
-
-// Each link's first place in the body, in reading order.
-function findLinks({ body, bodyLinks = [] }: HeroCopy) {
-	return bodyLinks
-		.map((link) => ({ ...link, index: body.indexOf(link.label) }))
-		.filter((link) => link.index !== -1)
-		.sort((a, b) => a.index - b.index)
 }

@@ -33,29 +33,6 @@ import { ProseTableCell } from '@/writing/Article/prose/ProseTableCell'
 import { ProseTableHeader } from '@/writing/Article/prose/ProseTableHeader'
 import { ProseTitle } from '@/writing/Article/prose/ProseTitle'
 
-/** The post's Markdown, drawn with the site's prose and figures. */
-export function ArticleBody({ post }: { post: BlogPost }) {
-	// Load the lead image first; failing that, the first figure.
-	const priorityFigureId =
-		post.figureIds.find((id) => post.figures[id]?.kind === 'image') ??
-		post.figureIds[0]
-
-	return (
-		<Box className='blog-prose mt-8'>
-			<MDXRemote
-				source={adaptArticleMarkdown(post.content)}
-				components={createMdxComponents(post.figures, priorityFigureId)}
-				options={{
-					mdxOptions: {
-						remarkPlugins: [remarkGfm],
-						rehypePlugins: [rehypeSlug],
-					},
-				}}
-			/>
-		</Box>
-	)
-}
-
 /**
  * What MDX draws each Markdown element and post component with.
  * @param figures the post's figures, looked up by `<BlogFigure id>`.
@@ -99,4 +76,27 @@ function createMdxComponents(
 			/>
 		),
 	}
+}
+
+/** The post's Markdown, drawn with the site's prose and figures. */
+export function ArticleBody({ post }: { post: BlogPost }) {
+	// Load the lead image first; failing that, the first figure.
+	const priorityFigureId =
+		post.figureIds.find((id) => post.figures[id]?.kind === 'image') ??
+		post.figureIds[0]
+
+	return (
+		<Box className='blog-prose mt-8'>
+			<MDXRemote
+				source={adaptArticleMarkdown(post.content)}
+				components={createMdxComponents(post.figures, priorityFigureId)}
+				options={{
+					mdxOptions: {
+						remarkPlugins: [remarkGfm],
+						rehypePlugins: [rehypeSlug],
+					},
+				}}
+			/>
+		</Box>
+	)
 }

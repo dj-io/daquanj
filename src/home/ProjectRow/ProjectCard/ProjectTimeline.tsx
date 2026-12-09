@@ -18,6 +18,15 @@ type ProjectTimelineProps = {
 	domain: TimelineDomain
 }
 
+function yearTicks(domain: TimelineDomain) {
+	const ticks: number[] = []
+	const lastYear = domain.end.getFullYear()
+	for (let year = domain.start.getFullYear() + 1; year <= lastYear; year++) {
+		ticks.push(trackPercent(new Date(year, 0, 1), domain))
+	}
+	return ticks
+}
+
 /**
  * One project's span on the shared timeline, labelled with its own dates.
  * Ongoing work runs to the live edge at the right.
@@ -50,13 +59,4 @@ export function ProjectTimeline({ dates, domain }: ProjectTimelineProps) {
 			</TimelineLabel>
 		</Stack>
 	)
-}
-
-function yearTicks(domain: TimelineDomain) {
-	const ticks: number[] = []
-	const lastYear = domain.end.getFullYear()
-	for (let year = domain.start.getFullYear() + 1; year <= lastYear; year++) {
-		ticks.push(trackPercent(new Date(year, 0, 1), domain))
-	}
-	return ticks
 }
