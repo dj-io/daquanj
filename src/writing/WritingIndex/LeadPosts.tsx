@@ -1,4 +1,6 @@
+import { TileGrid } from '@/ui/layout/TileGrid'
 import { Box } from '@/ui/primitives/Box'
+
 import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
 import { PostCard } from '@/writing/WritingIndex/PostCard/PostCard'
 
@@ -13,11 +15,11 @@ export function LeadPosts({ lead, tiles }: LeadPostsProps) {
 		<Box className='space-y-4'>
 			<PostCard post={lead} variant='lead' />
 			{tiles.length > 0 && (
-				<Box className='grid grid-cols-2 gap-4'>
+				<TileGrid>
 					{tiles.map((post) => (
 						<PostCard key={post.slug} post={post} variant='tile' />
 					))}
-				</Box>
+				</TileGrid>
 			)}
 		</Box>
 	)

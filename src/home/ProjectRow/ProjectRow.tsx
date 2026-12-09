@@ -21,9 +21,10 @@ export function ProjectRow({ introComplete }: { introComplete: boolean }) {
 	return (
 		<motion.div
 			{...riseInProps(showContent, reduceMotion, { duration: INTRO_FADE.duration, delay: 0.4 })}
-			className='z-10 mt-18 flex flex-col items-center justify-center gap-10 text-center sm:mt-20'
+			className='z-10 mt-18 sm:mt-20'
 		>
-			<Stack direction='row' justify='center' wrap className='gap-6 gap-x-20 text-lg'>
+			<Stack direction='row' justify='center' wrap className='gap-6 gap-x-20'>
+
 				{PROJECTS.map((project) => (
 					<ProjectPopover key={project.name} project={project} domain={domain} />
 				))}

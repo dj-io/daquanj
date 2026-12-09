@@ -1,13 +1,14 @@
 'use client'
 
-import { cn } from '@/ui/cn'
-import { FigureCard } from '@/writing/figures/FigureCard/FigureCard'
-import { FigureCardHeader } from '@/writing/figures/FigureCard/FigureCardHeader'
-import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/ui/shadcn/table'
+import { DataTableHead } from '@/ui/DataTable/DataTableHead'
+import { DataTableHeadRow } from '@/ui/DataTable/DataTableHeadRow'
+import { SortButton } from '@/ui/DataTable/SortButton'
+import { FigureCard } from '@/ui/FigureCard/FigureCard'
+import { FigureCardHeader } from '@/ui/FigureCard/FigureCardHeader'
+import { Table, TableBody, TableHeader } from '@/ui/shadcn/table'
 import { asBoolean } from '@/writing/figures/spec/asBoolean'
 import { asString } from '@/writing/figures/spec/asString'
-import { ALIGN_STYLES } from '@/writing/figures/TableFigure/alignStyles'
-import { SortButton } from '@/writing/figures/TableFigure/SortButton'
+
 import { TableFigureRow } from '@/writing/figures/TableFigure/TableFigureRow'
 import { useMemo, useState } from 'react'
 import type { TableRowSpec } from '@/writing/figures/TableFigure/TableRowSpec'
@@ -88,15 +89,9 @@ export function TableFigure({ spec }: { spec: Record<string, unknown> }) {
 			{title ? <FigureCardHeader title={title} /> : null}
 			<Table>
 				<TableHeader>
-					<TableRow className='bg-muted/60 hover:bg-muted/60'>
+					<DataTableHeadRow>
 						{columns.map((column) => (
-							<TableHead
-								key={column.key}
-								className={cn(
-									'h-auto whitespace-normal px-4 py-3 text-[0.72rem] font-semibold uppercase tracking-wider text-muted-foreground',
-									ALIGN_STYLES[column.align],
-								)}
-							>
+							<DataTableHead key={column.key} align={column.align}>
 								{sortable ? (
 									<SortButton
 										label={column.label}
@@ -106,9 +101,10 @@ export function TableFigure({ spec }: { spec: Record<string, unknown> }) {
 								) : (
 									column.label
 								)}
-							</TableHead>
+							</DataTableHead>
 						))}
-					</TableRow>
+					</DataTableHeadRow>
+
 				</TableHeader>
 				<TableBody>
 					{sortedRows.map((row, index) => (

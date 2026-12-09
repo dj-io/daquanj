@@ -20,7 +20,8 @@ export function HeroTitle({ introComplete, role }: HeroTitleProps) {
 	const showContent = introComplete || reduceMotion
 
 	return (
-		<Stack align='center' justify='center' className='z-10 max-w-3xl gap-18 text-center'>
+		<Stack align='center' justify='center' textAlign='center' className='z-10 max-w-3xl gap-18'>
+
 			<HeroAvatar
 				settled={showContent}
 				reduceMotion={reduceMotion}

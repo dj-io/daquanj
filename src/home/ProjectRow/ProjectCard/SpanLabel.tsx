@@ -1,3 +1,4 @@
+import { DotSeparator } from '@/ui/primitives/DotSeparator'
 import { Text } from '@/ui/primitives/Text'
 import type { ResolvedSpan } from '@/home/ProjectRow/projectDates/resolveSpan'
 
@@ -14,7 +15,8 @@ export function SpanLabel({ span }: { span: ResolvedSpan }) {
 					</Text>
 				</>
 			)}
-			<Text className='px-1 opacity-50'>·</Text>
+			<DotSeparator />
+
 			<Text mono>{span.duration}</Text>
 		</>
 	)

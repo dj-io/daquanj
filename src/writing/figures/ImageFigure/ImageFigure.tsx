@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { FramedImage } from '@/ui/media/FramedImage'
 import { Box } from '@/ui/primitives/Box'
 import { Text } from '@/ui/primitives/Text'
 import { asString } from '@/writing/figures/spec/asString'
@@ -17,23 +17,18 @@ export function ImageFigure({ spec, priority = false }: ImageFigureProps) {
 	return (
 		<Box>
 			{title ? (
-				<Text as='p' size='sm' tone='muted' className='mb-3 text-center leading-relaxed'>
+				<Text as='p' size='sm' tone='muted' align='center' leading='relaxed' className='mb-3'>
 					{title}
 				</Text>
 			) : null}
-			<Box
-				className='relative w-full overflow-hidden rounded-lg bg-zinc-950'
-				style={{ aspectRatio: asString(spec.aspect) ?? '16 / 10' }}
-			>
-				<Image
-					src={src}
-					alt={asString(spec.alt) ?? title ?? ''}
-					fill
-					priority={priority}
-					sizes='(min-width: 768px) 768px, 100vw'
-					className='object-cover'
-				/>
-			</Box>
+			<FramedImage
+				aspect={asString(spec.aspect) ?? '16 / 10'}
+				src={src}
+				alt={asString(spec.alt) ?? title ?? ''}
+				priority={priority}
+				sizes='(min-width: 768px) 768px, 100vw'
+			/>
+
 		</Box>
 	)
 }

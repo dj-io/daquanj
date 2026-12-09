@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import { Box } from '@/ui/primitives/Box'
+import { ReadingColumn } from '@/ui/layout/ReadingColumn'
 import { getAuthor } from '@/writing/authors/getAuthor'
 import { ArticleBody } from '@/writing/Article/ArticleBody/ArticleBody'
 import { ArticleHeader } from '@/writing/Article/ArticleHeader'
 import { ArticleJsonLd } from '@/writing/Article/ArticleJsonLd'
-import { ArticlePager } from '@/writing/Article/ArticlePager/ArticlePager'
+import { ArticlePager } from '@/writing/Article/ArticlePager'
 import { ArticleToc } from '@/writing/Article/ArticleToc'
 import { getAdjacentPosts } from '@/writing/posts/query/getAdjacentPosts'
 import { getPostBySlug } from '@/writing/posts/query/getPostBySlug'
@@ -64,12 +64,13 @@ export default async function Page(props: SlugParams) {
 	return (
 		<>
 			<ArticleJsonLd post={post} />
-			<Box as='article' className='mx-auto w-full max-w-3xl pb-28'>
+			<ReadingColumn>
 				<ArticleToc headings={post.headings} />
 				<ArticleHeader post={post} />
 				<ArticleBody post={post} />
-			</Box>
-			<ArticlePager older={older} newer={newer} />
+			</ReadingColumn>
+			<ArticlePager
+ older={older} newer={newer} />
 		</>
 	)
 }

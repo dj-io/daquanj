@@ -1,5 +1,6 @@
 import type { Ref } from 'react'
 import { COMPASS_GEOMETRY } from '@/writing/figures/CompassFigure/compassGeometry'
+import { Artboard } from '@/ui/media/Artboard'
 
 const { degreesPerRadian, leg, markRadius, origin, restOpening, restSpin } =
 	COMPASS_GEOMETRY
@@ -16,10 +17,12 @@ type CompassDrawingProps = {
  */
 export function CompassDrawing({ ref, animate }: CompassDrawingProps) {
 	return (
-		<svg
+		<Artboard
 			ref={ref}
 			viewBox='0 0 88 96'
-			className='h-auto w-28 shrink-0 overflow-visible text-foreground sm:w-32'
+			inked
+			className='w-28 shrink-0 sm:w-32'
+
 			role='img'
 			aria-label='Drawing compass'
 		>
@@ -56,6 +59,6 @@ export function CompassDrawing({ ref, animate }: CompassDrawingProps) {
 					</g>
 				</g>
 			</g>
-		</svg>
+		</Artboard>
 	)
 }

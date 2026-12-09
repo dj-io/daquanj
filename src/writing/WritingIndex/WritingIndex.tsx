@@ -1,5 +1,5 @@
 import { Box } from '@/ui/primitives/Box'
-import { Text } from '@/ui/primitives/Text'
+import { EmptyNote } from '@/ui/primitives/EmptyNote'
 import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
 import type { BlogTopicSlug } from '@/writing/topics/blogTopics'
 import { Archive } from '@/writing/WritingIndex/Archive/Archive'
@@ -20,9 +20,8 @@ export function WritingIndex({ posts, topic }: WritingIndexProps) {
 			{lead ? (
 				<LeadPosts lead={lead} tiles={remaining.slice(0, 2)} />
 			) : (
-				<Text as='p' size='sm' tone='muted' className='py-16'>
-					Nothing published yet.
-				</Text>
+				<EmptyNote>Nothing published yet.</EmptyNote>
+
 			)}
 			<Archive posts={remaining.slice(2)} topic={topic} />
 		</Box>

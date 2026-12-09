@@ -1,7 +1,7 @@
 'use client'
 
-import Image from 'next/image'
 import { motion } from 'motion/react'
+import { CircleImage } from '@/ui/media/CircleImage'
 
 type HeroAvatarProps = {
 	/** Settled: small, above the heading. Before that, large and centered. */
@@ -30,14 +30,14 @@ export function HeroAvatar({ settled, reduceMotion, onSettled }: HeroAvatarProps
 					: 'fixed inset-0 z-50 m-auto h-[min(72vw,70svh,440px)] w-[min(72vw,70svh,440px)]'
 			}
 		>
-			<Image
+			<CircleImage
 				src='/images/gleam_crypto_punk.jpg'
 				alt='DaquanJ'
 				fill
 				priority
 				sizes='(max-width: 768px) 72vw, 440px'
-				className='rounded-full object-cover'
 			/>
+
 		</motion.div>
 	)
 }

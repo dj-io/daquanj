@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import { PageGutter } from '@/ui/layout/PageGutter'
 import { Box } from '@/ui/primitives/Box'
 import { FullHeightColumn } from '@/ui/primitives/FullHeightColumn'
 import { SiteFooter } from '@/site/SiteFooter/SiteFooter'
@@ -26,10 +27,11 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: ReactNode }) {
 	return (
 		<FullHeightColumn>
-			<Box className='flex-1 px-5 pb-8 pt-24 sm:px-8 sm:pt-20'>
+			<PageGutter>
 				<Box id='blog-content-start' className='h-px w-px' aria-hidden />
 				{children}
-			</Box>
+			</PageGutter>
+
 			<SiteFooter />
 		</FullHeightColumn>
 	)

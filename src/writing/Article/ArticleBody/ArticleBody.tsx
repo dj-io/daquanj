@@ -1,7 +1,7 @@
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
-import { Box } from '@/ui/primitives/Box'
+import { ProseBody } from '@/ui/prose/ProseBody'
 import { adaptArticleMarkdown } from '@/writing/Article/ArticleBody/adaptArticleMarkdown'
 import type { BlogPost } from '@/writing/posts/model/BlogPost'
 import type { ReactNode } from 'react'
@@ -12,26 +12,26 @@ import { TabsList } from '@/ui/Tabs/TabsList'
 import { TabsTrigger } from '@/ui/Tabs/TabsTrigger'
 import type { BlogFigures } from '@/writing/figures/model/FigureRecord'
 import { BlogFigure } from '@/writing/figures/BlogFigure/BlogFigure'
-import { Callout } from '@/writing/Article/ArticleBody/prose/blocks/Callout'
-import { ProseBulletList } from '@/writing/Article/ArticleBody/prose/lists/ProseBulletList'
-import { ProseCode } from '@/writing/Article/ArticleBody/prose/text/ProseCode'
-import { ProseCodeBlock } from '@/writing/Article/ArticleBody/prose/blocks/ProseCodeBlock'
-import { ProseEmphasis } from '@/writing/Article/ArticleBody/prose/text/ProseEmphasis'
-import { ProseHeading } from '@/writing/Article/ArticleBody/prose/headings/ProseHeading'
-import { ProseImage } from '@/writing/Article/ArticleBody/prose/blocks/ProseImage'
-import { ProseLink } from '@/writing/Article/ArticleBody/prose/text/ProseLink'
-import { ProseListItem } from '@/writing/Article/ArticleBody/prose/lists/ProseListItem'
-import { ProseNote } from '@/writing/Article/ArticleBody/prose/blocks/ProseNote'
-import { ProseNumberedList } from '@/writing/Article/ArticleBody/prose/lists/ProseNumberedList'
-import { ProseParagraph } from '@/writing/Article/ArticleBody/prose/text/ProseParagraph'
-import { ProseQuote } from '@/writing/Article/ArticleBody/prose/blocks/ProseQuote'
-import { ProseRule } from '@/writing/Article/ArticleBody/prose/blocks/ProseRule'
-import { ProseStrong } from '@/writing/Article/ArticleBody/prose/text/ProseStrong'
-import { ProseSubheading } from '@/writing/Article/ArticleBody/prose/headings/ProseSubheading'
-import { ProseTable } from '@/writing/Article/ArticleBody/prose/table/ProseTable'
-import { ProseTableCell } from '@/writing/Article/ArticleBody/prose/table/ProseTableCell'
-import { ProseTableHeader } from '@/writing/Article/ArticleBody/prose/table/ProseTableHeader'
-import { ProseTitle } from '@/writing/Article/ArticleBody/prose/headings/ProseTitle'
+import { Callout } from '@/ui/prose/blocks/Callout'
+import { ProseBulletList } from '@/ui/prose/lists/ProseBulletList'
+import { ProseCode } from '@/ui/prose/text/ProseCode'
+import { ProseCodeBlock } from '@/ui/prose/blocks/ProseCodeBlock'
+import { ProseEmphasis } from '@/ui/prose/text/ProseEmphasis'
+import { ProseHeading } from '@/ui/prose/headings/ProseHeading'
+import { ProseImage } from '@/ui/prose/blocks/ProseImage'
+import { ProseLink } from '@/ui/prose/text/ProseLink'
+import { ProseListItem } from '@/ui/prose/lists/ProseListItem'
+import { ProseNote } from '@/ui/prose/blocks/ProseNote'
+import { ProseNumberedList } from '@/ui/prose/lists/ProseNumberedList'
+import { ProseParagraph } from '@/ui/prose/text/ProseParagraph'
+import { ProseQuote } from '@/writing/Article/ArticleBody/ProseQuote'
+import { ProseRule } from '@/ui/prose/blocks/ProseRule'
+import { ProseStrong } from '@/ui/prose/text/ProseStrong'
+import { ProseSubheading } from '@/ui/prose/headings/ProseSubheading'
+import { ProseTable } from '@/ui/prose/table/ProseTable'
+import { ProseTableCell } from '@/ui/prose/table/ProseTableCell'
+import { ProseTableHeader } from '@/ui/prose/table/ProseTableHeader'
+import { ProseTitle } from '@/ui/prose/headings/ProseTitle'
 
 /**
  * What MDX draws each Markdown element and post component with.
@@ -86,7 +86,7 @@ export function ArticleBody({ post }: { post: BlogPost }) {
 		post.figureIds[0]
 
 	return (
-		<Box className='blog-prose mt-8'>
+		<ProseBody>
 			<MDXRemote
 				source={adaptArticleMarkdown(post.content)}
 				components={createMdxComponents(post.figures, priorityFigureId)}
@@ -97,6 +97,7 @@ export function ArticleBody({ post }: { post: BlogPost }) {
 					},
 				}}
 			/>
-		</Box>
+		</ProseBody>
+
 	)
 }

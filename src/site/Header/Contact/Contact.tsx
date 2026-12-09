@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { captureEvent } from '@/analytics/captureEvent'
 import { Modal } from '@/ui/Modal/Modal'
-import { HeaderAction } from '@/site/Header/HeaderAction'
+import { SwatchButton } from '@/ui/SwatchButton/SwatchButton'
 import { ContactDialogHeader } from '@/site/Header/Contact/ContactDialogHeader'
 import { CONTACT_COPY } from '@/site/Header/Contact/contactCopy'
 import { ContactForm } from '@/site/Header/Contact/ContactForm/ContactForm'
@@ -25,7 +25,7 @@ export function Contact() {
 
 	return (
 		<>
-			<HeaderAction label={CONTACT_COPY.action} swatch='bg-apollo' onClick={openDialog} />
+			<SwatchButton label={CONTACT_COPY.action} swatch='apollo' onClick={openDialog} />
 			{open && (
 				<Modal>
 					<ContactDialogHeader onClose={close} />

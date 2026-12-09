@@ -1,8 +1,8 @@
 'use client'
 
-import { cn } from '@/ui/cn'
-import { Box } from '@/ui/primitives/Box'
+import { Stage } from '@/ui/layout/Stage'
 import { Stack } from '@/ui/primitives/Stack'
+
 import { useIntro } from '@/site/intro/useIntro'
 import type { HeroRole } from '@/home/Hero/heroRole/HeroRole'
 import { HeroTitle } from '@/home/Hero/HeroTitle/HeroTitle'
@@ -40,19 +40,12 @@ export function Hero({ role }: { role: HeroRole }) {
 	const introComplete = useIntroSequence()
 
 	return (
-		<Box
-			as='section'
-			className={cn(
-				'relative z-10 w-full',
-				isIntroComplete ? 'overflow-hidden md:overflow-auto' : 'overflow-visible',
-			)}
-		>
-			<Box className='mx-auto max-w-5xl space-y-12 px-4 pt-16 pb-10 sm:px-6 md:pt-36 md:pb-20 lg:px-8'>
-				<Stack align='center' justify='center' className='text-center'>
-					<HeroTitle introComplete={introComplete} role={role} />
-					<ProjectRow introComplete={introComplete} />
-				</Stack>
-			</Box>
-		</Box>
+		<Stage clip={isIntroComplete}>
+			<Stack align='center' justify='center' textAlign='center'>
+				<HeroTitle introComplete={introComplete} role={role} />
+				<ProjectRow introComplete={introComplete} />
+			</Stack>
+		</Stage>
+
 	)
 }

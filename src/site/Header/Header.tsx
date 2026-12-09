@@ -2,8 +2,8 @@
 
 import { motion } from 'motion/react'
 import { usePathname } from 'next/navigation'
-import { cn } from '@/ui/cn'
 import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
+import { Stack } from '@/ui/primitives/Stack'
 import { INTRO_FADE } from '@/site/intro/introFade'
 import { WRITING_PATH } from '@/site/writingPath'
 import { Contact } from '@/site/Header/Contact/Contact'
@@ -63,13 +63,15 @@ export function Header() {
 				delay: hidden || skipIntroDelay ? 0 : INTRO_FADE.delay,
 				ease: 'easeOut',
 			}}
-			className={cn(
-				'fixed left-4 top-2 z-50 flex flex-col items-center bg-transparent',
-				hidden && 'pointer-events-none',
-			)}
+			// Slid away, it takes no clicks or focus.
+			inert={hidden}
+			className='fixed left-4 top-2 z-50'
 		>
-			<Contact />
-			<Theme className='-mt-2' />
+			<Stack align='center'>
+				<Contact />
+				<Theme className='-mt-2' />
+			</Stack>
 		</motion.nav>
+
 	)
 }

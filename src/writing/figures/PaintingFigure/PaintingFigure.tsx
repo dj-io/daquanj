@@ -19,6 +19,7 @@ import { easeCubicOut, select } from 'd3'
 import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 import type { PaintKit } from '@/writing/figures/PaintingFigure/PaintKit'
 import { Permanent_Marker } from 'next/font/google'
+import { Artboard } from '@/ui/media/Artboard'
 
 type PaintingFigureProps = {
 	spec: Record<string, unknown>
@@ -132,10 +133,10 @@ export function PaintingFigure({ spec, id = 'painting' }: PaintingFigureProps) {
 
 	return (
 		<paintKitContext.Provider value={kit}>
-		<svg
+		<Artboard
 			ref={svgRef}
 			viewBox='0 0 800 820'
-			className={cn(scrawlFont.className, 'h-auto w-full overflow-visible')}
+			className={cn(scrawlFont.className, 'w-full')}
 			aria-hidden
 		>
 			<PaintingFilters />
@@ -156,7 +157,7 @@ export function PaintingFigure({ spec, id = 'painting' }: PaintingFigureProps) {
 				<Hieroglyphs />
 			</g>
 			<ScrawledLabels />
-		</svg>
+		</Artboard>
 		</paintKitContext.Provider>
 	)
 }

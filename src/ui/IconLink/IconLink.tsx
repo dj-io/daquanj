@@ -6,8 +6,11 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/ui/cn'
 import type { NavLink } from '@/ui/IconLink/NavLink'
 
+const sizeStyles = { inherit: '', lg: 'text-lg' }
+
 type IconLinkProps = {
 	link: NavLink
+	size?: keyof typeof sizeStyles
 	icon?: ComponentType<{ className?: string }>
 } & Omit<ComponentProps<typeof Link>, 'href'>
 
@@ -15,7 +18,13 @@ type IconLinkProps = {
  * A link drawn as its icon and handle. Internal links open in place and
  * light up while their page is open; external ones open a new tab.
  */
-export function IconLink({ link, icon: Icon, className, ...props }: IconLinkProps) {
+export function IconLink({
+	link,
+	icon: Icon,
+	size = 'inherit',
+	className,
+	...props
+}: IconLinkProps) {
 	const pathname = usePathname()
 	const active = Boolean(
 		link.internal &&
@@ -29,6 +38,7 @@ export function IconLink({ link, icon: Icon, className, ...props }: IconLinkProp
 			rel={link.internal ? undefined : 'noopener noreferrer'}
 			className={cn(
 				'flex items-center gap-2 transition-colors duration-300',
+				sizeStyles[size],
 				active ? 'text-foreground' : 'text-grit dark:text-[#9CA3AF]',
 				'hover:text-foreground dark:hover:text-white',
 				className,

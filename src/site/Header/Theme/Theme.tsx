@@ -2,7 +2,7 @@
 
 import { useTheme } from 'next-themes'
 import { captureEvent } from '@/analytics/captureEvent'
-import { HeaderAction } from '@/site/Header/HeaderAction'
+import { SwatchButton } from '@/ui/SwatchButton/SwatchButton'
 import { THEME_COPY } from '@/site/Header/Theme/themeCopy'
 
 /** Flips between light and dark, and records the switch. */
@@ -21,9 +21,9 @@ export function Theme({ className }: { className?: string }) {
 	const toggleTheme = useThemeToggle()
 
 	return (
-		<HeaderAction
+		<SwatchButton
 			label={THEME_COPY.action}
-			swatch='bg-black dark:bg-white'
+			swatch='contrast'
 			className={className}
 			onClick={toggleTheme}
 		/>

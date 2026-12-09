@@ -1,7 +1,7 @@
-import { Stack } from '@/ui/primitives/Stack'
+import { CenteredScreen } from '@/ui/layout/CenteredScreen'
 import { Hero } from '@/home/Hero/Hero'
 import { resolveHeroRole } from '@/home/Hero/heroRole/resolveHeroRole'
-import { FixedSiteFooter } from '@/site/FixedSiteFooter/FixedSiteFooter'
+import { FixedSiteFooter } from '@/site/FixedSiteFooter'
 
 type HomeProps = {
 	searchParams: Promise<{ role?: string | string[] }>
@@ -12,15 +12,10 @@ export default async function Home({ searchParams }: HomeProps) {
 	const { role } = await searchParams
 
 	return (
-		<Stack
-			as='main'
-			direction='row'
-			align='center'
-			justify='center'
-			className='min-h-svh overflow-x-clip bg-background'
-		>
+		<CenteredScreen>
 			<Hero role={resolveHeroRole(role)} />
 			<FixedSiteFooter />
-		</Stack>
+		</CenteredScreen>
+
 	)
 }

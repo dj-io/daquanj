@@ -99,7 +99,8 @@ export function CompassFigure({ spec }: { spec: Record<string, unknown> }) {
 		<Stack ref={rootRef} direction='row' align='center' gap='none' className='gap-3'>
 			<CompassDrawing ref={svgRef} animate={animate} />
 			{label ? (
-				<Text className='whitespace-nowrap text-[1.05rem] leading-[1.7] text-foreground/90'>
+				<Text size='prose' leading='prose' tone='soft' nowrap>
+
 					{label}
 				</Text>
 			) : null}

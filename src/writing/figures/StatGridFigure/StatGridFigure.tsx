@@ -1,10 +1,17 @@
-import { cn } from '@/ui/cn'
-import { CardContent } from '@/ui/shadcn/card'
-import { FigureCard } from '@/writing/figures/FigureCard/FigureCard'
-import { FigureCardHeader } from '@/writing/figures/FigureCard/FigureCardHeader'
+import { FigureCard } from '@/ui/FigureCard/FigureCard'
+import { FigureCardHeader } from '@/ui/FigureCard/FigureCardHeader'
+import { StatGrid } from '@/ui/StatGrid/StatGrid'
+import { StatGridCell } from '@/ui/StatGrid/StatGridCell'
 import { asNumber } from '@/writing/figures/spec/asNumber'
 import { asString } from '@/writing/figures/spec/asString'
-import { StatCell, type Stat } from '@/writing/figures/StatGridFigure/StatCell'
+
+/** One number in a stat grid. */
+type Stat = {
+	label?: string
+	value?: string
+	delta?: string
+	trend?: string
+}
 
 /** A row (or two) of headline numbers. */
 export function StatGridFigure({ spec }: { spec: Record<string, unknown> }) {
@@ -15,21 +22,18 @@ export function StatGridFigure({ spec }: { spec: Record<string, unknown> }) {
 	return (
 		<FigureCard>
 			{title ? <FigureCardHeader title={title} variant='plain' /> : null}
-			<CardContent
-				className={cn(
-					'grid gap-0 pb-2',
-					columns >= 4 ? 'grid-cols-2 min-[40rem]:grid-cols-4' : 'grid-cols-2',
-				)}
-			>
+			<StatGrid columns={columns >= 4 ? 4 : 2}>
 				{stats.map((stat, index) => (
-					<StatCell
+					<StatGridCell
 						key={`${stat.label ?? index}-${stat.value ?? index}`}
-						stat={stat}
+						label={stat.label}
+						value={stat.value}
+						delta={stat.delta}
 						first={index === 0}
 						last={index === stats.length - 1}
 					/>
 				))}
-			</CardContent>
+			</StatGrid>
 		</FigureCard>
 	)
 }

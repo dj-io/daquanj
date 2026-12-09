@@ -3,7 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { Crimson_Text } from 'next/font/google'
 import { ThemeProvider } from 'next-themes'
-import { Box } from '@/ui/primitives/Box'
+import { PageBody } from '@/ui/layout/PageBody'
+import { SiteBody } from '@/ui/layout/SiteBody'
 import { FullHeightColumn } from '@/ui/primitives/FullHeightColumn'
 import { PostHogProvider } from '@/analytics/PostHogProvider'
 import { Header } from '@/site/Header/Header'
@@ -77,18 +78,19 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
 		<html lang='en' suppressHydrationWarning className={crimsonText.variable}>
-			<body className='font-[family-name:var(--font-family-base)] antialiased bg-background'>
+			<SiteBody>
 				<PostHogProvider>
 					<ThemeProvider attribute='class' defaultTheme='system' disableTransitionOnChange>
 						<FullHeightColumn>
 							<IntroProvider>
 								<Header />
-								<Box className='flex-1 overflow-x-clip bg-background'>{children}</Box>
+								<PageBody>{children}</PageBody>
 							</IntroProvider>
 						</FullHeightColumn>
 					</ThemeProvider>
 				</PostHogProvider>
-			</body>
+			</SiteBody>
+
 		</html>
 	)
 }

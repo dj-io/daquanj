@@ -1,7 +1,6 @@
-import { cn } from '@/ui/cn'
-import { Stack } from '@/ui/primitives/Stack'
 import { Text } from '@/ui/primitives/Text'
-import { AuthorAvatars } from '@/writing/authors/AuthorAvatars/AuthorAvatars'
+import { MetaLine } from '@/ui/typography/MetaLine'
+import { AuthorAvatars } from '@/writing/authors/AuthorAvatars'
 import { postAuthors } from '@/writing/authors/postAuthors'
 import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
 
@@ -9,6 +8,8 @@ type PostAuthorLineProps = {
 	post: Pick<BlogPostMeta, 'authors' | 'readingTime'>
 	/** How to show reading time: '4 min read' or '4m'. */
 	readingLabel: (minutes: number) => string
+	size: 'xs' | 'caption'
+	/** Places the line among its siblings. */
 	className?: string
 }
 
@@ -16,6 +17,7 @@ type PostAuthorLineProps = {
 export function PostAuthorLine({
 	post,
 	readingLabel,
+	size,
 	className,
 }: PostAuthorLineProps) {
 	const names = postAuthors(post.authors)
@@ -23,16 +25,11 @@ export function PostAuthorLine({
 		.join(', ')
 
 	return (
-		<Stack
-			direction='row'
-			align='center'
-			gap='sm'
-			className={cn('text-muted-foreground', className)}
-		>
-			<AuthorAvatars ids={post.authors} avatarClassName='size-5 ring-1 ring-background' />
+		<MetaLine size={size} gap='normal' className={className}>
+			<AuthorAvatars ids={post.authors} size='sm' />
 			<Text>
 				{names} · {readingLabel(post.readingTime)}
 			</Text>
-		</Stack>
+		</MetaLine>
 	)
 }

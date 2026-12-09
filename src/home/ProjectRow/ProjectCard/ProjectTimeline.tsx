@@ -41,7 +41,8 @@ export function ProjectTimeline({ dates, domain }: ProjectTimelineProps) {
 	const barLeft = span.ongoing ? Math.min(left, 100 - MIN_BAR_PERCENT) : left
 
 	return (
-		<Stack gap='none' className='space-y-1.5 py-1'>
+		<Stack gap='none' className='my-1 space-y-1.5'>
+
 			<TimelineTrack ticks={yearTicks(domain)}>
 				{isDot ? (
 					<TimelineDot at={mid} />

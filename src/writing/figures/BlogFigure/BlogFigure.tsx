@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
+import { FigureCaption } from '@/ui/prose/blocks/FigureCaption'
 import type { FigureRecord } from '@/writing/figures/model/FigureRecord'
 import { asString } from '@/writing/figures/spec/asString'
 import { FigureViz } from '@/writing/figures/BlogFigure/FigureViz'
@@ -25,22 +25,14 @@ export function BlogFigure({ id, record, caption, priority }: BlogFigureProps) {
 
 	return (
 		<Box as='figure' className={kind === 'compass' ? 'my-5' : 'my-8 space-y-3'}>
-			<Box
-				data-viz={kind}
-				className={kind === 'painting' || kind === 'compass' ? 'overflow-visible' : undefined}
-			>
+			<Box data-viz={kind}>
 				<FigureViz id={id} record={record} priority={priority} />
 			</Box>
 			{showCaption ? (
-				<Box
-					as='figcaption'
-					className={cn(
-						'text-sm leading-6 text-muted-foreground [&_p]:my-0',
-						(kind === 'image' || kind === 'painting') && 'text-center',
-					)}
-				>
+				<FigureCaption centered={kind === 'image' || kind === 'painting'}>
 					{text}
-				</Box>
+				</FigureCaption>
+
 			) : null}
 		</Box>
 	)

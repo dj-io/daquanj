@@ -13,7 +13,8 @@ export function ContactFormActions({
 	onCancel,
 }: ContactFormActionsProps) {
 	return (
-		<Stack direction='row' justify='end' gap='sm' className='pt-1'>
+		<Stack direction='row' justify='end' gap='sm' className='mt-4'>
+
 			<Button type='button' variant='ghost' size='sm' onClick={onCancel}>
 				{CONTACT_COPY.cancel}
 			</Button>

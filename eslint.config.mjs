@@ -1,5 +1,6 @@
 import nextVitals from 'eslint-config-next/core-web-vitals'
 import nextTypescript from 'eslint-config-next/typescript'
+import { placementOnlyClassName } from './eslint/placementOnlyClassName.mjs'
 
 const FEATURES = ['home', 'writing', 'analytics', 'site']
 
@@ -87,7 +88,11 @@ const eslintConfig = [
 	{
 		files: ['src/**/*.tsx'],
 		ignores: ['src/ui/**'],
+		plugins: {
+			local: { rules: { 'placement-only-classname': placementOnlyClassName } },
+		},
 		rules: {
+			'local/placement-only-classname': 'error',
 			'react/forbid-dom-props': [
 				'error',
 				{
@@ -112,9 +117,10 @@ eslintConfig.push({
 })
 
 eslintConfig.push({
-	// Email clients ignore classes: the contact email styles inline.
-	files: ['src/app/api/contact/ContactEmail/**'],
-	rules: { 'react/forbid-dom-props': 'off' },
+	// The painting's paint kit is its artwork's own primitive layer: its
+	// elements are SVG shapes, and their classes start CSS paint effects.
+	files: ['src/writing/figures/PaintingFigure/paint/**'],
+	rules: { 'local/placement-only-classname': 'off' },
 })
 
 export default eslintConfig

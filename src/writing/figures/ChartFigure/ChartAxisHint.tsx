@@ -17,7 +17,9 @@ export function ChartAxisHint({ corner, children }: ChartAxisHintProps) {
 		<Text
 			as='p'
 			size='xs'
-			className={cn('absolute z-10 text-blog-accent', cornerStyles[corner])}
+			tone='accent'
+			className={cn('absolute z-10', cornerStyles[corner])}
+
 		>
 			{children}
 		</Text>

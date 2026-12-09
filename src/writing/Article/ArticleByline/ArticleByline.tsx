@@ -1,6 +1,7 @@
 import { Stack } from '@/ui/primitives/Stack'
 import { Text } from '@/ui/primitives/Text'
-import { AuthorAvatars } from '@/writing/authors/AuthorAvatars/AuthorAvatars'
+import { MetaLine } from '@/ui/typography/MetaLine'
+import { AuthorAvatars } from '@/writing/authors/AuthorAvatars'
 import { postAuthors } from '@/writing/authors/postAuthors'
 import { formatPostDateLong } from '@/writing/dates/formatPostDateLong'
 import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
@@ -13,15 +14,9 @@ type ArticleBylineProps = {
 /** Who wrote the post, when, and how long it takes to read. */
 export function ArticleByline({ post }: ArticleBylineProps) {
 	return (
-		<Stack direction='row' align='center' className='mt-5 gap-2.5 text-sm'>
+		<Stack direction='row' align='center' className='mt-5 gap-2.5'>
 			<AuthorAvatars ids={post.authors} />
-			<Stack
-				as='p'
-				direction='row'
-				align='center'
-				wrap
-				className='gap-x-1.5 text-muted-foreground'
-			>
+			<MetaLine as='p' size='sm' wrap>
 				<BylineAuthors authors={postAuthors(post.authors)} />
 				<Text aria-hidden>·</Text>
 				<Text as='time' dateTime={post.date}>
@@ -29,7 +24,8 @@ export function ArticleByline({ post }: ArticleBylineProps) {
 				</Text>
 				<Text aria-hidden>·</Text>
 				<Text>{post.readingTime} min read</Text>
-			</Stack>
+			</MetaLine>
+
 		</Stack>
 	)
 }

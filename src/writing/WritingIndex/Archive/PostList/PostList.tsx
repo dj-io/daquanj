@@ -1,5 +1,6 @@
+import { LinkList } from '@/ui/LinkList/LinkList'
 import { Box } from '@/ui/primitives/Box'
-import { Text } from '@/ui/primitives/Text'
+import { EmptyNote } from '@/ui/primitives/EmptyNote'
 import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
 import { PostListItem } from '@/writing/WritingIndex/Archive/PostList/PostListItem'
 
@@ -11,11 +12,9 @@ type PostListProps = {
 /** The archive's posts in a bordered list, or a note that none match. */
 export function PostList({ posts, emptyLabel = 'No posts found' }: PostListProps) {
 	return (
-		<Box className='overflow-hidden rounded-2xl border border-border bg-card'>
+		<LinkList>
 			{posts.length === 0 ? (
-				<Text as='p' size='sm' tone='muted' className='px-5 py-16'>
-					{emptyLabel}
-				</Text>
+				<EmptyNote inset>{emptyLabel}</EmptyNote>
 			) : (
 				<Box as='ul'>
 					{posts.map((post) => (
@@ -23,6 +22,6 @@ export function PostList({ posts, emptyLabel = 'No posts found' }: PostListProps
 					))}
 				</Box>
 			)}
-		</Box>
+		</LinkList>
 	)
 }

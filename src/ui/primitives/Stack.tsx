@@ -17,6 +17,7 @@ const alignStyles = {
 	baseline: 'items-baseline',
 	stretch: 'items-stretch',
 }
+const textAlignStyles = { center: 'text-center' }
 const justifyStyles = {
 	start: 'justify-start',
 	center: 'justify-center',
@@ -31,6 +32,8 @@ type StackProps<E extends ElementType> = {
 	align?: keyof typeof alignStyles
 	justify?: keyof typeof justifyStyles
 	wrap?: boolean
+	/** Aligns the text inside, not the children. */
+	textAlign?: keyof typeof textAlignStyles
 } & Omit<ComponentProps<E>, 'as'>
 
 /** A flex container: lays its children out in a row or column. */
@@ -41,6 +44,7 @@ export function Stack<E extends ElementType = 'div'>({
 	align,
 	justify,
 	wrap = false,
+	textAlign,
 	className,
 	...props
 }: StackProps<E>) {
@@ -54,6 +58,7 @@ export function Stack<E extends ElementType = 'div'>({
 				align && alignStyles[align],
 				justify && justifyStyles[justify],
 				wrap && 'flex-wrap',
+				textAlign && textAlignStyles[textAlign],
 				className,
 			)}
 			{...props}

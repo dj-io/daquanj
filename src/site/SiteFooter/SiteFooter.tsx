@@ -2,7 +2,8 @@
 
 import { trackLinkClick } from '@/analytics/trackLinkClick'
 import { IconLink } from '@/ui/IconLink/IconLink'
-import { Stack } from '@/ui/primitives/Stack'
+import { FooterBar } from '@/ui/layout/FooterBar'
+
 import { SOCIAL_ICON_MAP } from '@/site/SiteFooter/socialIconMap'
 import { Copyright } from '@/site/SiteFooter/Copyright'
 import { usePathname } from 'next/navigation'
@@ -34,13 +35,7 @@ export function SiteFooter() {
 	const links = useFooterLinks()
 
 	return (
-		<Stack
-			as='footer'
-			direction='row'
-			wrap
-			justify='center'
-			className='w-full gap-x-6 gap-y-2 px-4 pt-8 pb-4 text-sm sm:justify-between sm:px-6 sm:pb-6'
-		>
+		<FooterBar>
 			{links.map((link) => (
 				<IconLink
 					key={link.name}
@@ -50,6 +45,6 @@ export function SiteFooter() {
 				/>
 			))}
 			<Copyright />
-		</Stack>
+		</FooterBar>
 	)
 }

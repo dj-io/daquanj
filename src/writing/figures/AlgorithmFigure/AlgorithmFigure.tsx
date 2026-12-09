@@ -1,7 +1,8 @@
-import { CardContent, CardFooter } from '@/ui/shadcn/card'
-import { FigureCard } from '@/writing/figures/FigureCard/FigureCard'
-import { FigureCardHeader } from '@/writing/figures/FigureCard/FigureCardHeader'
-import { Box } from '@/ui/primitives/Box'
+import { CodeLines } from '@/ui/FigureCard/CodeLines'
+import { FigureCard } from '@/ui/FigureCard/FigureCard'
+import { FigureCardHeader } from '@/ui/FigureCard/FigureCardHeader'
+import { FigureCardNote } from '@/ui/FigureCard/FigureCardNote'
+import { FigureCardSection } from '@/ui/FigureCard/FigureCardSection'
 import { Text } from '@/ui/primitives/Text'
 import { asString } from '@/writing/figures/spec/asString'
 import { asStringArray } from '@/writing/figures/spec/asStringArray'
@@ -21,15 +22,15 @@ export function AlgorithmFigure({ spec }: { spec: Record<string, unknown> }) {
 		<FigureCard>
 			{title ? <FigureCardHeader title={title} size='sm' /> : null}
 			{input.length > 0 ? (
-				<CardContent className='border-b py-3 text-[13px] leading-6 text-muted-foreground'>
+				<FigureCardSection variant='meta'>
 					<Text tone='default' weight='medium'>
 						Input:{' '}
 					</Text>
 					{input.join(', ')}
-				</CardContent>
+				</FigureCardSection>
 			) : null}
-			<CardContent className='py-4'>
-				<Box as='ol' className='space-y-1.5 font-mono text-[13px] leading-6'>
+			<FigureCardSection variant='body'>
+				<CodeLines>
 					{lines.map((line, index) => (
 						<AlgorithmStep
 							key={`${line.number ?? index}-${line.text ?? index}`}
@@ -37,12 +38,11 @@ export function AlgorithmFigure({ spec }: { spec: Record<string, unknown> }) {
 							fallbackNumber={index + 1}
 						/>
 					))}
-				</Box>
-			</CardContent>
+				</CodeLines>
+			</FigureCardSection>
 			{note ? (
-				<CardFooter className='border-t py-3 text-sm leading-6 text-muted-foreground'>
-					{note}
-				</CardFooter>
+				<FigureCardNote>{note}</FigureCardNote>
+
 			) : null}
 		</FigureCard>
 	)
