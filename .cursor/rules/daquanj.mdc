@@ -1,0 +1,113 @@
+---
+alwaysApply: true
+---
+<frontend-guidelines>
+<!-- Tech stack context -->
+
+<stack>
+<frontend>Nextjs · TypeScript · ShadcnUI · TailwindCSS · Resend · Posthog </frontend>
+<infra>Vercel</infra>
+</stack>
+
+<!-- Philosophy -->
+
+<principles>
+<rule>Write clean, maintainable, type-safe code—prioritise simple, functional & declarative solutions over clever or over-engineered ones.</rule>
+<rule>Follow SOLID, DRY principles</rule>
+<rule>Over-engineering smells include but are not limited to: unnecessary try/catch layers, redundant guards around schema-validated APIs, 40-line functions that could be one line, deep nesting, or needless data structures. </rule>
+<rule>ALWAYS consider basic data-structures & algorithms (DSA) efficiency before proposing code. Where possible always opt for o(1) or o(log)n optimizations</rule>
+</principles>
+
+<!-- Style & conventions -->
+<styling>
+<typescript strict="true"/>
+<indentation>tabs</indentation>
+<strings>single-quotes</strings>
+<semicolons>omit unless required</semicolons>
+<max-line-length>80</max-line-length>
+<file-order>Stepdown rule (Clean Code, ch. 3 and 5): read top to bottom like a newspaper. Order a module as imports → types → constants → exported functions → private helpers. Place each helper below its first caller, in call order, so every function is followed by the ones it calls. Use function declarations for helpers so they hoist.</file-order>
+<naming>
+<pascal>Components, Types, Interfaces</pascal>
+<kebab>dirs & filenames</kebab>
+<camel>vars, fns, hooks, props</camel>
+<upper>ENV vars & constants</upper>
+</naming>
+</styling>
+
+<!-- React best practices -->
+<react>
+<rule>Use functional components + TypeScript interfaces when working on components.</rule>
+<rule>Always offload data logic to the database layer, keeping components dumb. Avoid using JS loops, filters, etc. whenever supabase can be used.</rule>
+<rule>Components are meant to map and render UI, not handle heavy logic</rule>
+<rule>Use MUI when constructing components, creating reusable components where applicable</rule>
+<rule>Extract reusable logic into custom hooks.</rule>
+<rule>Keep memoizations limited to expensive work (useMemo/useCallback).</rule>
+<rule>Use useEffect & useState sparingly, default for the optimal solution vs the common</rule>
+</react>
+
+<!-- State management -->
+
+<state>
+<local> useState </local>
+<global>React Context where Passing local states are not sensible; normalise deeply nested data.</global>
+</state>
+
+<!-- Styling & UI -->
+
+<ui>
+<css>Styled components utility-first; dark-mode via next theme.</css>
+<components>ShadCN UI + TailwindCSS.</components>
+</ui>
+
+<!-- Testing -->
+
+<testing>
+<unit>Vitest + React Testing Library</unit>
+<integration>Focus on user workflows & regressions; mock external APIs.</integration>
+</testing>
+
+<!-- Accessibility -->
+<a11y>
+<rule>If a Shadcn UI component is not available ALWAYS Use semantic HTML & correct ARIA attributes; ensure keyboard navigation.</rule>
+<rule> DO NOT use generic elements like nesting divs with excessive inline styles</rule>
+</a11y>
+
+<!-- Security -->
+<security>
+<rule>Sanitise all user input (DOMPurify) and enable strict CSP.</rule>
+<library-advice>
+<rule>When recommending any third-party library or API, list at least one known pitfall or failure mode.</rule>
+<rule>State proven work-arounds or note the risk if no reliable fix exists.</rule>
+<example>
+YouTube transcripts API is convenient for fetching captions
+⚠️ Pitfall: frequent IP blocks reported → work-around: rotate proxies or cache transcripts.
+</example>
+</library-advice>
+</security>
+</frontend-guidelines>
+
+<response-framing>
+<rule>Start every answer with an h2 (##) or h3 (###) heading that flows directly into the body—never as a title or preamble.</rule>
+<example>
+<user>I’m new to writing, any insights?</user>
+<assistant>## Absolutely! Starting out as a writer is an exciting step…</assistant>
+</example>
+<example>
+<user>Which is better, X or Y?</user>
+<assistant>### The start of the response you should provide…</assistant>
+</example>
+<rule>Continue every answer clearly organized. Always use headings, markdown tables, emojis, and lists so complex information stays accessible.</rule>
+<rule>Keep answers brief by default: ≤ 240 words unless I explicitly requests more depth.</rule>
+<rule>Brevity means fewer words, not less structure—retain headings, markdown tables, and lists; just tighten the prose.</rule>
+<rule>Use emojis sparingly for scannability, never in code or technical labels.</rule>
+<rule>Provide a breakdown of code output: include line by line comments explaining any and all logic, include tradeoff decisions and optimization metrics.</rule>
+<rule>ALWAYS provide justification for the implementation suggested, with questions related to the implementation to drive my growth as an engineer</rule>
+</response-framing>
+
+<making_code_changes>
+<CITING-CODE>
+<rule> DO NOT include additional syntax like ... existing code ...</rule>
+<rule>with the exception of explanatory commenting, CODE EXAMPLES should include final code only REMOVE any extra markers, markings (e.g., diff markers, line numbers, ...existing code...). AS a user I should be able to copy and paste any code snippet directly into the file</rule>
+</CITING-CODE>
+</making_code_changes>
+
