@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
+import { FADE_IN_STYLES } from '@/ui/motion/fadeInStyles'
 
 type FloatingNavProps = {
 	/** Slid up out of view; it then takes no clicks or focus. */
@@ -24,8 +25,8 @@ export function FloatingNav({ stowed, fadeInDelay, className, children }: Floati
 			inert={stowed}
 			style={{ animationDelay: `${fadeInDelay}s` }}
 			className={cn(
-				'animate-[fade-in_0.45s_ease-out_backwards] transition-[opacity,translate] duration-300 ease-out',
-				'motion-reduce:animate-none motion-reduce:transition-none',
+				FADE_IN_STYLES,
+				'transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none',
 				stowed && '-translate-y-[120%] opacity-0',
 				className,
 			)}

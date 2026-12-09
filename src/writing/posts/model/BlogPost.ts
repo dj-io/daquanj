@@ -1,4 +1,4 @@
-import type { BlogFigures } from '@/writing/figures/model/FigureRecord'
+import type { BlogFigures } from '@/writing/figures/model/BlogFigures'
 import type { ArticleDocument } from '@/writing/posts/model/ArticleDocument'
 import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
 

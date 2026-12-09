@@ -10,7 +10,7 @@ import { Hieroglyphs } from '@/writing/figures/PaintingFigure/layers/Hieroglyphs
 import { ImpastoSwipes } from '@/writing/figures/PaintingFigure/layers/ImpastoSwipes'
 import { Mask } from '@/writing/figures/PaintingFigure/layers/Mask/Mask'
 import { Palimpsest } from '@/writing/figures/PaintingFigure/layers/Palimpsest/Palimpsest'
-import { ScrawledLabels } from '@/writing/figures/PaintingFigure/layers/ScrawledLabels'
+import { ScrawledLabels } from '@/writing/figures/PaintingFigure/layers/ScrawledLabels/ScrawledLabels'
 import { Skull } from '@/writing/figures/PaintingFigure/layers/Skull/Skull'
 import { Underdrawing } from '@/writing/figures/PaintingFigure/layers/Underdrawing'
 import { paintKitContext } from '@/writing/figures/PaintingFigure/paint/paintKitContext'

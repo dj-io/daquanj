@@ -1,5 +1,5 @@
 import { cn } from '@/ui/cn'
-import { ON_TRACK } from '@/ui/Timeline/timelineStyles'
+import { ON_TRACK } from '@/ui/Timeline/onTrack'
 
 /** A pulsing dot at the track's right edge: this is still going. */
 export function TimelineLiveEdge() {

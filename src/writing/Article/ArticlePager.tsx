@@ -3,6 +3,7 @@
 import { FloatingBar } from '@/ui/FloatingBar/FloatingBar'
 import { FloatingBarAction } from '@/ui/FloatingBar/FloatingBarAction'
 import { useState } from 'react'
+import { ARTICLE_COPY } from '@/writing/Article/articleCopy'
 
 type AdjacentPost = { slug: string }
 
@@ -44,10 +45,10 @@ export function ArticlePager({ older, newer }: ArticlePagerProps) {
 	const { copied, share } = useShareLink()
 
 	return (
-		<FloatingBar label='Article'>
-			<FloatingBarAction href={older && `/writing/${older.slug}`}>Prev</FloatingBarAction>
-			<FloatingBarAction onClick={share}>{copied ? 'Copied' : 'Share'}</FloatingBarAction>
-			<FloatingBarAction href={newer && `/writing/${newer.slug}`}>Next</FloatingBarAction>
+		<FloatingBar label={ARTICLE_COPY.pager}>
+			<FloatingBarAction href={older && `/writing/${older.slug}`}>{ARTICLE_COPY.older}</FloatingBarAction>
+			<FloatingBarAction onClick={share}>{copied ? ARTICLE_COPY.copied : ARTICLE_COPY.share}</FloatingBarAction>
+			<FloatingBarAction href={newer && `/writing/${newer.slug}`}>{ARTICLE_COPY.newer}</FloatingBarAction>
 		</FloatingBar>
 
 	)

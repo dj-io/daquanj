@@ -26,7 +26,7 @@ export function ProjectPopover({ project, domain }: ProjectPopoverProps) {
 					onClick={() => trackLinkClick(project, 'hero_body')}
 				/>
 			</PopoverTrigger>
-			<PopoverPanel side='bottom' align='center' sideOffset={10}>
+			<PopoverPanel label={project.name} side='bottom' align='center' sideOffset={10}>
 				<ProjectCard project={project} domain={domain} />
 			</PopoverPanel>
 

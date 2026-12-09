@@ -3,6 +3,3 @@ export type FigureRecord = {
 	kind: string
 	spec: Record<string, unknown>
 }
-
-/** A post's figures, by id. */
-export type BlogFigures = Record<string, FigureRecord>

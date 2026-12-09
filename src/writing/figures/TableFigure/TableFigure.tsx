@@ -2,7 +2,7 @@
 
 import { DataTableHead } from '@/ui/DataTable/DataTableHead'
 import { DataTableHeadRow } from '@/ui/DataTable/DataTableHeadRow'
-import { SortButton } from '@/ui/DataTable/SortButton'
+import { DataTableSortButton } from '@/ui/DataTable/DataTableSortButton'
 import { FigureCard } from '@/ui/FigureCard/FigureCard'
 import { FigureCardHeader } from '@/ui/FigureCard/FigureCardHeader'
 import { Table, TableBody, TableHeader } from '@/ui/shadcn/table'
@@ -93,7 +93,7 @@ export function TableFigure({ spec }: { spec: Record<string, unknown> }) {
 						{columns.map((column) => (
 							<DataTableHead key={column.key} align={column.align}>
 								{sortable ? (
-									<SortButton
+									<DataTableSortButton
 										label={column.label}
 										direction={sortKey === column.key ? direction : undefined}
 										onSort={() => sortBy(column.key)}
