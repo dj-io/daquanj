@@ -21,7 +21,7 @@ export const PROJECTS: Project[] = [
 			about: "A lightweight AI Agent SDK",
 			dates: { start: '2026-11' },
 			role: "Founder",
-			contributions: "Extracted the agent harness powering Grit into its own standalone Python library, with TypeScript in preview. Responsible for API design, the streaming event model, and the client tool bridge."
+			contributions: "Extracted the agent harness powering Grit into its own standalone Python library, with TypeScript in preview. Responsible for API design across both SDKs, the error model, usage and cost tracking, typed streaming events, and the docs."
 		}
 	},
 	{
