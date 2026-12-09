@@ -97,7 +97,7 @@ export function SocialLinks({
 											{info.about}
 										</p>
 									</div>
-									{info.dates && timeline && (
+									{timeline && (
 										<ProjectTimelineBar
 											dates={info.dates}
 											domain={timeline}

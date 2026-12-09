@@ -2,15 +2,12 @@
 
 import { INTRO_FADE_DURATION, PROJECT_LINKS } from '@/lib/constants'
 import { SocialLinks } from './social-links'
-import XformerlyTwitter from '@/app/svg/X'
-// import NPM from '@/app/svg/Npm'
 import Jac from '@/app/svg/Jac'
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'motion/react'
 import { timelineDomain } from '@/lib/project-dates'
 
-const SOCIAL_ICON_MAP = {
-	'Stratum Labs': XformerlyTwitter,
+const PROJECT_ICON_MAP = {
 	'Grit': () => <Image src="/images/grit-icon-macOS-Dark-1x.png" alt="Grit" width={20} height={20} />,
 	'Waterfield': () => (
 		<Image
@@ -30,15 +27,10 @@ const SOCIAL_ICON_MAP = {
 			className='rounded-sm'
 		/>
 	),
-	// 'FreightFi': () => <Image src="/images/FreightFi-logo.svg" alt="FreightFi" width={18} height={18} />,
 	'JAC': () => <Jac className='w-4 h-4 md:w-5 md:h-5' />,
-	// '@prose-motions/core': NPM,
 }
 
-// Static: only the dated projects feed the core timeline.
-const PROJECT_DATES = PROJECT_LINKS.flatMap((link) =>
-	link.info.dates ? [link.info.dates] : [],
-)
+const PROJECT_DATES = PROJECT_LINKS.map((link) => link.info.dates)
 
 interface HeroBodyProps {
 	introComplete: boolean
@@ -66,7 +58,7 @@ export function HeroBody({ introComplete }: HeroBodyProps) {
 			<SocialLinks
 				className='flex-wrap gap-x-20 text-lg'
 				LINKS={PROJECT_LINKS}
-				iconMap={SOCIAL_ICON_MAP}
+				iconMap={PROJECT_ICON_MAP}
 				popover
 				timeline={projectTimeline}
 			/>

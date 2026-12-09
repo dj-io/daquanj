@@ -24,8 +24,34 @@ const MONTH_YEAR: Intl.DateTimeFormatOptions = {
 }
 const MONTH_DAY: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' }
 
-const format = (p: ParsedDate, opts: Intl.DateTimeFormatOptions) =>
-	p.date.toLocaleDateString('en-US', opts)
+export function resolveSpan(
+	dates: ProjectDates,
+	now = new Date(),
+): ResolvedSpan {
+	const start = parse(dates.start)
+	const end = dates.end ? parse(dates.end) : undefined
+	const endDate = end ? endOf(end) : now
+
+	return {
+		start: start.date,
+		end: endDate,
+		ongoing: !end,
+		label: formatRange(start, end),
+		duration: formatDuration(start.date, endDate),
+	}
+}
+
+// The core timeline every card plots against: earliest start month to today.
+export function timelineDomain(
+	all: ProjectDates[],
+	now = new Date(),
+): TimelineDomain {
+	const earliest = all.reduce(
+		(min, d) => Math.min(min, parse(d.start).date.getTime()),
+		now.getTime(),
+	)
+	return { start: new Date(earliest), end: now }
+}
 
 // Accepts 'YYYY-MM' or 'YYYY-MM-DD'. Parsed as local dates to avoid UTC shifts.
 function parse(value: string): ParsedDate {
@@ -43,23 +69,6 @@ function endOf({ date, precision }: ParsedDate): Date {
 	return precision === 'day'
 		? new Date(y, m, date.getDate() + 1)
 		: new Date(y, m + 1, 1)
-}
-
-export function resolveSpan(
-	dates: ProjectDates,
-	now = new Date(),
-): ResolvedSpan {
-	const start = parse(dates.start)
-	const end = dates.end ? parse(dates.end) : undefined
-	const endDate = end ? endOf(end) : now
-
-	return {
-		start: start.date,
-		end: endDate,
-		ongoing: !end,
-		label: formatRange(start, end),
-		duration: formatDuration(start.date, endDate),
-	}
 }
 
 function formatRange(start: ParsedDate, end?: ParsedDate): string {
@@ -94,14 +103,6 @@ function formatDuration(start: Date, end: Date): string {
 	return rem ? `${years} yr ${rem} mo` : `${years} yr`
 }
 
-// The core timeline every card plots against: earliest start month to today.
-export function timelineDomain(
-	all: ProjectDates[],
-	now = new Date(),
-): TimelineDomain {
-	const earliest = all.reduce(
-		(min, d) => Math.min(min, parse(d.start).date.getTime()),
-		now.getTime(),
-	)
-	return { start: new Date(earliest), end: now }
+function format(p: ParsedDate, opts: Intl.DateTimeFormatOptions): string {
+	return p.date.toLocaleDateString('en-US', opts)
 }

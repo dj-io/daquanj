@@ -12,8 +12,6 @@ export interface Copy {
 	subline?: string
 }
 
-export type ProjectTimeline = 'Active' | 'Completed' | 'Sidelined'
-
 export type SocialLink = {
 	name: string
 	url: string
@@ -30,8 +28,7 @@ export type ProjectDates = {
 export type ProjectLink = SocialLink & {
 	info: {
 		about: string
-		timeline: ProjectTimeline
-		dates?: ProjectDates
+		dates: ProjectDates
 		role: string
 		contributions: string
 	}
