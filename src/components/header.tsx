@@ -11,18 +11,19 @@ import {
 	WRITING_PATH,
 } from '@/lib/constants'
 import { cn } from '@/lib/utils'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 import { useEffect, useState } from 'react'
 
 export function Header() {
 	const { setTheme, resolvedTheme } = useTheme()
 	const pathname = usePathname()
-	const shouldReduceMotion = useReducedMotion()
+	const shouldReduceMotion = usePrefersReducedMotion()
 	const isHome = pathname === '/'
 	const isBlog = pathname.startsWith(WRITING_PATH)
 	const [released, setReleased] = useState(false)
 	const hidden = isBlog && released
-	const skipIntroDelay = Boolean(shouldReduceMotion) || !isHome
+	const skipIntroDelay = shouldReduceMotion || !isHome
 
 	const toggleTheme = () => {
 		const newTheme = resolvedTheme === 'dark' ? 'light' : 'dark'

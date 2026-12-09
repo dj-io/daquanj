@@ -4,8 +4,9 @@ import { INTRO_FADE_DURATION, PROJECT_LINKS } from '@/lib/constants'
 import { SocialLinks } from './social-links'
 import Jac from '@/app/svg/Jac'
 import Image from 'next/image'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { timelineDomain } from '@/lib/project-dates'
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 
 const PROJECT_ICON_MAP = {
 	'Grit': () => <Image src="/images/grit-icon-macOS-Dark-1x.png" alt="Grit" width={20} height={20} />,
@@ -37,7 +38,7 @@ interface HeroBodyProps {
 }
 
 export function HeroBody({ introComplete }: HeroBodyProps) {
-	const shouldReduceMotion = useReducedMotion()
+	const shouldReduceMotion = usePrefersReducedMotion()
 	const showContent = introComplete || shouldReduceMotion
 
 	// The core timeline every card plots its span against. Built at render
