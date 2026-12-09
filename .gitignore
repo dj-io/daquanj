@@ -17,8 +17,9 @@
 /.next/
 /out/
 
-# cursor
-.cursor/
+# cursor: share rules, keep everything else local
+.cursor/*
+!.cursor/rules/
 
 # production
 /build
