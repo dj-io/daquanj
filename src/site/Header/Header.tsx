@@ -1,8 +1,7 @@
 'use client'
 
-import { motion } from 'motion/react'
 import { usePathname } from 'next/navigation'
-import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
+import { FloatingNav } from '@/ui/layout/FloatingNav'
 import { Stack } from '@/ui/primitives/Stack'
 import { INTRO_FADE } from '@/site/intro/introFade'
 import { WRITING_PATH } from '@/site/writingPath'
@@ -46,32 +45,25 @@ function useScrolledPastSentinel(
 	return enabled && scrolledPastOn === pathname
 }
 
-/** The top-left actions: contact and theme. Fades in after the intro. */
+/**
+ * The top-left actions: contact and theme. Fades in after the intro on the
+ * home page, at once elsewhere, and slides away as a post is read.
+ */
 export function Header() {
 	const pathname = usePathname()
-	const reduceMotion = usePrefersReducedMotion()
 	const onWriting = pathname.startsWith(WRITING_PATH)
-	const hidden = useScrolledPastSentinel(CONTENT_START_ID, onWriting, pathname)
-	const skipIntroDelay = reduceMotion || pathname !== '/'
+	const stowed = useScrolledPastSentinel(CONTENT_START_ID, onWriting, pathname)
 
 	return (
-		<motion.nav
-			initial={reduceMotion ? false : { opacity: 0, y: 0 }}
-			animate={hidden ? { opacity: 0, y: '-120%' } : { opacity: 1, y: 0 }}
-			transition={{
-				duration: hidden ? 0.3 : INTRO_FADE.duration,
-				delay: hidden || skipIntroDelay ? 0 : INTRO_FADE.delay,
-				ease: 'easeOut',
-			}}
-			// Slid away, it takes no clicks or focus.
-			inert={hidden}
+		<FloatingNav
+			stowed={stowed}
+			fadeInDelay={pathname === '/' ? INTRO_FADE.delay : 0}
 			className='fixed left-4 top-2 z-50'
 		>
 			<Stack align='center'>
 				<Contact />
 				<Theme className='-mt-2' />
 			</Stack>
-		</motion.nav>
-
+		</FloatingNav>
 	)
 }

@@ -1,21 +1,24 @@
 'use client'
 
 import { useEffect } from 'react'
-import { usePathname, useSearchParams } from 'next/navigation'
-import { usePostHog } from 'posthog-js/react'
+import { usePathname } from 'next/navigation'
+import { loadPostHog } from '@/analytics/loadPostHog'
 
-/** Captures a `$pageview` whenever the path or query changes. */
+/**
+ * Captures a `$pageview` on every page the reader lands on. It runs after
+ * hydration, so PostHog loads once the page has painted. Nothing on the
+ * site changes only the query, so the path alone marks a new page; the
+ * query (`?role=`) still goes in the URL sent.
+ */
 export function PostHogPageView() {
 	const pathname = usePathname()
-	const searchParams = useSearchParams()
-	const posthog = usePostHog()
 
 	useEffect(() => {
-		if (!pathname || !posthog) return
-		const query = searchParams.toString()
-		const url = window.origin + pathname + (query ? `?${query}` : '')
-		posthog.capture('$pageview', { $current_url: url })
-	}, [pathname, searchParams, posthog])
+		const url = window.location.href
+		void loadPostHog().then((posthog) =>
+			posthog?.capture('$pageview', { $current_url: url }),
+		)
+	}, [pathname])
 
 	return null
 }

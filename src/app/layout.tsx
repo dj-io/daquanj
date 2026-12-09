@@ -6,15 +6,18 @@ import { ThemeProvider } from 'next-themes'
 import { PageBody } from '@/ui/layout/PageBody'
 import { SiteBody } from '@/ui/layout/SiteBody'
 import { FullHeightColumn } from '@/ui/primitives/FullHeightColumn'
-import { PostHogProvider } from '@/analytics/PostHogProvider'
+import { PostHogPageView } from '@/analytics/PostHogPageView'
 import { Header } from '@/site/Header/Header'
 import { IntroProvider } from '@/site/intro/IntroProvider'
 import { SITE_URL } from '@/site/siteUrl'
 
-/** The serif for the hero and articles, exposed as `--font-crimson`. */
+/**
+ * The serif for the hero and articles, exposed as `--font-crimson`. The site
+ * only sets it in regular italic, so that's the one file every page fetches.
+ */
 const crimsonText = Crimson_Text({
-	weight: ['400', '600', '700'],
-	style: ['normal', 'italic'],
+	weight: '400',
+	style: 'italic',
 	subsets: ['latin'],
 	variable: '--font-crimson',
 })
@@ -66,12 +69,10 @@ export const metadata: Metadata = {
 	alternates: { canonical: SITE_URL },
 }
 
-/** Fixed-scale viewport for phones, and the browser chrome's colour. */
+/** Phone-width viewport that still pinch-zooms, and the chrome's colour. */
 export const viewport: Viewport = {
 	width: 'device-width',
 	initialScale: 1,
-	maximumScale: 1,
-	userScalable: false,
 	themeColor: [
 		{ media: '(prefers-color-scheme: light)', color: 'oklch(0.9472 0.0093 106.58)' },
 		{ media: '(prefers-color-scheme: dark)', color: 'oklch(0.1595 0.0021 286.16)' },
@@ -86,18 +87,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
 		<html lang='en' suppressHydrationWarning className={crimsonText.variable}>
 			<SiteBody>
-				<PostHogProvider>
-					<ThemeProvider attribute='class' defaultTheme='system' disableTransitionOnChange>
-						<FullHeightColumn>
-							<IntroProvider>
-								<Header />
-								<PageBody>{children}</PageBody>
-							</IntroProvider>
-						</FullHeightColumn>
-					</ThemeProvider>
-				</PostHogProvider>
+				<PostHogPageView />
+				<ThemeProvider attribute='class' defaultTheme='system' disableTransitionOnChange>
+					<FullHeightColumn>
+						<IntroProvider>
+							<Header />
+							<PageBody>{children}</PageBody>
+						</IntroProvider>
+					</FullHeightColumn>
+				</ThemeProvider>
 			</SiteBody>
-
 		</html>
 	)
 }

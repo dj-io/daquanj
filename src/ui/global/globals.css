@@ -67,7 +67,7 @@
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
+  --muted-foreground: oklch(0.52 0.016 285.938);
   --accent: oklch(0.967 0.001 286.375);
   --accent-foreground: oklch(0.21 0.006 285.885);
   --destructive: oklch(0.577 0.245 27.325);
@@ -152,7 +152,7 @@
   /* Primary font for content */
   html {
     font-family: var(--font-family-base);
-    font-size: 13px;
+    font-size: 14px;
     @media (min-width: 640px) {
       font-size: 15px;
     }
@@ -224,6 +224,12 @@
     animation: paint-jitter 5.5s steps(7) 2s infinite;
     transform-box: fill-box;
     transform-origin: center;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
   }
 
   @keyframes paint-drift {
