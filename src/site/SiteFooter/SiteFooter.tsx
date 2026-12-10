@@ -11,6 +11,8 @@ import type { NavLink } from '@/ui/IconLink/NavLink'
 import { SOCIAL_LINKS } from '@/site/SiteFooter/socialLinks'
 import { WRITING_PATH } from '@/site/writingPath'
 
+type SocialName = keyof typeof SOCIAL_ICON_MAP
+
 const HOME_LINK: NavLink = {
 	name: 'Home',
 	url: '/',
@@ -28,23 +30,22 @@ function useFooterLinks(): NavLink[] {
 }
 
 /**
- * The site's footer: social links, then the copyright. Wraps and centers on
- * mobile; from `sm` up it spans the page edge to edge.
+ * The site's footer: social links, then the copyright on its own line,
+ * until wide screens set them all in one edge-to-edge row.
  */
 export function SiteFooter() {
 	const links = useFooterLinks()
 
 	return (
-		<FooterBar>
+		<FooterBar note={<Copyright />}>
 			{links.map((link) => (
 				<IconLink
 					key={link.name}
 					link={link}
-					icon={SOCIAL_ICON_MAP[link.name as keyof typeof SOCIAL_ICON_MAP]}
+					icon={SOCIAL_ICON_MAP[link.name as SocialName]}
 					onClick={() => trackLinkClick(link, 'footer')}
 				/>
 			))}
-			<Copyright />
 		</FooterBar>
 	)
 }

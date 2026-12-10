@@ -11,7 +11,10 @@ import { ProjectPopover } from '@/home/ProjectRow/ProjectPopover'
 
 const PROJECT_DATES = PROJECTS.map((project) => project.info.dates)
 
-/** The hero's row of projects, fading in once the intro is done. */
+/**
+ * The hero's row of projects, a column on phones, fading in once the
+ * intro is done.
+ */
 export function ProjectRow({ introComplete }: { introComplete: boolean }) {
 	const reduceMotion = usePrefersReducedMotion()
 	const showContent = introComplete || reduceMotion
@@ -20,13 +23,26 @@ export function ProjectRow({ introComplete }: { introComplete: boolean }) {
 
 	return (
 		<motion.div
-			{...riseInProps(showContent, reduceMotion, { duration: INTRO_FADE.duration, delay: 0.4 })}
+			{...riseInProps(showContent, reduceMotion, {
+				duration: INTRO_FADE.duration,
+				delay: 0.4,
+			})}
 			className='z-10 mt-18 sm:mt-20'
 		>
-			<Stack direction='row' justify='center' wrap className='gap-6 gap-x-20'>
+			<Stack
+				direction='columnThenRow'
+				align='center'
+				justify='center'
+				wrap
+				className='gap-5 md:gap-x-20 md:gap-y-6'
+			>
 
 				{PROJECTS.map((project) => (
-					<ProjectPopover key={project.name} project={project} domain={domain} />
+					<ProjectPopover
+						key={project.name}
+						project={project}
+						domain={domain}
+					/>
 				))}
 			</Stack>
 		</motion.div>
