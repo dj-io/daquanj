@@ -5,6 +5,7 @@ import { captureEvent } from '@/analytics/captureEvent'
 import { Modal } from '@/ui/Modal/Modal'
 import { SwatchButton } from '@/ui/SwatchButton/SwatchButton'
 import { ContactDialogHeader } from '@/site/Header/Contact/ContactDialogHeader'
+import { contactInterest } from '@/site/Header/Contact/contactInterest'
 import { CONTACT_COPY } from '@/site/Header/Contact/contactCopy'
 import { ContactForm } from '@/site/Header/Contact/ContactForm/ContactForm'
 import { useContactForm } from '@/site/Header/Contact/useContactForm'
@@ -25,7 +26,13 @@ export function Contact() {
 
 	return (
 		<>
-			<SwatchButton label={CONTACT_COPY.action} swatch='apollo' onClick={openDialog} />
+			<SwatchButton
+				label={CONTACT_COPY.action}
+				swatch='apollo'
+				onClick={openDialog}
+				onPointerEnter={contactInterest.show}
+				onFocus={contactInterest.show}
+			/>
 			{open && (
 				<Modal>
 					<ContactDialogHeader onClose={close} />

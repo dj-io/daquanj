@@ -20,9 +20,9 @@ const crimsonText = Crimson_Text({
 })
 
 const NAME = "Da'Quan Johnson"
-const TITLE = `${NAME} · Product Engineer`
-const DESCRIPTION =
-	'Product engineer with 0 → 1 experience turning customer problems into shippable software.'
+// Plain "Engineer", as the hero says: no prefix to hedge or box it in.
+const TITLE = `${NAME} · Engineer`
+const DESCRIPTION = 'Engineer. Building AI tools and products.'
 const IMAGE = `${SITE_URL}/images/gleam_crypto_punk.jpg`
 
 /** The site's metadata: title, social cards, icons and canonical URL. */
@@ -73,8 +73,14 @@ export const viewport: Viewport = {
 	maximumScale: 1,
 	userScalable: false,
 	themeColor: [
-		{ media: '(prefers-color-scheme: light)', color: 'oklch(0.9472 0.0093 106.58)' },
-		{ media: '(prefers-color-scheme: dark)', color: 'oklch(0.1595 0.0021 286.16)' },
+		{
+			media: '(prefers-color-scheme: light)',
+			color: 'oklch(0.9472 0.0093 106.58)',
+		},
+		{
+			media: '(prefers-color-scheme: dark)',
+			color: 'oklch(0.1595 0.0021 286.16)',
+		},
 	],
 }
 
@@ -84,10 +90,18 @@ export const viewport: Viewport = {
  */
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
-		<html lang='en' suppressHydrationWarning className={crimsonText.variable}>
+		<html
+			lang='en'
+			suppressHydrationWarning
+			className={crimsonText.variable}
+		>
 			<SiteBody>
 				<PostHogProvider>
-					<ThemeProvider attribute='class' defaultTheme='system' disableTransitionOnChange>
+					<ThemeProvider
+						attribute='class'
+						defaultTheme='system'
+						disableTransitionOnChange
+					>
 						<FullHeightColumn>
 							<IntroProvider>
 								<Header />

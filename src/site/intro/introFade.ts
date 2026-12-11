@@ -1,5 +1,2 @@
-/** Timing of the intro fade, in seconds. */
-export const INTRO_FADE = {
-	duration: 0.45,
-	delay: 1.7,
-}
+/** How long the site's frame and the hero's copy take to fade in. */
+export const INTRO_FADE = { duration: 0.45 }

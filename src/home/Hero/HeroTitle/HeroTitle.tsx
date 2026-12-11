@@ -3,33 +3,38 @@
 import { Stack } from '@/ui/primitives/Stack'
 import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 import { useIntro } from '@/site/intro/useIntro'
-import type { HeroRole } from '@/home/Hero/heroRole/HeroRole'
-import { HERO_COPY } from '@/home/Hero/heroCopy'
-import { HeroAvatar } from '@/home/Hero/HeroTitle/HeroAvatar'
-import { HeroHeading } from '@/home/Hero/HeroTitle/HeroHeading'
+import { HeroEmblem } from '@/home/Hero/HeroTitle/HeroEmblem/HeroEmblem'
+import { HeroHeading } from '@/home/Hero/HeroTitle/HeroHeading/HeroHeading'
 
 type HeroTitleProps = {
 	introComplete: boolean
-	role: HeroRole
+	/** Starts the rest of the hero in, as the avatar moves into place. */
+	onSettling: () => void
 }
 
-/** The avatar above the heading for this role. */
-export function HeroTitle({ introComplete, role }: HeroTitleProps) {
+/** The avatar above the heading. */
+export function HeroTitle({
+	introComplete,
+	onSettling,
+}: HeroTitleProps) {
 	const reduceMotion = usePrefersReducedMotion()
 	const { completeIntro } = useIntro()
 	const showContent = introComplete || reduceMotion
 
 	return (
-		<Stack align='center' justify='center' textAlign='center' className='z-10 max-w-3xl gap-18'>
+		<Stack
+			align='center'
+			justify='center'
+			textAlign='center'
+			className='z-10 max-w-3xl gap-18'
+		>
 
-			<HeroAvatar
-				settled={showContent}
+			<HeroEmblem
 				reduceMotion={reduceMotion}
-				onSettled={() => {
-					if (introComplete) completeIntro()
-				}}
+				onSettling={onSettling}
+				onSettled={completeIntro}
 			/>
-			<HeroHeading copy={HERO_COPY[role]} visible={showContent} reduceMotion={reduceMotion} />
+			<HeroHeading visible={showContent} reduceMotion={reduceMotion} />
 		</Stack>
 	)
 }
