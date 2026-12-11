@@ -1,14 +1,13 @@
-import type { Medallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/buildMedallion'
+import type {
+	Medallion,
+	Scatter,
+} from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { Motion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/Motion'
-import type { Scatter } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/poseVoxels'
 import { dampedSpring } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/dampedSpring'
 import { EASE } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/ease'
-import { placeMedallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/placeMedallion'
-import { poseVoxels } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/poseVoxels'
 import { randomBetween } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/random/randomBetween'
 import { progressThrough } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/progressThrough'
-import { PUNK_PIXELS } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/punkPixels'
 
 const BURST_SECONDS = 0.4
 const HOMECOMING_SECONDS = { first: 0.7, last: 1, duration: 0.55 }
@@ -38,12 +37,11 @@ export function burstMotion(
 	const swirlSeconds = last + duration
 
 	return (elapsed) => {
-		placeMedallion(medallion, layout.slot())
+		medallion.place(layout.slot())
 		const out = EASE.outCubic(progressThrough(elapsed, 0, BURST_SECONDS))
 		const home = (voxel: number) =>
 			EASE.outCubic(progressThrough(elapsed, homeStarts[voxel], duration))
-		poseVoxels(
-			medallion,
+		medallion.pose(
 			scatter,
 			(voxel) => out * (1 - home(voxel)),
 			SWIRL_RADIANS *
@@ -65,7 +63,7 @@ export function burstMotion(
 
 // Each pixel flung out roughly the way it lies from the centre, off its
 // own face, tumbling.
-function burstScatter({ rests, count }: Medallion): Scatter {
+function burstScatter({ rests, count, radius }: Medallion): Scatter {
 	const offsets = new Float32Array(count * 3)
 	const tumbles = new Float32Array(count * 3)
 	const { outInRadii, offFaceInPixels, strayRadians } = FLING
@@ -75,7 +73,7 @@ function burstScatter({ rests, count }: Medallion): Scatter {
 			Math.atan2(rests[at + 1], rests[at]) +
 			randomBetween(-strayRadians, strayRadians)
 		const outInRadius = randomBetween(outInRadii.least, outInRadii.most)
-		const out = outInRadius * PUNK_PIXELS.radius
+		const out = outInRadius * radius
 		const off = randomBetween(offFaceInPixels.least, offFaceInPixels.most)
 		offsets.set(
 			[

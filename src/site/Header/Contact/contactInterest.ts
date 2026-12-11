@@ -1,6 +1,16 @@
+const channel = new EventTarget()
+const INTEREST = 'interest'
+
 /**
- * Announces when a visitor shows interest in getting in touch: pointing
- * at, or focusing, the contact action. Anything on the page can listen
- * for its `interest` event; the hero's avatar does, and looks pleased.
+ * Visitors showing interest in getting in touch: pointing at, or focusing,
+ * the contact action. `subscribe` returns the unsubscribe.
  */
-export const contactInterest = new EventTarget()
+export const contactInterest = {
+	show: () => {
+		channel.dispatchEvent(new Event(INTEREST))
+	},
+	subscribe: (listener: () => void) => {
+		channel.addEventListener(INTEREST, listener)
+		return () => channel.removeEventListener(INTEREST, listener)
+	},
+}

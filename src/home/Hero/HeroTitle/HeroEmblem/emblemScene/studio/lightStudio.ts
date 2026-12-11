@@ -9,8 +9,7 @@ import {
 	type WebGLRenderer,
 } from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import type { Medallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/buildMedallion'
-import { PUNK_PIXELS } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/punkPixels'
+import type { Medallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 
 export type Studio = {
 	follow: (medallion: Medallion) => void
@@ -70,13 +69,14 @@ export function lightStudio(renderer: WebGLRenderer, scene: Scene): Studio {
 	scene.add(key, key.target, rim, rim.target, page)
 
 	return {
-		follow: ({ group }) => {
-			const radius = PUNK_PIXELS.radius * group.scale.x
+		follow: (medallion) => {
+			const { position } = medallion
+			const radius = medallion.radiusOnPage
 			const lights = [[key, KEY], [rim, RIM]] as const
 			for (const [light, { direction }] of lights) {
-				light.target.position.copy(group.position)
+				light.target.position.copy(position)
 				light.position
-					.copy(group.position)
+					.copy(position)
 					.addScaledVector(direction, radius * IN_RADII.lightDistance)
 			}
 			const frame = radius * IN_RADII.shadowFrame
@@ -88,7 +88,7 @@ export function lightStudio(renderer: WebGLRenderer, scene: Scene): Studio {
 			shadowCamera.updateProjectionMatrix()
 			key.shadow.normalBias = radius * IN_RADII.shadowNormalBias
 			page.position
-				.copy(group.position)
+				.copy(position)
 				.setZ(-radius * IN_RADII.hoverAbovePage)
 			page.scale.setScalar(radius * IN_RADII.pageSize)
 		},

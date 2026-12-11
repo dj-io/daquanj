@@ -9,11 +9,9 @@ import {
 import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { Motion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/Motion'
 import { aimCamera } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/camera/aimCamera'
-import { blinkEyes } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/gaze/blinkEyes'
-import { followGaze } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/gaze/followGaze'
-import { buildMedallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/buildMedallion'
-import { placeMedallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/placeMedallion'
-import { poseVoxels } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/poseVoxels'
+import { Blinking } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/gaze/Blinking'
+import { Gaze } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/gaze/Gaze'
+import { Medallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 import { burstMotion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/burstMotion'
 import { flipMotion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/flipMotion'
 import { introMotion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/introMotion'
@@ -64,13 +62,13 @@ export async function createEmblemScene(
 	const scene = new Scene()
 	const camera = new PerspectiveCamera()
 	await nextTask()
-	const medallion = buildMedallion()
-	scene.add(medallion.group)
+	const medallion = new Medallion()
+	scene.add(medallion)
 	await nextTask()
 	const studio = lightStudio(renderer, scene)
 	await nextTask()
-	const gaze = followGaze()
-	const blink = blinkEyes()
+	const gaze = new Gaze(medallion)
+	const blinking = new Blinking(medallion)
 
 	const canvasSize = new Vector2()
 	let playing: Playing | undefined
@@ -90,7 +88,7 @@ export async function createEmblemScene(
 			renderer.setSize(width, height, false)
 		}
 		studio.follow(medallion)
-		const { x, y } = medallion.group.position
+		const { x, y } = medallion.position
 		aimCamera(camera, { width, height }, x, y)
 		renderer.render(scene, camera)
 	}
@@ -101,15 +99,15 @@ export async function createEmblemScene(
 		lastFrameAt = now
 		if (live) liveFrame(now, seconds)
 		if (playing) advance(playing, now)
-		else holdStill()
+		else medallion.restAt(layout.slot())
 		render()
 		frameRequest = onScreen ? requestAnimationFrame(onFrame) : 0
 	}
 
 	function liveFrame(now: number, seconds: number) {
 		aliveness += (1 - aliveness) * (1 - Math.exp(-WAKE_RATE * seconds))
-		gaze.update(seconds, medallion, centerOnScreen(), aliveness)
-		blink(seconds, medallion)
+		gaze.step(seconds, centerOnScreen(), aliveness)
+		blinking.step(seconds)
 		if (!playing && now >= nextFlipAt) {
 			void play(flipMotion(medallion, layout, 'idle')).then(scheduleFlip)
 		}
@@ -121,16 +119,10 @@ export async function createEmblemScene(
 		finish()
 	}
 
-	function holdStill() {
-		placeMedallion(medallion, layout.slot())
-		medallion.spin.rotation.set(0, 0, 0)
-		medallion.disc.scale.setScalar(1)
-		poseVoxels(medallion)
-	}
 
 	function centerOnScreen() {
 		const box = canvas.getBoundingClientRect()
-		const { x, y } = medallion.group.position
+		const { x, y } = medallion.position
 		return { x: box.left + x, y: box.top - y }
 	}
 
@@ -167,7 +159,7 @@ export async function createEmblemScene(
 		if (live && !playing) void play(motion())
 	}
 
-	holdStill()
+	medallion.restAt(layout.slot())
 	await renderer.compileAsync(scene, camera)
 
 	const followPointer = (event: PointerEvent) =>

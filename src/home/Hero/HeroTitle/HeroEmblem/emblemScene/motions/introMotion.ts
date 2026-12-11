@@ -3,17 +3,16 @@ import type {
 	ViewSize,
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { Motion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/Motion'
-import type { Medallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/buildMedallion'
-import type { Placement } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/placeMedallion'
-import type { Scatter } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/poseVoxels'
+import type {
+	Medallion,
+	Placement,
+	Scatter,
+} from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 import { eyeDistance } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/camera/eyeDistance'
-import { placeMedallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/placeMedallion'
-import { poseVoxels } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/poseVoxels'
 import { dampedSpring } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/dampedSpring'
 import { EASE } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/ease'
 import { seededRandom } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/random/seededRandom'
 import { progressThrough } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/progressThrough'
-import { PUNK_PIXELS } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/punkPixels'
 
 type Random = ReturnType<typeof seededRandom>
 
@@ -57,8 +56,7 @@ export function introMotion(
 	return (elapsed) => {
 		const home = (voxel: number) =>
 			EASE.outCubic(progressThrough(elapsed, homeStarts[voxel], duration))
-		poseVoxels(
-			medallion,
+		medallion.pose(
 			scatter,
 			(voxel) => 1 - home(voxel),
 			SWIRL_RADIANS.atStart + SWIRL_RADIANS.perSecond * elapsed,
@@ -73,10 +71,7 @@ export function introMotion(
 			shrinking = true
 			onShrinking()
 		}
-		placeMedallion(
-			medallion,
-			blend(start, layout.slot(), EASE.outQuint(shrunk)),
-		)
+		medallion.place(blend(start, layout.slot(), EASE.outQuint(shrunk)))
 		const spun = dampedSpring(Math.max(0, elapsed - SPIN.start), SPIN)
 		medallion.spin.rotation.set(0, 2 * Math.PI * spun, 0)
 		return shrunk < 1
@@ -87,13 +82,13 @@ export function introMotion(
 // drawn bigger, so it sits nearer the middle by the same ratio to land
 // on the same spot on screen.
 function spreadScatter(
-	{ rests, count }: Medallion,
+	{ rests, count, radius }: Medallion,
 	viewport: ViewSize,
 	start: Placement,
 	random: Random,
 ): Scatter {
 	const eye = eyeDistance(viewport)
-	const screenToArt = (2 * PUNK_PIXELS.radius) / start.diameter
+	const screenToArt = (2 * radius) / start.diameter
 	const offsets = new Float32Array(count * 3)
 	const tumbles = new Float32Array(count * 3)
 	const { outInCoins, strayRadians, depthInEyes } = SPREAD

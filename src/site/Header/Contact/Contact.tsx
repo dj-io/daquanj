@@ -19,8 +19,6 @@ export function Contact() {
 		setOpen(true)
 		captureEvent('contact_dialog_opened')
 	}
-	const showInterest = () =>
-		contactInterest.dispatchEvent(new Event('interest'))
 	const close = () => {
 		setOpen(false)
 		contact.clearStatus()
@@ -32,8 +30,8 @@ export function Contact() {
 				label={CONTACT_COPY.action}
 				swatch='apollo'
 				onClick={openDialog}
-				onPointerEnter={showInterest}
-				onFocus={showInterest}
+				onPointerEnter={contactInterest.show}
+				onFocus={contactInterest.show}
 			/>
 			{open && (
 				<Modal>

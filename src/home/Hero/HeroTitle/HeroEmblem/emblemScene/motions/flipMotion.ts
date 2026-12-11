@@ -1,8 +1,7 @@
-import type { Medallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/buildMedallion'
+import type { Medallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { Motion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/Motion'
 import { dampedSpring } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/dampedSpring'
-import { placeMedallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/placeMedallion'
 import { progressThrough } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/progressThrough'
 
 /** A hop, its height in medallion diameters, its timing in seconds. */
@@ -44,7 +43,7 @@ export function flipMotion(
 	return (elapsed) => {
 		const slot = layout.slot()
 		const lift = hops.reduce((sum, hop) => sum + hopHeight(hop, elapsed), 0)
-		placeMedallion(medallion, { ...slot, y: slot.y - lift * slot.diameter })
+		medallion.place({ ...slot, y: slot.y - lift * slot.diameter })
 		const running = elapsed < seconds
 		const turned = running ? dampedSpring(elapsed, turnSpring) : 1
 		medallion.spin.rotation.set(

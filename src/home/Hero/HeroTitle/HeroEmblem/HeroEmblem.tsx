@@ -17,7 +17,7 @@ import { contactInterest } from '@/site/Header/Contact/contactInterest'
 import { useIntro } from '@/site/intro/useIntro'
 import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { EmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/createEmblemScene'
-import type { Placement } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/placeMedallion'
+import type { Placement } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 import { INTRO_STAGE } from '@/home/Hero/HeroTitle/HeroEmblem/introStage'
 
 /**
@@ -162,9 +162,7 @@ function useEmblem(
 
 	useEffect(() => {
 		if (!scene) return
-		const cheer = () => scene.cheer()
-		contactInterest.addEventListener('interest', cheer)
-		return () => contactInterest.removeEventListener('interest', cheer)
+		return contactInterest.subscribe(() => scene.cheer())
 	}, [scene])
 
 	return { phase, scene, onPosterShown }
