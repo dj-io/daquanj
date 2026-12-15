@@ -1,13 +1,22 @@
+import type { BrandColors } from '@/ui/brandColors'
 import type { NavLink } from '@/ui/IconLink/NavLink'
-import type { ProjectDates } from '@/home/ProjectRow/projectDates/ProjectDates'
 
-/** A project in the row, and what its hover card says about it. */
+/** A project in the row, and how the hero tells it when it's picked. */
 export type Project = NavLink & {
 	info: {
-		about: string
-		dates: ProjectDates
-		role: string
-		contributions: string
+		brand: BrandColors
+		/**
+		 * The hero's statement told as your part in it: your role, then a
+		 * line with `ink` in the brand's colour between `before` and
+		 * `after`, linking to `href` or else the project's site.
+		 */
+		statement: {
+			title: string
+			before: string
+			ink: string
+			after: string
+			href?: string
+		}
 	}
 }
 
@@ -18,43 +27,59 @@ export const PROJECTS: Project[] = [
 		url: 'https://jac-dev.vercel.app',
 		handle: 'JAC',
 		info: {
-			about: "A lightweight AI Agent SDK",
-			dates: { start: '2026-11' },
-			role: "Creator & SDK Engineer",
-			contributions: "Extracted the agent harness powering Grit into its own standalone Python library, with TypeScript in preview. Designed the API across both SDKs, the error model, usage and cost tracking, and typed streaming events, and wrote the docs."
-		}
+			brand: { light: '#4d7a52', dark: '#8fb08f' },
+			statement: {
+				title: 'AI Engineer',
+				before: 'I built a lightweight ',
+				ink: 'AI agent SDK',
+				after: '. The agent I built to power Grit, as a standalone Python library.',
+			},
+		},
 	},
 	{
 		name: 'Grit',
 		url: 'https://gritai.app',
 		handle: 'GRIT',
 		info: {
-			about: "The AI Research Agent",
-			dates: { start: '2025-09' },
-			role: "Creator & Product Engineer",
-			contributions: "Built Grit end to end, from the first customer conversation to a shipped Electron desktop app and FastAPI server. Set 0→1 product strategy, designed credit-based billing, and built a multi-model agent harness with ~30 tools."
-		}
+			brand: { light: '#713313', dark: 'var(--grit)' },
+			statement: {
+				title: 'Full-Stack Engineer',
+				before: 'I built ',
+				ink: 'Grit',
+				after:
+					', an AI research agent for the desktop. Start with a question, end with a reproducible artifact.',
+				href: 'https://gritai.app/changelog',
+			},
+		},
 	},
 	{
 		name: 'Waterfield',
 		url: 'https://waterfieldtech.com/solutions/xcelerate/',
 		handle: 'WTI',
 		info: {
-			about: "Customer Experience Tech & Services",
-			dates: { start: '2021-08', end: '2024-11' },
-			role: "Software Engineer II",
-			contributions: "Worked on the core product team for Xcelerate, a CCaaS platform built on top of Twilio Flex. Also worked directly with customers to shape and ship custom integrations, from client discovery and LOE estimates through delivery against signed SOWs.",
-		}
+			brand: { light: '#0b5f9e', dark: '#4ea3e6' },
+			statement: {
+				title: 'Software Engineer II',
+				before: 'I worked on ',
+				ink: 'Xcelerate',
+				after:
+					"'s core product team. I was also forward-deployed with clients to scope and ship custom integrations.",
+			},
+		},
 	},
 	{
 		name: 'Per Scholas',
 		url: 'https://perscholas.org',
 		handle: 'PER SCHOLAS',
 		info: {
-			about: "Immersive Technical Training & Workforce Development",
-			dates: { start: '2020-12', end: '2021-08' },
-			role: "Instructional Associate",
-			contributions: "Supported 30+ students through DSA, OOP, and software architecture, with twice-weekly office hours for one-on-one help on concepts and assignments.",
-		}
+			brand: { light: '#5f7012', dark: '#dcef6a' },
+			statement: {
+				title: 'Instructional Assistant',
+				before: 'I helped 30+ ',
+				ink: 'Per Scholas',
+				after:
+					' students learn topics such as DSA, OOP, REST APIs, and Software Architecture.',
+			},
+		},
 	},
 ]

@@ -16,7 +16,7 @@ export function SerifDisplay({ children }: { children: ReactNode }) {
 			tone='grit'
 			leading='snug'
 			className={cn(
-				'max-w-[16em] text-3xl md:text-[2.5rem]',
+				'mx-auto w-full max-w-[23em] text-3xl md:text-[2.5rem]',
 				'text-balance whitespace-pre-line',
 			)}
 		>
