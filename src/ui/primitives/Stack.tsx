@@ -1,7 +1,12 @@
 import type { ComponentProps, ElementType } from 'react'
 import { cn } from '@/ui/cn'
 
-const directionStyles = { row: 'flex-row', column: 'flex-col' }
+const directionStyles = {
+	row: 'flex-row',
+	column: 'flex-col',
+	/** A column on phones, a row from tablet width up. */
+	columnThenRow: 'flex-col md:flex-row',
+}
 const gapStyles = {
 	none: 'gap-0',
 	xs: 'gap-1',

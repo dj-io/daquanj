@@ -39,7 +39,7 @@ export function IconLink({
 			className={cn(
 				'flex items-center gap-2 transition-colors duration-300',
 				sizeStyles[size],
-				active ? 'text-foreground' : 'text-grit dark:text-[#9CA3AF]',
+				active ? 'text-foreground' : 'text-link',
 				'hover:text-foreground dark:hover:text-white',
 				className,
 			)}

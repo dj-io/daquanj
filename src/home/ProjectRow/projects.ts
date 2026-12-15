@@ -20,8 +20,8 @@ export const PROJECTS: Project[] = [
 		info: {
 			about: "A lightweight AI Agent SDK",
 			dates: { start: '2026-11' },
-			role: "Creator & Product Engineer",
-			contributions: "Extracted the agent harness powering Grit into its own standalone Python library, with TypeScript in preview. Responsible for API design across both SDKs, the error model, usage and cost tracking, typed streaming events, and the docs."
+			role: "Creator & SDK Engineer",
+			contributions: "Extracted the agent harness powering Grit into its own standalone Python library, with TypeScript in preview. Designed the API across both SDKs, the error model, usage and cost tracking, and typed streaming events, and wrote the docs."
 		}
 	},
 	{
@@ -32,7 +32,7 @@ export const PROJECTS: Project[] = [
 			about: "The AI Research Agent",
 			dates: { start: '2025-09' },
 			role: "Creator & Product Engineer",
-			contributions: "0→1 product strategy, customer discovery, and full product delivery."
+			contributions: "Built Grit end to end, from the first customer conversation to a shipped Electron desktop app and FastAPI server. Set 0→1 product strategy, designed credit-based billing, and built a multi-model agent harness with ~30 tools."
 		}
 	},
 	{
@@ -40,10 +40,10 @@ export const PROJECTS: Project[] = [
 		url: 'https://waterfieldtech.com/solutions/xcelerate/',
 		handle: 'WTI',
 		info: {
-			about: "Xcelerate — CCaaS on Twilio Flex",
+			about: "Customer Experience Tech & Services",
 			dates: { start: '2021-08', end: '2024-11' },
 			role: "Software Engineer II",
-			contributions: "Built a CRM-agnostic, multi-tenant integration layer for Salesforce, HubSpot, and Zendesk, plus agent notifications and custom client solutions.",
+			contributions: "Worked on the core product team for Xcelerate, a CCaaS platform built on top of Twilio Flex. Also worked directly with customers to shape and ship custom integrations, from client discovery and LOE estimates through delivery against signed SOWs.",
 		}
 	},
 	{

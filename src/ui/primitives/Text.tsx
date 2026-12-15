@@ -21,8 +21,7 @@ const toneStyles = {
 	/** Body text a shade softer than headings. */
 	soft: 'text-foreground/90',
 	grit: 'text-grit',
-	/** The resting colour of the site's links. */
-	link: 'text-grit dark:text-[#9CA3AF]',
+	link: 'text-link',
 	accent: 'text-blog-accent',
 	/** Light text over an always-dark cover. */
 	inverse: 'text-white/80',
@@ -30,7 +29,11 @@ const toneStyles = {
 	faint: 'opacity-50',
 	inherit: '',
 }
-const alignStyles = { left: 'text-left', center: 'text-center', right: 'text-right' }
+const alignStyles = {
+	left: 'text-left',
+	center: 'text-center',
+	right: 'text-right',
+}
 const leadingStyles = {
 	none: 'leading-none',
 	snug: 'leading-snug',

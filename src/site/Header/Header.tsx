@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 import { Stack } from '@/ui/primitives/Stack'
 import { INTRO_FADE } from '@/site/intro/introFade'
+import { useIntroOver } from '@/site/intro/useIntroOver'
 import { WRITING_PATH } from '@/site/writingPath'
 import { Contact } from '@/site/Header/Contact/Contact'
 import { Theme } from '@/site/Header/Theme/Theme'
@@ -13,6 +14,10 @@ import { useEffect, useState } from 'react'
 // Writing pages mark where their content starts; the header slides away
 // once that mark scrolls out of view.
 const CONTENT_START_ID = 'blog-content-start'
+const WAITING = { opacity: 0, y: 0 }
+const SHOWN = { opacity: 1, y: 0 }
+const SLID_AWAY = { opacity: 0, y: '-120%' }
+const SLIDE_SECONDS = 0.3
 
 /**
  * Whether the element with `sentinelId` has scrolled out through the top of
@@ -46,25 +51,26 @@ function useScrolledPastSentinel(
 	return enabled && scrolledPastOn === pathname
 }
 
-/** The top-left actions: contact and theme. Fades in after the intro. */
+/**
+ * The top-left actions: contact and theme. Fades in once the intro is
+ * over; on writing pages, slides away as the content scrolls up.
+ */
 export function Header() {
 	const pathname = usePathname()
 	const reduceMotion = usePrefersReducedMotion()
 	const onWriting = pathname.startsWith(WRITING_PATH)
 	const hidden = useScrolledPastSentinel(CONTENT_START_ID, onWriting, pathname)
-	const skipIntroDelay = reduceMotion || pathname !== '/'
+	const shown = useIntroOver() && !hidden
 
 	return (
 		<motion.nav
-			initial={reduceMotion ? false : { opacity: 0, y: 0 }}
-			animate={hidden ? { opacity: 0, y: '-120%' } : { opacity: 1, y: 0 }}
+			initial={reduceMotion ? false : WAITING}
+			animate={hidden ? SLID_AWAY : shown ? SHOWN : WAITING}
 			transition={{
-				duration: hidden ? 0.3 : INTRO_FADE.duration,
-				delay: hidden || skipIntroDelay ? 0 : INTRO_FADE.delay,
+				duration: hidden ? SLIDE_SECONDS : INTRO_FADE.duration,
 				ease: 'easeOut',
 			}}
-			// Slid away, it takes no clicks or focus.
-			inert={hidden}
+			inert={!shown}
 			className='fixed left-4 top-2 z-50'
 		>
 			<Stack align='center'>

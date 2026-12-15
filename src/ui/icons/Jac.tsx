@@ -1,11 +1,17 @@
 import type { SVGProps } from "react";
+import { cn } from "@/ui/cn";
 
-/** The JAC mark: a jack, from the site icon. */
-const Jac = (props: SVGProps<SVGSVGElement>) => (
+/**
+ * The JAC mark: a jack, from the site icon. Drawn in the page's ink, not
+ * the colour of the link it sits in, as the other projects' icons keep
+ * their own colours.
+ */
+const Jac = ({ className, ...props }: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 32 32"
     fill="currentColor"
+    className={cn("text-foreground", className)}
     {...props}
   >
     <g stroke="currentColor" strokeWidth="0" strokeLinejoin="round">
