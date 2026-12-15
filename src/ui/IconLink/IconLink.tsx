@@ -4,13 +4,13 @@ import Link from 'next/link'
 import type { ComponentProps, ComponentType } from 'react'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/ui/cn'
+import { IconHandle } from '@/ui/IconLink/IconHandle'
+import { iconLinkClass } from '@/ui/IconLink/iconLinkClass'
 import type { NavLink } from '@/ui/IconLink/NavLink'
-
-const sizeStyles = { inherit: '', lg: 'text-lg' }
 
 type IconLinkProps = {
 	link: NavLink
-	size?: keyof typeof sizeStyles
+	size?: Parameters<typeof iconLinkClass>[0]
 	icon?: ComponentType<{ className?: string }>
 } & Omit<ComponentProps<typeof Link>, 'href'>
 
@@ -20,7 +20,7 @@ type IconLinkProps = {
  */
 export function IconLink({
 	link,
-	icon: Icon,
+	icon,
 	size = 'inherit',
 	className,
 	...props
@@ -36,17 +36,10 @@ export function IconLink({
 			href={link.url}
 			target={link.internal ? undefined : '_blank'}
 			rel={link.internal ? undefined : 'noopener noreferrer'}
-			className={cn(
-				'flex items-center gap-2 transition-colors duration-300',
-				sizeStyles[size],
-				active ? 'text-foreground' : 'text-link',
-				'hover:text-foreground dark:hover:text-white',
-				className,
-			)}
+			className={cn(iconLinkClass(size, active), className)}
 			{...props}
 		>
-			{Icon && <Icon className='w-3 h-3 md:w-4 md:h-4' />}
-			<span>{link.handle}</span>
+			<IconHandle handle={link.handle} icon={icon} />
 		</Link>
 	)
 }

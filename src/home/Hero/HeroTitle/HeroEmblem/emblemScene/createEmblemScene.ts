@@ -31,6 +31,11 @@ export type EmblemScene = {
 	burst: () => void
 	/** A happy jump and spin; ignored unless live and idle. */
 	cheer: () => void
+	/**
+	 * Looks at where `target` says on the page, with a blink, and keeps
+	 * looking there, still, until given none.
+	 */
+	attendTo: (target?: () => { x: number; y: number }) => void
 	/** Renders now: resizing a canvas clears it. */
 	redraw: () => void
 	dispose: () => void
@@ -108,7 +113,7 @@ export async function createEmblemScene(
 		aliveness += (1 - aliveness) * (1 - Math.exp(-WAKE_RATE * seconds))
 		gaze.step(seconds, centerOnScreen(), aliveness)
 		blinking.step(seconds)
-		if (!playing && now >= nextFlipAt) {
+		if (!playing && !gaze.attending && now >= nextFlipAt) {
 			void play(flipMotion(medallion, layout, 'idle')).then(scheduleFlip)
 		}
 	}
@@ -156,7 +161,7 @@ export async function createEmblemScene(
 	}
 
 	function playIfIdle(motion: () => Motion) {
-		if (live && !playing) void play(motion())
+		if (live && !playing && !gaze.attending) void play(motion())
 	}
 
 	medallion.restAt(layout.slot())
@@ -179,6 +184,10 @@ export async function createEmblemScene(
 		rest: goLive,
 		burst: () => playIfIdle(() => burstMotion(medallion, layout)),
 		cheer: () => playIfIdle(() => flipMotion(medallion, layout, 'happy')),
+		attendTo: (target) => {
+			gaze.attend(target)
+			blinking.blink()
+		},
 		redraw: render,
 		dispose: () => {
 			cancelAnimationFrame(frameRequest)
