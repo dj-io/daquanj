@@ -29,6 +29,12 @@ export class Blinking {
 		this.medallion = medallion
 	}
 
+	/** Blinks now, as attention moves. */
+	blink() {
+		this.shut = false
+		this.secondsLeft = 0
+	}
+
 	step(seconds: number) {
 		this.secondsLeft -= seconds
 		if (this.secondsLeft > 0) return

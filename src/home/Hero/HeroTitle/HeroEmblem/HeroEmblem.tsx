@@ -31,6 +31,10 @@ type HeroEmblemProps = {
 	reduceMotion: boolean
 	onSettling: () => void
 	onSettled: () => void
+	/** Something on the page to look at and keep looking at. */
+	attend?: HTMLElement
+	/** What a click on it does, if anything. */
+	onPress?: () => void
 }
 
 type SceneLoaders = {
@@ -54,6 +58,11 @@ function placementOn(
 		y: box.top - origin.top + box.height / 2,
 		diameter: box.width,
 	}
+}
+
+function centerOf(element: HTMLElement) {
+	const box = element.getBoundingClientRect()
+	return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
 }
 
 // Loads three.js and builds the scene once the canvas mounts. The loaders
@@ -171,9 +180,10 @@ function useEmblem(
 /**
  * The avatar as a live 3D medallion. The page first paints the intro's
  * opening frame; the scene takes over on that frame, assembles the
- * avatar and shrinks it into the slot, where it follows the pointer,
- * blinks, flips, bursts on hover and cheers at the contact action. With
- * reduced motion it's the flat JPG, and three.js never loads.
+ * avatar and shrinks it into the slot, where it follows the pointer or
+ * looks at what it's given to, blinks, flips, bursts on hover and cheers
+ * at the contact action. With reduced motion it's the flat JPG, and
+ * three.js never loads.
  */
 export function HeroEmblem(props: HeroEmblemProps) {
 	const introStage = useRef<HTMLDivElement>(null)
@@ -185,18 +195,22 @@ export function HeroEmblem(props: HeroEmblemProps) {
 		introStage,
 		slot,
 	)
-	const { reduceMotion } = props
+	const { reduceMotion, attend, onPress } = props
 	const introPlaying = phase === 'poster' || phase === 'intro'
 	const reach = introPlaying ? 'viewport' : 'around'
 
 	// Resizing a canvas clears it: render again before the browser paints.
 	useLayoutEffect(() => scene?.redraw(), [reach, scene])
+	useEffect(() => {
+		scene?.attendTo(attend && (() => centerOf(attend)))
+	}, [scene, attend])
 
 	return (
 		<Box
 			ref={slot}
 			className='relative h-28 w-28'
 			onPointerEnter={() => scene?.burst()}
+			onClick={onPress}
 		>
 			<CircleImage
 				src={AVATAR.src}
