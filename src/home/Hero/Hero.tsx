@@ -1,14 +1,15 @@
 'use client'
 
+import { useCallback, useEffect, useState } from 'react'
 import { Stage } from '@/ui/layout/Stage'
 import { Stack } from '@/ui/primitives/Stack'
-
+import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 import { useIntro } from '@/site/intro/useIntro'
+import { useHeroHash } from '@/home/Hero/useHeroHash'
+import { HERO_EMAIL_COPY } from '@/home/Hero/HeroTitle/HeroHeading/HeroEmail/heroEmailCopy'
 import { HeroTitle } from '@/home/Hero/HeroTitle/HeroTitle'
 import { ProjectRow } from '@/home/ProjectRow/ProjectRow'
 import type { ProjectPick } from '@/home/ProjectRow/ProjectPick'
-import { useCallback, useEffect, useState } from 'react'
-import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 
 /**
  * Whether the hero's intro has started settling, and how to start it: the
@@ -29,14 +30,26 @@ function useIntroSequence() {
 	return { settled: settling || reduceMotion || isIntroComplete, settle }
 }
 
+// Back to your heading, from the medallion, which isn't a link: it takes
+// the `#` off the URL, adding a history entry as a link to `#` would, and
+// says so, as the browser does when it follows one.
+function showHeading() {
+	if (!window.location.hash) return
+	const { pathname, search } = window.location
+	window.history.pushState(window.history.state, '', pathname + search)
+	window.dispatchEvent(new HashChangeEvent('hashchange'))
+}
+
 /**
- * The home page's hero: avatar, heading, then the projects. Picking one
- * turns the heading to your part in it and the avatar to look at it.
+ * The home page's hero: avatar, heading, then the projects. What it shows
+ * is the URL's `#`: a project picked turns the heading to your part in it
+ * and the avatar to look at it; `#contact` turns it to your email.
  */
 export function Hero() {
 	const { isIntroComplete } = useIntro()
 	const { settled, settle } = useIntroSequence()
 	const [picked, setPicked] = useState<ProjectPick>()
+	const talking = useHeroHash() === HERO_EMAIL_COPY.slug
 
 	return (
 		<Stage clip={isIntroComplete}>
@@ -45,13 +58,10 @@ export function Hero() {
 					introComplete={settled}
 					onSettling={settle}
 					picked={picked}
-					onUnpick={() => setPicked(undefined)}
+					talking={talking}
+					onUnpick={showHeading}
 				/>
-				<ProjectRow
-					introComplete={settled}
-					picked={picked?.project}
-					onPick={setPicked}
-				/>
+				<ProjectRow introComplete={settled} onPick={setPicked} />
 			</Stack>
 		</Stage>
 	)

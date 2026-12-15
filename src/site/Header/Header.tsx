@@ -7,7 +7,7 @@ import { Stack } from '@/ui/primitives/Stack'
 import { INTRO_FADE } from '@/site/intro/introFade'
 import { useIntroOver } from '@/site/intro/useIntroOver'
 import { WRITING_PATH } from '@/site/writingPath'
-import { Contact } from '@/site/Header/Contact/Contact'
+import { LetsTalk } from '@/site/Header/LetsTalk/LetsTalk'
 import { Theme } from '@/site/Header/Theme/Theme'
 import { useEffect, useState } from 'react'
 
@@ -74,7 +74,7 @@ export function Header() {
 			className='fixed left-4 top-2 z-50'
 		>
 			<Stack align='center'>
-				<Contact />
+				<LetsTalk />
 				<Theme className='-mt-2' />
 			</Stack>
 		</motion.nav>

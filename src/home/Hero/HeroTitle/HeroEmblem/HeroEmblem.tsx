@@ -13,7 +13,7 @@ import { SceneCanvas } from '@/ui/media/SceneCanvas'
 import { ScenePoster } from '@/ui/media/ScenePoster'
 import { ViewportFrame } from '@/ui/layout/ViewportFrame'
 import { Box } from '@/ui/primitives/Box'
-import { contactInterest } from '@/site/Header/Contact/contactInterest'
+import { letsTalkInterest } from '@/site/Header/LetsTalk/letsTalkInterest'
 import { useIntro } from '@/site/intro/useIntro'
 import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { EmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/createEmblemScene'
@@ -171,7 +171,7 @@ function useEmblem(
 
 	useEffect(() => {
 		if (!scene) return
-		return contactInterest.subscribe(() => scene.cheer())
+		return letsTalkInterest.subscribe(() => scene.cheer())
 	}, [scene])
 
 	return { phase, scene, onPosterShown }
@@ -182,7 +182,7 @@ function useEmblem(
  * opening frame; the scene takes over on that frame, assembles the
  * avatar and shrinks it into the slot, where it follows the pointer or
  * looks at what it's given to, blinks, flips, bursts on hover and cheers
- * at the contact action. With reduced motion it's the flat JPG, and
+ * at the invitation to talk. With reduced motion it's the flat JPG, and
  * three.js never loads.
  */
 export function HeroEmblem(props: HeroEmblemProps) {
