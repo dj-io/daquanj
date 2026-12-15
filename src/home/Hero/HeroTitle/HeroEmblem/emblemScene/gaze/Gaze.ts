@@ -16,9 +16,6 @@ const HEAD = {
 const PUPILS = { reachPx: 220, rate: 16, risePixels: 0.18 }
 const IDLE_SECONDS = 4
 const GLANCE = { leastSeconds: 1.4, mostSeconds: 3.2, reachPx: 360 }
-// Attending to something, the head turns most of the way sooner: a look,
-// not a drift.
-const ATTENTION_REACH_PX = 240
 
 // How much of the gap to a target to close this frame, closing at `rate`
 // per second whatever the frame rate: exponential smoothing.
@@ -29,13 +26,11 @@ function shareToClose(rate: number, seconds: number) {
 /**
  * The punk's attention: head and pupils follow the pointer anywhere on
  * the page, and glance about on their own once it's been idle a while.
- * Tell it where the pointer is with `lookAt`, or give it something to
- * hold its look on with `attend`; advance it with `step`.
+ * Tell it where the pointer is with `lookAt`; advance it with `step`.
  */
 export class Gaze {
 	private readonly medallion: Medallion
 	private pointer: Point | undefined
-	private attention: (() => Point) | undefined
 	private idleSeconds = IDLE_SECONDS
 	private nextGlanceIn = 0
 	private glance: Point = { x: 0, y: 0 }
@@ -46,18 +41,8 @@ export class Gaze {
 		this.medallion = medallion
 	}
 
-	get attending() {
-		return this.attention !== undefined
-	}
-
 	lookAt(pointer: Point) {
 		this.pointer = pointer
-		this.idleSeconds = 0
-	}
-
-	/** Looks where `target` says until given none, pointer or not. */
-	attend(target?: () => Point) {
-		this.attention = target
 		this.idleSeconds = 0
 	}
 
@@ -71,12 +56,11 @@ export class Gaze {
 		this.nextGlanceIn -= seconds
 		const idle = this.idleSeconds >= IDLE_SECONDS || !this.pointer
 		if (idle && this.nextGlanceIn <= 0) this.glanceElsewhere()
-		const looking = this.attention?.() ?? (idle ? undefined : this.pointer)
-		const away = looking
-			? { x: looking.x - center.x, y: looking.y - center.y }
-			: this.glance
-		const reach = this.attention ? ATTENTION_REACH_PX : HEAD.reachPx
-		this.turnToward(away, reach, seconds)
+		const away =
+			this.pointer && !idle
+				? { x: this.pointer.x - center.x, y: this.pointer.y - center.y }
+				: this.glance
+		this.turnToward(away, seconds)
 
 		const { head, pupilShift } = this
 		this.medallion.tilt.rotation.set(
@@ -99,12 +83,11 @@ export class Gaze {
 		}
 	}
 
-	// The head turns most of the way once `away` is `reachPx` off.
-	private turnToward(away: Point, reachPx: number, seconds: number) {
+	private turnToward(away: Point, seconds: number) {
 		const { head, pupilShift } = this
 		const target = {
-			yaw: HEAD.yawRadians * Math.tanh(away.x / reachPx),
-			pitch: HEAD.pitchRadians * Math.tanh(away.y / reachPx),
+			yaw: HEAD.yawRadians * Math.tanh(away.x / HEAD.reachPx),
+			pitch: HEAD.pitchRadians * Math.tanh(away.y / HEAD.reachPx),
 			pupilX: Math.tanh(away.x / PUPILS.reachPx),
 			pupilY: Math.tanh(away.y / PUPILS.reachPx),
 		}
