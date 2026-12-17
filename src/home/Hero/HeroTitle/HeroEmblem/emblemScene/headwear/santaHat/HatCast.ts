@@ -24,14 +24,23 @@ export type HatFinish = 'velvet' | 'fur' | 'lacquer'
  */
 type Shape = { turn: Matrix4; across: number; depth: number; whole: Matrix4 }
 
-// Per finish: how round its pixels' edges are; how far each overlaps
-// its neighbours, so cloth reads as one piece; how far its shade strays
-// from its ink, as real cloth's does from crushing and wear; and its
-// pile or fibre, as grain repeating a pixel and how deep it reads.
+// Per finish: how far each pixel overlaps its neighbours, so cloth reads
+// as one piece; how far its shade strays from its ink, as real cloth's
+// does from crushing and wear; and its pile or fibre, as grain repeating
+// a pixel and how deep it reads.
 const CASTS = {
-	velvet: { bevel: 0.22, overlap: 1.04, shade: 0.045, grain: [2, 0.6] },
-	fur: { bevel: 0, overlap: 1.3, shade: 0.03, grain: [3, 1.1] },
-	lacquer: { bevel: 0.04, overlap: 1, shade: 0, grain: undefined },
+	velvet: { overlap: 1.04, shade: 0.045, grain: [2, 0.6] },
+	fur: { overlap: 1.3, shade: 0.03, grain: [3, 1.1] },
+	lacquer: { overlap: 1, shade: 0, grain: undefined },
+}
+// How round a cube's edges are, and in how many segments: as few as
+// still read round at the size it's drawn, since every pixel is drawn
+// twice, once for each face, and again for its shadow. The velvet's soft
+// bevel needs three; the lacquer's hairline one two, as the punk's own
+// pixels have. Fur is a lumpy tuft of its own.
+const ROUNDING = {
+	velvet: { bevel: 0.22, segments: 3 },
+	lacquer: { bevel: 0.04, segments: 2 },
 }
 // Each clump of fur turned, tipped, sized and standing out a little
 // differently, so the trim reads as one fluffy mass, not a row of balls.
@@ -42,7 +51,8 @@ const flying = new Matrix4()
 
 function castGeometry(finish: HatFinish): BufferGeometry {
 	if (finish === 'fur') return furTuft()
-	return new RoundedBoxGeometry(1, 1, 1, 4, CASTS[finish].bevel)
+	const { bevel, segments } = ROUNDING[finish]
+	return new RoundedBoxGeometry(1, 1, 1, segments, bevel)
 }
 
 function castMaterial(finish: HatFinish) {

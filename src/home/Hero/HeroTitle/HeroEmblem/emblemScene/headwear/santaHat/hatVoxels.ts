@@ -26,6 +26,14 @@ export type HatVoxel = {
 	along: number
 	ahead: number
 	aside: number
+	/**
+	 * Which way the spine runs where it's held, at rest, as that angle's
+	 * cosine and sine, and how sharply it bends there: read once, so
+	 * posing it needn't read the spine at rest every frame.
+	 */
+	restCos: number
+	restSin: number
+	restBend: number
 }
 
 type Cell = { column: number; row: number; key: string }
@@ -33,6 +41,15 @@ type Cell = { column: number; row: number; key: string }
 // Further in from its silhouette than this, in pixels, a pixel's depth
 // isn't looked for: no layer swells over a wider reach.
 const DEEPEST = 4
+// Where a pixel off the flop is held: nowhere on the spine, unturned.
+const OFF_SPINE = {
+	along: 0,
+	ahead: 0,
+	aside: 0,
+	restCos: 1,
+	restSin: 0,
+	restBend: 0,
+}
 
 const onSpine: CurvePoint = { x: 0, y: 0, angle: 0, bend: 0 }
 
@@ -56,9 +73,7 @@ export function hatVoxels(center: number, spine: SpineCurve): HatVoxel[] {
 				x,
 				y,
 				front: reliefFront(layer, cell, filled),
-				...(layer.rig === 'flop'
-					? holdOn(spine, x, y)
-					: { along: 0, ahead: 0, aside: 0 }),
+				...(layer.rig === 'flop' ? holdOn(spine, x, y) : OFF_SPINE),
 			}
 		})
 	})
@@ -94,11 +109,19 @@ function depthIn({ column, row }: Cell, filled: Set<string>) {
 }
 
 // Where on the spine a pixel at (`x`, `y`) hangs: its nearest place on
-// it, and how far it sits ahead of and beside that place.
+// it, how far it sits ahead of and beside that place, and which way the
+// spine runs and bends there.
 function holdOn(spine: SpineCurve, x: number, y: number) {
 	const along = spine.nearest(x, y)
-	const { x: atX, y: atY, angle } = spine.at(along, onSpine)
+	const { x: atX, y: atY, angle, bend } = spine.at(along, onSpine)
 	const [dx, dy] = [x - atX, y - atY]
 	const [cos, sin] = [Math.cos(angle), Math.sin(angle)]
-	return { along, ahead: dx * cos + dy * sin, aside: dy * cos - dx * sin }
+	return {
+		along,
+		ahead: dx * cos + dy * sin,
+		aside: dy * cos - dx * sin,
+		restCos: cos,
+		restSin: sin,
+		restBend: bend,
+	}
 }
