@@ -13,7 +13,9 @@ type HeroTitleProps = {
 	onSettling: () => void
 	/** The project picked, if any, and its link in the row. */
 	picked?: ProjectPick
-	/** Unpicks it: a click on the avatar does what one on its link does. */
+	/** Whether the heading is turned to the invitation to talk. */
+	talking: boolean
+	/** Back to your heading: a click on the avatar, once it's turned. */
 	onUnpick: () => void
 }
 
@@ -25,6 +27,7 @@ export function HeroTitle({
 	introComplete,
 	onSettling,
 	picked,
+	talking,
 	onUnpick,
 }: HeroTitleProps) {
 	const reduceMotion = usePrefersReducedMotion()
@@ -43,9 +46,13 @@ export function HeroTitle({
 				onSettling={onSettling}
 				onSettled={completeIntro}
 				attend={picked?.element}
-				onPress={picked && onUnpick}
+				onPress={picked || talking ? onUnpick : undefined}
 			/>
-			<HeroHeading visible={showContent} project={picked?.project} />
+			<HeroHeading
+				visible={showContent}
+				project={picked?.project}
+				talking={talking}
+			/>
 		</Stack>
 	)
 }
