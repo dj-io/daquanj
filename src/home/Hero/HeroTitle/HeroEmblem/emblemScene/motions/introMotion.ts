@@ -11,15 +11,17 @@ import type {
 import { eyeDistance } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/camera/eyeDistance'
 import { dampedSpring } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/dampedSpring'
 import { EASE } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/ease'
-import { seededRandom } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/random/seededRandom'
+import {
+	seededRandom,
+	type SeededRandom,
+} from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/random/seededRandom'
 import { progressThrough } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/progressThrough'
 
-type Random = ReturnType<typeof seededRandom>
-
 // Seeded so every visit scatters the same way: the first frame is
-// prerendered as the page's poster (`public/images/emblem/`). Change the
-// seed, the spread or the look, and render the poster again under its
-// new content hash.
+// prerendered as the page's poster (`bun run posters`). Each pixel draws
+// from its own stream, mixed with its own seed, so what the avatar wears
+// never moves the rest. Change the seed, the spread or the look, and
+// render the posters again.
 const SEED = 1884
 
 const HOMECOMING_SECONDS = { first: 0.35, last: 0.8, duration: 0.85 }
@@ -35,9 +37,10 @@ const SPREAD = {
 }
 
 /**
- * The intro: the pixels hang scattered round the empty coin from the
- * first paint, swirl home to form the avatar, which spins to rest and
- * then shrinks into its slot. `onShrinking` fires as the shrink begins.
+ * The intro: the pixels, the avatar's and what it wears, hang scattered
+ * round the empty coin from the first paint, swirl home to form it,
+ * which spins to rest and then shrinks into its slot. `onShrinking`
+ * fires as the shrink begins.
  */
 export function introMotion(
 	medallion: Medallion,
@@ -45,10 +48,12 @@ export function introMotion(
 	onShrinking: () => void,
 ): Motion {
 	const start = layout.introStart()
-	const random = seededRandom(SEED)
-	const scatter = spreadScatter(medallion, layout.viewport(), start, random)
+	const randoms = Array.from(medallion.seeds, (seed) =>
+		seededRandom(SEED ^ seed),
+	)
+	const scatter = spreadScatter(medallion, layout.viewport(), start, randoms)
 	const { first, last, duration } = HOMECOMING_SECONDS
-	const homeStarts = Float32Array.from({ length: medallion.count }, () =>
+	const homeStarts = Float32Array.from(randoms, (random) =>
 		random(first, last),
 	)
 	let shrinking = false
@@ -78,14 +83,14 @@ export function introMotion(
 	}
 }
 
-// Each pixel placed on screen out round the coin. One nearer the eye is
-// drawn bigger, so it sits nearer the middle by the same ratio to land
-// on the same spot on screen.
+// Each pixel placed on screen out round the coin, by its own `randoms`.
+// One nearer the eye is drawn bigger, so it sits nearer the middle by
+// the same ratio to land on the same spot on screen.
 function spreadScatter(
 	{ rests, count, radius }: Medallion,
 	viewport: ViewSize,
 	start: Placement,
-	random: Random,
+	randoms: SeededRandom[],
 ): Scatter {
 	const eye = eyeDistance(viewport)
 	const screenToArt = (2 * radius) / start.diameter
@@ -94,6 +99,7 @@ function spreadScatter(
 	const { outInCoins, strayRadians, depthInEyes } = SPREAD
 	for (let voxel = 0; voxel < count; voxel++) {
 		const at = voxel * 3
+		const random = randoms[voxel]
 		const angle =
 			Math.atan2(rests[at + 1], rests[at]) +
 			random(-strayRadians, strayRadians)

@@ -21,6 +21,9 @@
 .cursor/*
 !.cursor/rules/
 
+# claude: the preview's launch config points at this machine's dev server
+.claude/launch.json
+
 # production
 /build
 

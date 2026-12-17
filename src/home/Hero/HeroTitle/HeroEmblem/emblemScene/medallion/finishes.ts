@@ -1,5 +1,5 @@
 import type { MeshPhysicalMaterialParameters } from 'three'
-import type { PixelFinish } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/punkPixels'
+import type { PixelFinish } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/PixelArt'
 
 /** What the medallion itself is cast in, besides the pixels' finishes. */
 type MedallionFinish = PixelFinish | 'face' | 'rim'
@@ -42,6 +42,29 @@ export const FINISHES: Record<MedallionFinish, Finish> = {
 		sheen: 0.8,
 		sheenRoughness: 0.8,
 		sheenColor: '#7a6660',
+	},
+	/**
+	 * A Santa hat's velvet: a deep, matte red where you look into its
+	 * pile, which catches the light and glows warm along every edge it
+	 * turns away from you (sheen, the Charlie model made for velvet).
+	 */
+	velvet: {
+		roughness: 0.9,
+		sheen: 1,
+		sheenRoughness: 0.28,
+		sheenColor: '#ff7a70',
+		envMapIntensity: 0.45,
+	},
+	/**
+	 * Its trim and pom-pom: white fur, no shine, its fibres scattering
+	 * light so it stays bright and soft right to its edges.
+	 */
+	fur: {
+		roughness: 1,
+		sheen: 1,
+		sheenRoughness: 0.85,
+		sheenColor: '#ffffff',
+		envMapIntensity: 0.9,
 	},
 	/** Glass eyes: wet and black, so they catch the light like a pupil. */
 	glass: { roughness: 0.02, clearcoat: 1, clearcoatRoughness: 0, ior: 1.6 },

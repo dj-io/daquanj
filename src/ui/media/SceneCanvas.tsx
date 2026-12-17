@@ -7,10 +7,15 @@ import { cn } from '@/ui/cn'
 // moves its box, which the browser would count as a layout shift.
 const ANCHORED = 'pointer-events-none absolute top-1/2 left-1/2 z-50'
 const REACHES = {
-	/** Five times its parent, fading out so nothing flies into an edge. */
+	/**
+	 * Five times its parent across and two and a half above it, with
+	 * room below for what falls from it: six and a half times its height
+	 * in all, its top 2.5 / 6.5 of that above the centre. Its edges fade,
+	 * so nothing flies into one.
+	 */
 	around: cn(
-		'size-[500%] -translate-x-1/2 -translate-y-1/2',
-		'[mask-image:radial-gradient(closest-side,#000_70%,transparent)]',
+		'h-[650%] w-[500%] -translate-x-1/2 -translate-y-[38.4615%]',
+		'edge-fade',
 	),
 	/** The whole viewport: sized and shifted there by `fitViewport`. */
 	viewport: 'edge-fade',
