@@ -40,6 +40,6 @@ export class Blinking {
 		if (this.secondsLeft > 0) return
 		this.shut = !this.shut
 		this.secondsLeft = this.shut ? SECONDS_SHUT : secondsUntilNextBlink()
-		this.medallion.setEyesShut(this.shut)
+		this.medallion.avatar.setEyesShut(this.shut)
 	}
 }

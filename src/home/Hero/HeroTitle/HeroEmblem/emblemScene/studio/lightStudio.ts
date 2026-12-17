@@ -42,11 +42,16 @@ const IN_RADII = {
 	shadowNormalBias: 0.004,
 }
 const SHADOW = { opacity: 0.14, mapSize: 2048, softness: 10, bias: -0.0004 }
+// Shadows on the page fade out round the medallion, in its radii: full
+// over its own, gone just inside the light's shadow frame, so a shadow
+// cast far from it dissolves rather than stopping at a line.
+const SHADOW_FADE = { from: 1.4, to: 2.3 }
 
 /**
  * A product shot's studio: a softbox room for reflections, a key light
  * for soft shadows, a rim light behind, and the page as an invisible
- * floor that only darkens where the shadow falls.
+ * floor that only darkens where the shadow falls, fading out round the
+ * medallion.
  */
 export function lightStudio(renderer: WebGLRenderer, scene: Scene): Studio {
 	const pmrem = new PMREMGenerator(renderer)
@@ -61,10 +66,7 @@ export function lightStudio(renderer: WebGLRenderer, scene: Scene): Studio {
 	key.shadow.radius = SHADOW.softness
 	key.shadow.bias = SHADOW.bias
 	const rim = new DirectionalLight(RIM.color, RIM.intensity)
-	const page = new Mesh(
-		new PlaneGeometry(1, 1),
-		new ShadowMaterial({ opacity: SHADOW.opacity, depthWrite: false }),
-	)
+	const page = new Mesh(new PlaneGeometry(1, 1), shadowCatcher())
 	page.receiveShadow = true
 	scene.add(key, key.target, rim, rim.target, page)
 
@@ -99,4 +101,36 @@ export function lightStudio(renderer: WebGLRenderer, scene: Scene): Studio {
 			page.material.dispose()
 		},
 	}
+}
+
+// The page as a floor that only darkens where a shadow falls, fading out
+// with distance from its centre, as `SHADOW_FADE` says: three's shadow
+// material, with the fade worked into its alpha. The plane is a unit
+// square scaled to `pageSize` radii, so its own coordinates measure it.
+function shadowCatcher() {
+	const material = new ShadowMaterial({
+		opacity: SHADOW.opacity,
+		depthWrite: false,
+	})
+	const [from, to] = [SHADOW_FADE.from, SHADOW_FADE.to].map((radii) =>
+		(radii / IN_RADII.pageSize).toFixed(4),
+	)
+	const onPage = 'varying vec2 vOnPage;'
+	const fade = `1.0 - smoothstep(${from}, ${to}, length(vOnPage))`
+	material.onBeforeCompile = (shader) => {
+		shader.vertexShader = shader.vertexShader
+			.replace('#include <common>', `#include <common>\n${onPage}`)
+			.replace(
+				'#include <begin_vertex>',
+				'#include <begin_vertex>\nvOnPage = position.xy;',
+			)
+		shader.fragmentShader = shader.fragmentShader
+			.replace('#include <common>', `#include <common>\n${onPage}`)
+			.replace(
+				'#include <tonemapping_fragment>',
+				`gl_FragColor.a *= ${fade};\n#include <tonemapping_fragment>`,
+			)
+	}
+	material.customProgramCacheKey = () => 'fadingShadowCatcher'
+	return material
 }

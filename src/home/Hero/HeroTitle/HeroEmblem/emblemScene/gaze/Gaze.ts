@@ -84,7 +84,7 @@ export class Gaze {
 			head.yaw * aliveness,
 			-head.yaw * HEAD.rollPerYaw * aliveness,
 		)
-		this.medallion.shiftPupils(
+		this.medallion.avatar.shiftPupils(
 			((1 + pupilShift.x) / 2) * aliveness,
 			pupilShift.y * PUPILS.risePixels * aliveness,
 		)

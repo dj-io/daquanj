@@ -10,6 +10,12 @@ import { HERO_EMAIL_COPY } from '@/home/Hero/HeroTitle/HeroHeading/HeroEmail/her
 import { HeroTitle } from '@/home/Hero/HeroTitle/HeroTitle'
 import { ProjectRow } from '@/home/ProjectRow/ProjectRow'
 import type { ProjectPick } from '@/home/ProjectRow/ProjectPick'
+import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
+
+type HeroProps = {
+	/** The season the avatar dresses for, if any. */
+	season?: Season
+}
 
 /**
  * Whether the hero's intro has started settling, and how to start it: the
@@ -43,9 +49,10 @@ function showHeading() {
 /**
  * The home page's hero: avatar, heading, then the projects. What it shows
  * is the URL's `#`: a project picked turns the heading to your part in it
- * and the avatar to look at it; `#contact` turns it to your email.
+ * and the avatar to look at it; `#contact` turns it to your email. The
+ * avatar dresses for `season`, if there is one.
  */
-export function Hero() {
+export function Hero({ season }: HeroProps) {
 	const { isIntroComplete } = useIntro()
 	const { settled, settle } = useIntroSequence()
 	const [picked, setPicked] = useState<ProjectPick>()
@@ -56,6 +63,7 @@ export function Hero() {
 			<Stack align='center' justify='center' textAlign='center'>
 				<HeroTitle
 					introComplete={settled}
+					season={season}
 					onSettling={settle}
 					picked={picked}
 					talking={talking}

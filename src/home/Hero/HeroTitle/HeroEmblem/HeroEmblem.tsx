@@ -16,9 +16,12 @@ import { Box } from '@/ui/primitives/Box'
 import { letsTalkInterest } from '@/site/Header/LetsTalk/letsTalkInterest'
 import { useIntro } from '@/site/intro/useIntro'
 import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
-import type { EmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/createEmblemScene'
+import type { EmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemScene'
 import type { Placement } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 import { INTRO_STAGE } from '@/home/Hero/HeroTitle/HeroEmblem/introStage'
+import { pageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
+import { EMBLEM_POSTERS } from '@/home/Hero/HeroTitle/HeroEmblem/emblemPosters'
+import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
 
 /**
  * `poster` holds the intro's prerendered first frame while three.js
@@ -29,6 +32,8 @@ type Phase = 'poster' | 'intro' | 'flat' | 'live'
 
 type HeroEmblemProps = {
 	reduceMotion: boolean
+	/** The season it's dressed for, if any: decided on the server. */
+	season?: Season
 	onSettling: () => void
 	onSettled: () => void
 	/** Something on the page to look at and keep looking at. */
@@ -43,21 +48,12 @@ type SceneLoaders = {
 }
 
 const AVATAR = { src: '/images/gleam_crypto_punk.jpg', alt: 'DaquanJ' }
-// Content-hashed: a new render gets a new name, so no cache serves the old.
-const POSTER = '/images/emblem/medallion-poster.e589d425.webp'
 const POSTER_WAIT_MS = 2500
 
-function placementOn(
-	canvas: HTMLElement,
-	element: HTMLElement | null,
-): Placement {
-	const origin = canvas.getBoundingClientRect()
-	const box = element?.getBoundingClientRect() ?? new DOMRect()
-	return {
-		x: box.left - origin.left + box.width / 2,
-		y: box.top - origin.top + box.height / 2,
-		diameter: box.width,
-	}
+function placementOf(element: HTMLElement | null): Placement {
+	if (!element) return { x: 0, y: 0, diameter: 0 }
+	const { left, top, width, height } = pageBox(element)
+	return { x: left + width / 2, y: top + height / 2, diameter: width }
 }
 
 function centerOf(element: HTMLElement) {
@@ -71,6 +67,7 @@ function useEmblemScene(
 	canvas: HTMLCanvasElement | null,
 	introStage: RefObject<HTMLElement | null>,
 	slot: RefObject<HTMLElement | null>,
+	season: Season | undefined,
 	loaders: SceneLoaders,
 ) {
 	const latestLoaders = useRef(loaders)
@@ -84,16 +81,16 @@ function useEmblemScene(
 		let built: EmblemScene | undefined
 		const layout: EmblemLayout = {
 			viewport: () => ({
-				width: canvas.clientWidth,
-				height: canvas.clientHeight,
+				width: window.innerWidth,
+				height: window.innerHeight,
 			}),
-			introStart: () => placementOn(canvas, introStage.current),
-			slot: () => placementOn(canvas, slot.current),
+			introStart: () => placementOf(introStage.current),
+			slot: () => placementOf(slot.current),
 		}
 		import('@/home/Hero/HeroTitle/HeroEmblem/emblemScene/createEmblemScene')
 			.then(async ({ createEmblemScene }) => {
 				if (!mounted) return
-				const scene = await createEmblemScene(canvas, layout)
+				const scene = await createEmblemScene(canvas, layout, season)
 				if (!mounted) return scene.dispose()
 				built = scene
 				latestLoaders.current.onLoad(scene)
@@ -103,13 +100,13 @@ function useEmblemScene(
 			mounted = false
 			built?.dispose()
 		}
-	}, [canvas, introStage, slot])
+	}, [canvas, introStage, slot, season])
 }
 
 // The intro starts once the scene is built and the poster has painted,
 // so the scene takes over on the very frame the page drew.
 function useEmblem(
-	{ reduceMotion, onSettling, onSettled }: HeroEmblemProps,
+	{ reduceMotion, season, onSettling, onSettled }: HeroEmblemProps,
 	canvas: HTMLCanvasElement | null,
 	introStage: RefObject<HTMLElement | null>,
 	slot: RefObject<HTMLElement | null>,
@@ -161,7 +158,10 @@ function useEmblem(
 		onSettled()
 	}, [enter, onSettled, onSettling])
 
-	useEmblemScene(canvas, introStage, slot, { onLoad, onFail: fallBackToFlat })
+	useEmblemScene(canvas, introStage, slot, season, {
+		onLoad,
+		onFail: fallBackToFlat,
+	})
 
 	useEffect(() => {
 		if (!awaitingScene) return
@@ -174,7 +174,17 @@ function useEmblem(
 		return letsTalkInterest.subscribe(() => scene.cheer())
 	}, [scene])
 
-	return { phase, scene, onPosterShown }
+	// A burst flings the pixels further out than the canvas round the slot
+	// reaches: while they fly, it takes the whole window, as the intro does.
+	const [flying, setFlying] = useState(false)
+	const burst = useCallback(() => {
+		const landing = latest.current.scene?.burst()
+		if (!landing) return
+		setFlying(true)
+		void landing.then(() => setFlying(false))
+	}, [])
+
+	return { phase, scene, onPosterShown, flying, burst }
 }
 
 /**
@@ -189,15 +199,15 @@ export function HeroEmblem(props: HeroEmblemProps) {
 	const introStage = useRef<HTMLDivElement>(null)
 	const slot = useRef<HTMLDivElement>(null)
 	const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null)
-	const { phase, scene, onPosterShown } = useEmblem(
+	const { phase, scene, onPosterShown, flying, burst } = useEmblem(
 		props,
 		canvas,
 		introStage,
 		slot,
 	)
-	const { reduceMotion, attend, onPress } = props
+	const { reduceMotion, season, attend, onPress } = props
 	const introPlaying = phase === 'poster' || phase === 'intro'
-	const reach = introPlaying ? 'viewport' : 'around'
+	const reach = introPlaying || flying ? 'viewport' : 'around'
 
 	// Resizing a canvas clears it: render again before the browser paints.
 	useLayoutEffect(() => scene?.redraw(), [reach, scene])
@@ -209,7 +219,7 @@ export function HeroEmblem(props: HeroEmblemProps) {
 		<Box
 			ref={slot}
 			className='relative h-28 w-28'
-			onPointerEnter={() => scene?.burst()}
+			onPointerEnter={burst}
 			onClick={onPress}
 		>
 			<CircleImage
@@ -224,7 +234,10 @@ export function HeroEmblem(props: HeroEmblemProps) {
 			{!reduceMotion && phase === 'poster' && (
 				<ViewportFrame className='z-[60]'>
 					<Box ref={introStage} className={INTRO_STAGE.className}>
-						<ScenePoster src={POSTER} onShown={onPosterShown} />
+						<ScenePoster
+							src={EMBLEM_POSTERS[season ?? 'everyday']}
+							onShown={onPosterShown}
+						/>
 					</Box>
 				</ViewportFrame>
 			)}

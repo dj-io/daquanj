@@ -1,3 +1,6 @@
+/** A stream from `seededRandom`: each call, the next number in it. */
+export type SeededRandom = ReturnType<typeof seededRandom>
+
 /**
  * A repeatable stream of random numbers from `seed` (mulberry32): each
  * call returns the next, from `min` up to `max`. The same seed draws the

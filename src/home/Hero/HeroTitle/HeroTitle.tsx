@@ -6,9 +6,12 @@ import { useIntro } from '@/site/intro/useIntro'
 import { HeroEmblem } from '@/home/Hero/HeroTitle/HeroEmblem/HeroEmblem'
 import { HeroHeading } from '@/home/Hero/HeroTitle/HeroHeading/HeroHeading'
 import type { ProjectPick } from '@/home/ProjectRow/ProjectPick'
+import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
 
 type HeroTitleProps = {
 	introComplete: boolean
+	/** The season the avatar is dressed for, if any. */
+	season?: Season
 	/** Starts the rest of the hero in, as the avatar moves into place. */
 	onSettling: () => void
 	/** The project picked, if any, and its link in the row. */
@@ -25,6 +28,7 @@ type HeroTitleProps = {
  */
 export function HeroTitle({
 	introComplete,
+	season,
 	onSettling,
 	picked,
 	talking,
@@ -43,6 +47,7 @@ export function HeroTitle({
 		>
 			<HeroEmblem
 				reduceMotion={reduceMotion}
+				season={season}
 				onSettling={onSettling}
 				onSettled={completeIntro}
 				attend={picked?.element}
