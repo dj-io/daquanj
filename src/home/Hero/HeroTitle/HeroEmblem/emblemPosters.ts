@@ -10,5 +10,5 @@ import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season
  */
 export const EMBLEM_POSTERS: Record<Season | 'everyday', string> = {
 	everyday: '/images/emblem/medallion-poster-everyday.8be5cba2.webp',
-	christmas: '/images/emblem/medallion-poster-christmas.de37a4a0.webp',
+	christmas: '/images/emblem/medallion-poster-christmas.6e3bc7f0.webp',
 }
