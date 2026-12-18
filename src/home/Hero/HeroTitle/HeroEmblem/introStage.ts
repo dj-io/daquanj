@@ -14,4 +14,5 @@ export const INTRO_STAGE = {
 			LARGEST_PX,
 		),
 	posterBleed: 3.2,
+	posterSizes: '(max-width: 768px) 90vw, 704px',
 }

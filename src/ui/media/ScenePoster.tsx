@@ -1,34 +1,43 @@
 import Image from 'next/image'
+import type { ComponentProps, SyntheticEvent } from 'react'
+import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
 
-type ScenePosterProps = {
-	src: string
+type ScenePosterProps = Omit<
+	ComponentProps<typeof Image>,
+	'fill' | 'onLoad' | 'onError'
+> & {
 	bleed: number
-	onShown: () => void
+	shown?: boolean
+	onShown?: () => void
 }
 
-const SIZES = '(max-width: 768px) 90vw, 704px'
+function onceDecoded(onShown: () => void) {
+	return (event: SyntheticEvent<HTMLImageElement>) =>
+		void event.currentTarget
+			.decode()
+			.catch(() => undefined)
+			.then(() => requestAnimationFrame(onShown))
+}
 
-export function ScenePoster({ src, bleed, onShown }: ScenePosterProps) {
+export function ScenePoster({
+	bleed,
+	shown = true,
+	onShown,
+	alt,
+	...image
+}: ScenePosterProps) {
 	return (
 		<Box
-			aria-hidden
-			className='pointer-events-none absolute'
+			className={cn('pointer-events-none absolute', !shown && 'invisible')}
 			style={{ inset: `${50 - 50 * bleed}%` }}
 		>
 			<Image
-				src={src}
-				alt=''
+				alt={alt}
 				fill
-				priority
-				sizes={SIZES}
-				onLoad={(event) =>
-					void event.currentTarget
-						.decode()
-						.catch(() => undefined)
-						.then(() => requestAnimationFrame(onShown))
-				}
+				onLoad={onShown && onceDecoded(onShown)}
 				onError={onShown}
+				{...image}
 			/>
 		</Box>
 	)

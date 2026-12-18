@@ -2,24 +2,15 @@ import Image from 'next/image'
 import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 
-type CircleImageProps = ComponentProps<typeof Image> & {
-	shown?: boolean
-}
-
 export function CircleImage({
 	alt,
 	className,
-	shown = true,
 	...props
-}: CircleImageProps) {
+}: ComponentProps<typeof Image>) {
 	return (
 		<Image
 			alt={alt}
-			className={cn(
-				'rounded-full object-cover',
-				!shown && 'invisible',
-				className,
-			)}
+			className={cn('rounded-full object-cover', className)}
 			{...props}
 		/>
 	)

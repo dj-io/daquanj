@@ -8,7 +8,6 @@ import {
 	useState,
 	type RefObject,
 } from 'react'
-import { CircleImage } from '@/ui/media/CircleImage'
 import { SceneCanvas } from '@/ui/media/SceneCanvas'
 import { ScenePoster } from '@/ui/media/ScenePoster'
 import { ViewportFrame } from '@/ui/layout/ViewportFrame'
@@ -18,6 +17,7 @@ import { useIntro } from '@/site/intro/useIntro'
 import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { EmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemScene'
 import type { Placement } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
+import { EMBLEM_SLOT } from '@/home/Hero/HeroTitle/HeroEmblem/emblemSlot'
 import { INTRO_STAGE } from '@/home/Hero/HeroTitle/HeroEmblem/introStage'
 import { pageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
 import { EMBLEM_POSTERS } from '@/home/Hero/HeroTitle/HeroEmblem/emblemPosters'
@@ -39,7 +39,7 @@ type SceneLoaders = {
 	onFail: () => void
 }
 
-const AVATAR = { src: '/images/gleam_crypto_punk.jpg', alt: 'DaquanJ' }
+const AVATAR_ALT = 'DaquanJ'
 const POSTER_WAIT_MS = 2500
 
 function placementOf(element: HTMLElement | null): Placement {
@@ -184,6 +184,7 @@ export function HeroEmblem(props: HeroEmblemProps) {
 	const { reduceMotion, season, gazeTarget, onPress } = props
 	const introPlaying = phase === 'poster' || phase === 'intro'
 	const reach = introPlaying || flying ? 'viewport' : 'around'
+	const posters = EMBLEM_POSTERS[season ?? 'everyday']
 
 	useEffect(() => {
 		scene?.holdGazeOn(gazeTarget && (() => centerOf(gazeTarget)))
@@ -192,16 +193,17 @@ export function HeroEmblem(props: HeroEmblemProps) {
 	return (
 		<Box
 			ref={slot}
-			className='relative h-28 w-28'
+			className={EMBLEM_SLOT.className}
 			onPointerEnter={burst}
 			onClick={onPress}
 		>
-			<CircleImage
-				src={AVATAR.src}
-				alt={AVATAR.alt}
-				fill
-				priority={reduceMotion}
-				sizes='112px'
+			<ScenePoster
+				src={posters.resting}
+				alt={AVATAR_ALT}
+				bleed={EMBLEM_SLOT.posterBleed}
+				sizes={EMBLEM_SLOT.posterSizes}
+				loading='eager'
+				fetchPriority={reduceMotion ? 'high' : 'low'}
 				shown={reduceMotion || phase === 'flat'}
 			/>
 			{!reduceMotion && <SceneCanvas ref={setCanvas} reach={reach} />}
@@ -209,8 +211,11 @@ export function HeroEmblem(props: HeroEmblemProps) {
 				<ViewportFrame className='z-[60]'>
 					<Box ref={introStage} className={INTRO_STAGE.className}>
 						<ScenePoster
+							src={posters.intro}
+							alt=''
 							bleed={INTRO_STAGE.posterBleed}
-							src={EMBLEM_POSTERS[season ?? 'everyday']}
+							sizes={INTRO_STAGE.posterSizes}
+							priority
 							onShown={onPosterShown}
 						/>
 					</Box>
