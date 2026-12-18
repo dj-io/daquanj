@@ -1,73 +1,56 @@
 import type { Metadata } from 'next'
-import { ReadingColumn } from '@/ui/layout/ReadingColumn'
+import { notFound } from 'next/navigation'
 import { getAuthor } from '@/writing/authors/getAuthor'
-import { ArticleBody } from '@/writing/Article/ArticleBody/ArticleBody'
-import { ArticleHeader } from '@/writing/Article/ArticleHeader'
-import { ArticleJsonLd } from '@/writing/Article/ArticleJsonLd'
-import { ArticlePager } from '@/writing/Article/ArticlePager'
-import { ArticleToc } from '@/writing/Article/ArticleToc'
-import { getAdjacentPosts } from '@/writing/posts/query/getAdjacentPosts'
-import { getPostBySlug } from '@/writing/posts/query/getPostBySlug'
-import { requirePost } from '@/writing/posts/query/requirePost'
-import { postStaticParams } from '@/writing/posts/query/postStaticParams'
-import type { SlugParams } from '@/writing/posts/model/SlugParams'
+import { writingCatalog } from '@/writing/catalog/writingCatalog'
+import { toUtcDate } from '@/writing/dates/toUtcDate'
+import { WRITING_PAGES } from '@/writing/catalog/writingPages'
 
-export const generateStaticParams = postStaticParams
+export function generateStaticParams() {
+	return writingCatalog.slugs()
+}
 
-export async function generateMetadata({ params }: SlugParams): Promise<Metadata> {
-	const post = getPostBySlug((await params).slug)
-	if (!post) return {}
+export async function generateMetadata({
+	params,
+}: PageProps<'/writing/[slug]'>): Promise<Metadata> {
+	const entry = writingCatalog.entry((await params).slug)
+	if (!entry) return {}
 
-	const authors = post.authors.map((id) => {
+	const authors = entry.authors.map((id) => {
 		const author = getAuthor(id)
-		return author.url ? { name: author.name, url: author.url } : { name: author.name }
+		return author.url
+			? { name: author.name, url: author.url }
+			: { name: author.name }
 	})
-	const images = post.image
-		? [{ url: post.image, alt: post.imageAlt ?? post.title }]
-		: undefined
+	const images = entry.cover && [{ url: entry.cover.src, alt: entry.cover.alt }]
 
 	return {
-		title: `${post.title} · Writing`,
-		description: post.description,
+		title: `${entry.title} · Writing`,
+		description: entry.description,
 		authors,
 		openGraph: {
-			title: post.title,
-			description: post.description,
+			title: entry.title,
+			description: entry.description,
 			type: 'article',
-			publishedTime: `${post.date}T00:00:00.000Z`,
+			publishedTime: toUtcDate(entry.date).toISOString(),
 			authors: authors.map((author) => author.name),
 			images,
 		},
 		twitter: {
 			card: 'summary_large_image',
-			title: post.title,
-			description: post.description,
-			images: post.image ? [post.image] : undefined,
+			title: entry.title,
+			description: entry.description,
+			images,
 		},
 		alternates: {
-			canonical: `/writing/${post.slug}`,
-			types: {
-				'application/json': `/writing/${post.slug}/article.json`,
-				'text/markdown': `/writing/${post.slug}/index.md`,
-			},
+			canonical: entry.href,
+			types: { 'text/markdown': `${entry.href}/index.md` },
 		},
 	}
 }
 
-export default async function Page(props: SlugParams) {
-	const post = await requirePost(props)
-	const { older, newer } = getAdjacentPosts(post.slug)
-
-	return (
-		<>
-			<ArticleJsonLd post={post} />
-			<ReadingColumn>
-				<ArticleToc headings={post.headings} />
-				<ArticleHeader post={post} />
-				<ArticleBody post={post} />
-			</ReadingColumn>
-			<ArticlePager
- older={older} newer={newer} />
-		</>
-	)
+export default async function Page({ params }: PageProps<'/writing/[slug]'>) {
+	const { slug } = await params
+	const Essay = WRITING_PAGES[slug]
+	if (!Essay || !writingCatalog.entry(slug)) notFound()
+	return <Essay />
 }

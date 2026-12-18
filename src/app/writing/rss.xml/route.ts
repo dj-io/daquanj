@@ -1,12 +1,11 @@
 import { FEED_CACHE_CONTROL } from '@/app/writing/feedCacheControl'
 import { SITE_URL } from '@/site/siteUrl'
+import { writingCatalog, type EssayEntry } from '@/writing/catalog/writingCatalog'
 import { toUtcDate } from '@/writing/dates/toUtcDate'
-import type { BlogPost } from '@/writing/posts/model/BlogPost'
-import { getAllPosts } from '@/writing/posts/query/getAllPosts'
 import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 
 export function GET() {
-	const posts = getAllPosts()
+	const posts = writingCatalog.essays()
 	const latest = posts[0] ? toUtcDate(posts[0].date) : new Date()
 	const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -29,8 +28,8 @@ export function GET() {
 	})
 }
 
-function feedItem(post: BlogPost) {
-	const url = `${SITE_URL}/writing/${post.slug}`
+function feedItem(post: EssayEntry) {
+	const url = `${SITE_URL}${post.href}`
 	return `
 		<item>
 			<title>${escapeXml(post.title)}</title>

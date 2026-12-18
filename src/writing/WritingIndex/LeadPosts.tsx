@@ -1,12 +1,12 @@
 import { TileGrid } from '@/ui/layout/TileGrid'
 import { Box } from '@/ui/primitives/Box'
 
-import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
+import type { EssayEntry } from '@/writing/catalog/writingCatalog'
 import { PostCard } from '@/writing/WritingIndex/PostCard/PostCard'
 
 type LeadPostsProps = {
-	lead: BlogPostMeta
-	tiles: BlogPostMeta[]
+	lead: EssayEntry
+	tiles: EssayEntry[]
 }
 
 export function LeadPosts({ lead, tiles }: LeadPostsProps) {

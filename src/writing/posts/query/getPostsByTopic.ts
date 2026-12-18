@@ -1,6 +1,0 @@
-import type { BlogTopicSlug } from '@/writing/topics/blogTopics'
-import { getAllPosts } from '@/writing/posts/query/getAllPosts'
-
-export function getPostsByTopic(topic: BlogTopicSlug) {
-	return getAllPosts().filter((post) => post.topic === topic)
-}

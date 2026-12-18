@@ -1,14 +1,19 @@
+import { notFound } from 'next/navigation'
 import { FEED_CACHE_CONTROL } from '@/app/writing/feedCacheControl'
-import { requirePost } from '@/writing/posts/query/requirePost'
-import { postStaticParams } from '@/writing/posts/query/postStaticParams'
-import type { SlugParams } from '@/writing/posts/model/SlugParams'
+import { writingCatalog } from '@/writing/catalog/writingCatalog'
 
-export const generateStaticParams = postStaticParams
+export function generateStaticParams() {
+	return writingCatalog.slugs()
+}
 
-export async function GET(_request: Request, context: SlugParams) {
-	const post = await requirePost(context)
+export async function GET(
+	_request: Request,
+	{ params }: RouteContext<'/writing/[slug]/index.md'>,
+) {
+	const source = writingCatalog.source((await params).slug)
+	if (!source) notFound()
 
-	return new Response(post.markdown, {
+	return new Response(source.published, {
 		headers: {
 			'Content-Type': 'text/markdown; charset=utf-8',
 			'Cache-Control': FEED_CACHE_CONTROL,

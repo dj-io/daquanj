@@ -1,10 +1,7 @@
-import { MediaCardArt } from '@/ui/MediaCard/MediaCardArt'
 import { MediaCardCover } from '@/ui/MediaCard/MediaCardCover'
 import { MediaCardFallback } from '@/ui/MediaCard/MediaCardFallback'
 import { MediaCardImage } from '@/ui/MediaCard/MediaCardImage'
-import { PaintingFigure } from '@/writing/figures/PaintingFigure/PaintingFigure'
-import { asString } from '@/writing/figures/spec/asString'
-import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
+import type { EssayEntry } from '@/writing/catalog/writingCatalog'
 import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 import {
 	POST_CARD_VARIANTS,
@@ -12,29 +9,19 @@ import {
 } from '@/writing/WritingIndex/PostCard/postCardVariants'
 
 type PostCardCoverProps = {
-	post: BlogPostMeta
+	post: EssayEntry
 	variant: PostCardVariant
 }
 
 export function PostCardCover({ post, variant }: PostCardCoverProps) {
 	const { size, coverSizes } = POST_CARD_VARIANTS[variant]
-	const cover = post.coverFigure
-	const fromCover = cover?.kind === 'image'
-	const src = fromCover ? asString(cover.spec.src) : post.image
-	const alt = fromCover
-		? (asString(cover.spec.alt) ?? asString(cover.spec.title) ?? post.title)
-		: (post.imageAlt ?? post.title)
 
 	return (
 		<MediaCardCover size={size}>
-			{cover?.kind === 'painting' ? (
-				<MediaCardArt>
-					<PaintingFigure id={`${cover.id}-card`} spec={cover.spec} />
-				</MediaCardArt>
-			) : src ? (
+			{post.cover ? (
 				<MediaCardImage
-					src={src}
-					alt={alt}
+					src={post.cover.src}
+					alt={post.cover.alt}
 					sizes={coverSizes}
 					priority={variant === 'lead'}
 				/>
