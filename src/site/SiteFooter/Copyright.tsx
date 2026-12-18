@@ -10,7 +10,7 @@ export function Copyright() {
 	const yoe = year - CAREER.startYear - CAREER.gapYears
 
 	return (
-		<Text caps tone='signature'>
+		<Text caps tone='link'>
 			Da&apos;Quan Johnson · {yoe} YOE &copy; {year}
 		</Text>
 	)
