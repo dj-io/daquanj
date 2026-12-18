@@ -72,11 +72,14 @@ export class EmblemScene {
 		return this.play(this.prepareIntro(onShrinking)).then(() => this.goLive())
 	}
 
+	renderRestingPoster() {
+		this.medallion.placeAtRest(this.layout.slot())
+		return this.renderPoster()
+	}
+
 	renderIntroPoster() {
 		this.motions.play(this.prepareIntro(() => undefined))
-		this.studio.follow(this.medallion)
-		const viewport = this.layout.viewport()
-		return this.view.renderToPng(this.scene, this.medallion, viewport)
+		return this.renderPoster()
 	}
 
 	goLive() {
@@ -119,6 +122,12 @@ export class EmblemScene {
 	private redraw() {
 		this.studio.follow(this.medallion)
 		this.view.render(this.scene, this.medallion, this.layout.viewport())
+	}
+
+	private renderPoster() {
+		this.studio.follow(this.medallion)
+		const viewport = this.layout.viewport()
+		return this.view.renderToPng(this.scene, this.medallion, viewport)
 	}
 
 	private renderFrame(now: number, seconds: number) {
