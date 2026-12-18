@@ -61,6 +61,9 @@ const scattered: PixelScatter = {
 const turned = new Quaternion()
 const scratch = new Vector3()
 const breeze = new Vector2()
+// The faces a pixel is struck on, front then back, as the medallion lists
+// them: `side` 1 and -1.
+const SIDES = [1, -1]
 
 // The flop's chain, from the art's spine: light cloth along it, the
 // pom-pom heavy on its end, each point kept inside the rim by as much
@@ -95,7 +98,7 @@ function columnCentre({ front }: HatVoxel, side: number) {
 function restingColumns(voxels: HatVoxel[]) {
 	return new Float32Array(
 		voxels.flatMap((voxel) =>
-			[1, -1].flatMap((side) => {
+			SIDES.flatMap((side) => {
 				return [voxel.x, voxel.y, columnCentre(voxel, side)]
 			}),
 		),
@@ -111,7 +114,8 @@ function placeScattered(
 	{ flung, tumbled: tumble, swirled }: PixelScatter,
 	out: Matrix4,
 ) {
-	const [cos, sin] = [Math.cos(swirled), Math.sin(swirled)]
+	const cos = Math.cos(swirled)
+	const sin = Math.sin(swirled)
 	const x = pose.x + flung.x
 	const y = pose.y + flung.y
 	out.set(
@@ -160,7 +164,7 @@ export class SantaHat implements MedallionLayer {
 		restSpine.fit(this.flop)
 		spine.fit(this.flop)
 		const restPomPom = this.hangPomPom(restSpine, { x: 0, y: 0, angle: 0 })
-		this.rigging = { spine, restSpine, pomPom: { ...restPomPom }, restPomPom }
+		this.rigging = { spine, pomPom: { ...restPomPom }, restPomPom }
 		this.voxels = hatVoxels(center, restSpine)
 		this.rests = restingColumns(this.voxels)
 		const random = seededRandom(SEED)
@@ -193,19 +197,23 @@ export class SantaHat implements MedallionLayer {
 	}
 
 	// Each pixel where its rig carries it, then as far out as the
-	// medallion's last pose scattered it, front face and back.
+	// medallion's last pose scattered it, front face and back. Runs every
+	// frame for every pixel, so its loops build nothing.
 	draw(posed: ScatteredPixels, from: number) {
 		for (const cast of this.casts) {
-			cast.voxels.forEach((index, slot) => {
+			const indices = cast.voxels
+			for (let slot = 0; slot < indices.length; slot++) {
+				const index = indices[slot]
 				const voxel = this.voxels[index]
 				poseVoxel(voxel, this.rigging, pose)
-				for (const [face, side] of [1, -1].entries()) {
+				for (let face = 0; face < SIDES.length; face++) {
+					const side = SIDES[face]
 					posed.read(from + index * 2 + face, scattered)
 					const z = columnCentre(voxel, side)
 					const matrix = placeScattered(pose, z, scattered, placed)
 					cast.place(slot, side, matrix, scattered.out)
 				}
-			})
+			}
 			cast.commit()
 		}
 	}

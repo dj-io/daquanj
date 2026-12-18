@@ -18,7 +18,9 @@ const STRIDE = 4
 const heading = { angle: 0, bend: 0 }
 
 // Into `heading`: the direction `along` the curve, turning evenly from
-// one link's middle to the next's, and how fast it turns there.
+// one link's middle to the next's, and how fast it turns there. It scans
+// from the first link every time: a flop has too few links for a cursor
+// carried from one read to the next to pay for itself (measured, at 8).
 function steer(angles: number[], middles: number[], along: number) {
 	heading.bend = 0
 	if (along <= middles[0]) {
@@ -35,6 +37,18 @@ function steer(angles: number[], middles: number[], along: number) {
 	}
 	heading.angle = angles[angles.length - 1]
 	return heading
+}
+
+// The `offset`th value of the sample starting at `from`, `share` of the
+// way on to the next sample's.
+function readBetween(
+	samples: Float32Array,
+	from: number,
+	offset: number,
+	share: number,
+) {
+	const here = samples[from + offset]
+	return here + (samples[from + STRIDE + offset] - here) * share
 }
 
 /**
@@ -87,19 +101,17 @@ export class SpineCurve {
 
 	/** Where it is `along` pixels from its start, held to its ends. */
 	at(along: number, out: CurvePoint) {
-		const last = this.samples.length / STRIDE - 1
+		const { samples } = this
+		const last = samples.length / STRIDE - 1
 		const held = Math.min(Math.max(along, 0), this.length)
 		const place = (held / this.length) * last
-		const from = Math.min(Math.floor(place), last - 1)
-		const share = place - from
-		const a = from * STRIDE
-		const mix = (offset: number) =>
-			this.samples[a + offset] +
-			(this.samples[a + STRIDE + offset] - this.samples[a + offset]) * share
-		out.x = mix(0)
-		out.y = mix(1)
-		out.angle = mix(2)
-		out.bend = mix(3)
+		const index = Math.min(Math.floor(place), last - 1)
+		const share = place - index
+		const from = index * STRIDE
+		out.x = readBetween(samples, from, 0, share)
+		out.y = readBetween(samples, from, 1, share)
+		out.angle = readBetween(samples, from, 2, share)
+		out.bend = readBetween(samples, from, 3, share)
 		return out
 	}
 

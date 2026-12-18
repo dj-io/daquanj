@@ -90,7 +90,8 @@ export class StruckPixels implements MedallionLayer {
 			const { flung, tumbled, swirled } = posed.read(from + voxel, scattered)
 			const x = rests[at] + flung.x
 			const y = rests[at + 1] + flung.y
-			const [cos, sin] = [Math.cos(swirled), Math.sin(swirled)]
+			const cos = Math.cos(swirled)
+			const sin = Math.sin(swirled)
 			voxelPose.position.set(
 				x * cos - y * sin,
 				x * sin + y * cos,
