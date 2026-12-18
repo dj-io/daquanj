@@ -119,7 +119,7 @@
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
-  --grit: oklch(0.75 0.058 56);
+  --grit: var(--muted-foreground);
   --apollo: oklch(0.6522 0.2134 37.87);
   --blog-accent: var(--apollo);
   --input: oklch(1 0 0 / 15%);
