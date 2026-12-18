@@ -26,9 +26,12 @@ function buildArticleJsonLd(post: BlogPost) {
 	}
 }
 
+function scriptSafeJson(value: unknown) {
+	return JSON.stringify(value).replaceAll('<', '\\u003c')
+}
+
 export function ArticleJsonLd({ post }: { post: BlogPost }) {
-	// Escape '<' so the JSON can't close the script tag early.
-	const json = JSON.stringify(buildArticleJsonLd(post)).replaceAll('<', '\\u003c')
+	const json = scriptSafeJson(buildArticleJsonLd(post))
 	return (
 		<script type='application/ld+json' dangerouslySetInnerHTML={{ __html: json }} />
 	)

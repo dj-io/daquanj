@@ -18,8 +18,10 @@ export function Avatar({ image, initial, size = 'md' }: AvatarProps) {
 
 	return (
 		<Text
+			size='2xs'
 			className={cn(
-				'flex items-center justify-center rounded-full bg-grit text-[11px] font-semibold text-white',
+				'flex items-center justify-center rounded-full',
+				'bg-grit font-semibold text-white',
 				sizing,
 			)}
 		>

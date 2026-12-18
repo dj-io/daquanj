@@ -26,8 +26,6 @@ const DRESSES: Record<Season | 'everyday', Season | undefined> = {
 	christmas: 'christmas',
 }
 
-// The browser clears the canvas once it's shown, so the frame is read back
-// immediately.
 async function captureFrame(
 	canvas: HTMLCanvasElement,
 	season: Season | undefined,
@@ -44,8 +42,7 @@ async function captureFrame(
 		slot: () => stage,
 	}
 	const scene = await createEmblemScene(canvas, layout, season)
-	void scene.playIntro(() => undefined)
-	const png = canvas.toDataURL('image/png')
+	const png = scene.renderIntroPoster()
 	scene.dispose()
 	const frame = pageBox(canvas)
 	const ratio = canvas.width / frame.width

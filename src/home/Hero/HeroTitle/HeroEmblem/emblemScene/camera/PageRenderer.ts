@@ -40,6 +40,11 @@ export class PageRenderer {
 		this.renderer.render(scene, this.camera)
 	}
 
+	renderToPng(scene: Scene, focus: Object3D, viewport: ViewSize) {
+		this.render(scene, focus, viewport)
+		return this.canvas.toDataURL('image/png')
+	}
+
 	compile(scene: Scene) {
 		return this.renderer.compileAsync(scene, this.camera)
 	}

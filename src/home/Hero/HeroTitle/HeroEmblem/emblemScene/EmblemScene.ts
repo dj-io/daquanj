@@ -37,6 +37,7 @@ export class EmblemScene {
 	private readonly gaze: Gaze
 	private readonly blinking: Blinking
 	private readonly loop: FrameLoop
+	private readonly resizing = new ResizeObserver(() => this.redraw())
 	private readonly motions = new MotionPlayer()
 	private readonly pointerGust = new PointerGust()
 	private live = false
@@ -64,12 +65,18 @@ export class EmblemScene {
 		window.addEventListener('pointermove', this.followPointer, {
 			passive: true,
 		})
+		this.resizing.observe(build.view.renderer.domElement)
 	}
 
 	playIntro(onShrinking: () => void) {
-		this.seasonDecor?.startSnow()
-		const motion = introMotion(this.medallion, this.layout, onShrinking)
-		return this.play(motion).then(() => this.goLive())
+		return this.play(this.prepareIntro(onShrinking)).then(() => this.goLive())
+	}
+
+	renderIntroPoster() {
+		this.motions.play(this.prepareIntro(() => undefined))
+		this.studio.follow(this.medallion)
+		const viewport = this.layout.viewport()
+		return this.view.renderToPng(this.scene, this.medallion, viewport)
 	}
 
 	goLive() {
@@ -94,19 +101,24 @@ export class EmblemScene {
 		this.blinking.blink()
 	}
 
-	// Resizing a canvas clears it, so callers redraw after a resize.
-	redraw() {
-		this.studio.follow(this.medallion)
-		this.view.render(this.scene, this.medallion, this.layout.viewport())
-	}
-
 	dispose() {
 		this.loop.dispose()
+		this.resizing.disconnect()
 		window.removeEventListener('pointermove', this.followPointer)
 		this.medallion.dispose()
 		this.seasonDecor?.dispose()
 		this.studio.dispose()
 		this.view.dispose()
+	}
+
+	private prepareIntro(onShrinking: () => void) {
+		this.seasonDecor?.startSnow()
+		return introMotion(this.medallion, this.layout, onShrinking)
+	}
+
+	private redraw() {
+		this.studio.follow(this.medallion)
+		this.view.render(this.scene, this.medallion, this.layout.viewport())
 	}
 
 	private renderFrame(now: number, seconds: number) {

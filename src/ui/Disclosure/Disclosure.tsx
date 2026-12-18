@@ -16,7 +16,9 @@ export function Disclosure({ summary, children }: DisclosureProps) {
 			>
 				<Text
 					aria-hidden
-					className='inline-block text-[0.65rem] leading-none transition-transform duration-200 group-open:rotate-90'
+					size='3xs'
+					leading='none'
+					className='inline-block transition-transform duration-200 group-open:rotate-90'
 				>
 					▶
 				</Text>

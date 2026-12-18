@@ -3,7 +3,7 @@
 import {
 	useCallback,
 	useEffect,
-	useLayoutEffect,
+	useEffectEvent,
 	useRef,
 	useState,
 	type RefObject,
@@ -60,10 +60,8 @@ function useEmblemScene(
 	season: Season | undefined,
 	loaders: SceneLoaders,
 ) {
-	const latestLoaders = useRef(loaders)
-	useEffect(() => {
-		latestLoaders.current = loaders
-	})
+	const onLoad = useEffectEvent(loaders.onLoad)
+	const onFail = useEffectEvent(loaders.onFail)
 
 	useEffect(() => {
 		if (!canvas) return
@@ -83,9 +81,9 @@ function useEmblemScene(
 				const scene = await createEmblemScene(canvas, layout, season)
 				if (!mounted) return scene.dispose()
 				built = scene
-				latestLoaders.current.onLoad(scene)
+				onLoad(scene)
 			})
-			.catch(() => mounted && latestLoaders.current.onFail())
+			.catch(() => mounted && onFail())
 		return () => {
 			mounted = false
 			built?.dispose()
@@ -187,8 +185,6 @@ export function HeroEmblem(props: HeroEmblemProps) {
 	const introPlaying = phase === 'poster' || phase === 'intro'
 	const reach = introPlaying || flying ? 'viewport' : 'around'
 
-	// Resizing a canvas clears it: render again before the browser paints.
-	useLayoutEffect(() => scene?.redraw(), [reach, scene])
 	useEffect(() => {
 		scene?.holdGazeOn(gazeTarget && (() => centerOf(gazeTarget)))
 	}, [scene, gazeTarget])

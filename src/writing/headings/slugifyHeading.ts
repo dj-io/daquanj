@@ -1,8 +1,0 @@
-export function slugifyHeading(value: string) {
-	return value
-		.toLowerCase()
-		.trim()
-		.replace(/[`*_~[\]()]/g, '')
-		.replace(/[^\w\s-]/g, '')
-		.replace(/\s+/g, '-')
-}

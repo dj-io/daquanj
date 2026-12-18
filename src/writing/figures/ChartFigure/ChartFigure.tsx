@@ -3,9 +3,9 @@
 import { Box } from '@/ui/primitives/Box'
 import { Text } from '@/ui/primitives/Text'
 import { ChartContainer } from '@/ui/shadcn/chart'
-import { barPlot } from '@/writing/figures/ChartFigure/barPlot'
+import { BarPlot } from '@/writing/figures/ChartFigure/BarPlot'
 import { ChartAxisHint } from '@/writing/figures/ChartFigure/ChartAxisHint'
-import { linePlot } from '@/writing/figures/ChartFigure/linePlot'
+import { LinePlot } from '@/writing/figures/ChartFigure/LinePlot'
 import { readChartSpec } from '@/writing/figures/ChartFigure/readChartSpec'
 
 export function ChartFigure({ spec }: { spec: Record<string, unknown> }) {
@@ -35,7 +35,11 @@ export function ChartFigure({ spec }: { spec: Record<string, unknown> }) {
 					className='aspect-auto h-full w-full'
 					initialDimension={{ width: 640, height }}
 				>
-					{model.type === 'bar' ? barPlot(model) : linePlot(model)}
+					{model.type === 'bar' ? (
+						<BarPlot model={model} />
+					) : (
+						<LinePlot model={model} />
+					)}
 				</ChartContainer>
 			</Box>
 		</Box>

@@ -5,6 +5,7 @@ import { Stage } from '@/ui/layout/Stage'
 import { Stack } from '@/ui/primitives/Stack'
 import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 import { useIntro } from '@/site/intro/useIntro'
+import { heroHash } from '@/home/Hero/heroHash'
 import { useHeroHash } from '@/home/Hero/useHeroHash'
 import { HERO_EMAIL_COPY } from '@/home/Hero/HeroTitle/HeroHeading/HeroEmail/heroEmailCopy'
 import { HeroTitle } from '@/home/Hero/HeroTitle/HeroTitle'
@@ -29,13 +30,6 @@ function useIntroSequence() {
 	return { settled: settling || reduceMotion || isIntroComplete, settle }
 }
 
-function showHeading() {
-	if (!window.location.hash) return
-	const { pathname, search } = window.location
-	window.history.pushState(window.history.state, '', pathname + search)
-	window.dispatchEvent(new HashChangeEvent('hashchange'))
-}
-
 export function Hero({ season }: HeroProps) {
 	const { isIntroComplete } = useIntro()
 	const { settled, settle } = useIntroSequence()
@@ -51,7 +45,7 @@ export function Hero({ season }: HeroProps) {
 					onSettling={settle}
 					picked={picked}
 					showingEmail={showingEmail}
-					onUnpick={showHeading}
+					onUnpick={heroHash.clear}
 				/>
 				<ProjectRow introComplete={settled} onPick={setPicked} />
 			</Stack>
