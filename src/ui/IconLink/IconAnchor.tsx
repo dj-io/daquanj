@@ -27,7 +27,7 @@ export function IconAnchor({
 		<a
 			href={href}
 			aria-current={current ? 'true' : undefined}
-			className={cn(iconLinkClass(size, current, 'brand'), className)}
+			className={cn(iconLinkClass(size, current), className)}
 			style={brandColors(brand)}
 			{...props}
 		>

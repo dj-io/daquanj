@@ -10,7 +10,7 @@ const MASK =
 
 const LAYERS = {
 	blur: 'z-20 backdrop-blur-2xl',
-	veil: 'z-40 bg-background/55',
+	veil: 'z-30 bg-background/55',
 }
 
 type BottomFadeProps = {
