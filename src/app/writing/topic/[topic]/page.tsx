@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getPostsByTopic } from '@/writing/posts/query/getPostsByTopic'
+import { writingCatalog } from '@/writing/catalog/writingCatalog'
 import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 import { getTopic } from '@/writing/topics/getTopic'
+import { topicHref } from '@/writing/topics/topicHref'
 import { WritingIndex } from '@/writing/WritingIndex/WritingIndex'
 
 type TopicParams = { params: Promise<{ topic: string }> }
@@ -20,12 +21,12 @@ export async function generateMetadata({ params }: TopicParams): Promise<Metadat
 		title,
 		description: topic.description,
 		openGraph: { title, description: topic.description, type: 'website' },
-		alternates: { canonical: `/writing/topic/${topic.slug}` },
+		alternates: { canonical: topicHref(topic.slug) },
 	}
 }
 
 export default async function Page({ params }: TopicParams) {
 	const topic = getTopic((await params).topic)
 	if (!topic) notFound()
-	return <WritingIndex posts={getPostsByTopic(topic.slug)} topic={topic.slug} />
+	return <WritingIndex posts={writingCatalog.essays(topic.slug)} topic={topic.slug} />
 }

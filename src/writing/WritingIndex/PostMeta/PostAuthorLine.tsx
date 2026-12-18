@@ -2,10 +2,10 @@ import { Text } from '@/ui/primitives/Text'
 import { MetaLine } from '@/ui/typography/MetaLine'
 import { AuthorAvatars } from '@/writing/authors/AuthorAvatars'
 import { postAuthors } from '@/writing/authors/postAuthors'
-import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
+import type { EssayEntry } from '@/writing/catalog/writingCatalog'
 
 type PostAuthorLineProps = {
-	post: Pick<BlogPostMeta, 'authors' | 'readingTime'>
+	post: Pick<EssayEntry, 'authors' | 'readingTime'>
 	readingLabel: (minutes: number) => string
 	size: 'xs' | 'caption'
 	className?: string

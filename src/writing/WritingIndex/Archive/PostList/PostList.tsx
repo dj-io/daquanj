@@ -1,11 +1,11 @@
 import { LinkList } from '@/ui/LinkList/LinkList'
 import { Box } from '@/ui/primitives/Box'
 import { EmptyNote } from '@/ui/primitives/EmptyNote'
-import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
+import type { EssayEntry } from '@/writing/catalog/writingCatalog'
 import { PostListItem } from '@/writing/WritingIndex/Archive/PostList/PostListItem'
 
 type PostListProps = {
-	posts: BlogPostMeta[]
+	posts: EssayEntry[]
 	emptyLabel?: string
 }
 

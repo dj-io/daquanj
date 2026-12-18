@@ -1,10 +1,10 @@
 import { Text } from '@/ui/primitives/Text'
 import { formatPostDate } from '@/writing/dates/formatPostDate'
-import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
+import type { EssayEntry } from '@/writing/catalog/writingCatalog'
 import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 
 type PostDateTopicProps = {
-	post: Pick<BlogPostMeta, 'date' | 'topic'>
+	post: Pick<EssayEntry, 'date' | 'topic'>
 	size: 'xs' | 'caption'
 }
 

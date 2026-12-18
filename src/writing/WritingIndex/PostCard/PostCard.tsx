@@ -3,7 +3,7 @@ import { MediaCardBody } from '@/ui/MediaCard/MediaCardBody'
 import { MediaCardFooter } from '@/ui/MediaCard/MediaCardFooter'
 import { MediaCardSummary } from '@/ui/MediaCard/MediaCardSummary'
 import { MediaCardTitle } from '@/ui/MediaCard/MediaCardTitle'
-import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
+import type { EssayEntry } from '@/writing/catalog/writingCatalog'
 import { PostAuthorLine } from '@/writing/WritingIndex/PostMeta/PostAuthorLine'
 import { PostDateTopic } from '@/writing/WritingIndex/PostMeta/PostDateTopic'
 import { PostCardCover } from '@/writing/WritingIndex/PostCard/PostCardCover'
@@ -13,7 +13,7 @@ import {
 } from '@/writing/WritingIndex/PostCard/postCardVariants'
 
 type PostCardProps = {
-	post: BlogPostMeta
+	post: EssayEntry
 	variant?: PostCardVariant
 }
 
@@ -21,7 +21,7 @@ export function PostCard({ post, variant = 'tile' }: PostCardProps) {
 	const { size } = POST_CARD_VARIANTS[variant]
 
 	return (
-		<MediaCard href={`/writing/${post.slug}`}>
+		<MediaCard href={post.href}>
 			<PostCardCover post={post} variant={variant} />
 			<MediaCardBody size={size}>
 				<PostDateTopic post={post} size='xs' />
