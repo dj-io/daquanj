@@ -22,7 +22,7 @@ const toneStyles = {
 	muted: 'text-muted-foreground',
 	soft: 'text-foreground/90',
 	grit: 'text-grit',
-	link: 'text-link',
+	signature: 'text-signature',
 	accent: 'text-blog-accent',
 	inverse: 'text-white/80',
 	faint: 'opacity-50',

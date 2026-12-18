@@ -30,6 +30,7 @@
   --color-ring: var(--ring);
   --color-grit: var(--grit);
   --color-link: var(--link);
+  --color-signature: var(--signature);
   --color-apollo: var(--apollo);
   --color-blog-accent: var(--blog-accent);
   --color-chart-1: var(--chart-1);
@@ -80,6 +81,7 @@
   --apollo: oklch(0.6522 0.2134 37.87);
   --blog-accent: var(--apollo);
   --link: var(--grit);
+  --signature: var(--grit);
   --chart-1: var(--apollo);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -122,7 +124,7 @@
   --grit: oklch(0.75 0.058 56);
   --apollo: oklch(0.6522 0.2134 37.87);
   --blog-accent: var(--apollo);
-  --link: var(--muted-foreground);
+  --signature: var(--muted-foreground);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.552 0.016 285.938);
   --chart-1: var(--apollo);
