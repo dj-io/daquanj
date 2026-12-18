@@ -19,14 +19,14 @@ export function FixedSiteFooter() {
 	return (
 		<>
 			<BottomFade layer='blur' {...fade} />
+			<BottomFade layer='veil' {...fade} />
 			<motion.div
-				className='fixed inset-x-0 bottom-0 z-30'
+				className='fixed inset-x-0 bottom-0 z-40'
 				inert={!shown}
 				{...fade}
 			>
 				<SiteFooter />
 			</motion.div>
-			<BottomFade layer='veil' {...fade} />
 		</>
 	)
 }
