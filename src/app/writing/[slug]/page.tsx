@@ -12,10 +12,8 @@ import { requirePost } from '@/writing/posts/query/requirePost'
 import { postStaticParams } from '@/writing/posts/query/postStaticParams'
 import type { SlugParams } from '@/writing/posts/model/SlugParams'
 
-/** One page per published post. */
 export const generateStaticParams = postStaticParams
 
-/** A post page's title, social cards, and links to its raw forms. */
 export async function generateMetadata({ params }: SlugParams): Promise<Metadata> {
 	const post = getPostBySlug((await params).slug)
 	if (!post) return {}
@@ -56,7 +54,6 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
 	}
 }
 
-/** A post: contents, header, body, and the pager to its neighbours. */
 export default async function Page(props: SlugParams) {
 	const post = await requirePost(props)
 	const { older, newer } = getAdjacentPosts(post.slug)

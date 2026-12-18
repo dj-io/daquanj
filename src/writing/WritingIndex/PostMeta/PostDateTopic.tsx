@@ -8,7 +8,6 @@ type PostDateTopicProps = {
 	size: 'xs' | 'caption'
 }
 
-/** 'Jun 1, 2025 · Research', above a post's title in lists and cards. */
 export function PostDateTopic({ post, size }: PostDateTopicProps) {
 	return (
 		<Text as='p' tone='muted' size={size}>

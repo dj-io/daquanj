@@ -4,7 +4,6 @@ import { Animated } from '@/writing/figures/PaintingFigure/paint/Animated'
 import { Reveal } from '@/writing/figures/PaintingFigure/paint/Reveal'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The cyan glow behind the crown. */
 export function CrownHalo() {
 	return (
 		<>
@@ -14,7 +13,7 @@ export function CrownHalo() {
 					fill={INK.cyan}
 					fillOpacity="0.28"
 					stroke="none"
-					delay={240} />
+					delayMs={240} />
 			</Animated>
 		</>
 	)

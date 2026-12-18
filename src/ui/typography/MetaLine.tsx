@@ -7,17 +7,13 @@ const gapStyles = { tight: 'gap-x-1.5', normal: 'gap-2' }
 
 type MetaLineProps = {
 	size: keyof typeof sizeStyles
-	/** Space between items: tight for words and dots, normal beside an icon. */
 	gap?: keyof typeof gapStyles
 	as?: 'p' | 'div'
-	/** Let items flow onto a second line. */
 	wrap?: boolean
 	children: ReactNode
-	/** Places the line among its siblings. */
 	className?: string
 }
 
-/** A muted line of small facts: who, when, how long. */
 export function MetaLine({
 	size,
 	gap = 'tight',

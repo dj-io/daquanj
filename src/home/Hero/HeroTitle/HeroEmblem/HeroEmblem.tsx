@@ -23,22 +23,14 @@ import { pageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
 import { EMBLEM_POSTERS } from '@/home/Hero/HeroTitle/HeroEmblem/emblemPosters'
 import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
 
-/**
- * `poster` holds the intro's prerendered first frame while three.js
- * loads; `intro` plays it; `flat` is the JPG in the slot when the scene
- * is late or can't run, until it arrives; `live` is the 3D avatar there.
- */
 type Phase = 'poster' | 'intro' | 'flat' | 'live'
 
 type HeroEmblemProps = {
 	reduceMotion: boolean
-	/** The season it's dressed for, if any: decided on the server. */
 	season?: Season
 	onSettling: () => void
 	onSettled: () => void
-	/** Something on the page to look at and keep looking at. */
-	attend?: HTMLElement
-	/** What a click on it does, if anything. */
+	gazeTarget?: HTMLElement
 	onPress?: () => void
 }
 
@@ -61,8 +53,6 @@ function centerOf(element: HTMLElement) {
 	return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
 }
 
-// Loads three.js and builds the scene once the canvas mounts. The loaders
-// are read when called, so new ones don't rebuild the scene.
 function useEmblemScene(
 	canvas: HTMLCanvasElement | null,
 	introStage: RefObject<HTMLElement | null>,
@@ -103,8 +93,6 @@ function useEmblemScene(
 	}, [canvas, introStage, slot, season])
 }
 
-// The intro starts once the scene is built and the poster has painted,
-// so the scene takes over on the very frame the page drew.
 function useEmblem(
 	{ reduceMotion, season, onSettling, onSettled }: HeroEmblemProps,
 	canvas: HTMLCanvasElement | null,
@@ -127,7 +115,7 @@ function useEmblem(
 	const startIntro = useCallback(() => {
 		const now = latest.current
 		if (now.phase !== 'poster' || !now.scene || !now.posterShown) return
-		const playing = now.scene.intro(onSettling)
+		const playing = now.scene.playIntro(onSettling)
 		enter('intro')
 		void playing.then(() => {
 			enter('live')
@@ -140,7 +128,7 @@ function useEmblem(
 			latest.current.scene = loaded
 			setScene(loaded)
 			if (latest.current.phase !== 'flat') return startIntro()
-			loaded.rest()
+			loaded.goLive()
 			enter('live')
 		},
 		[enter, startIntro],
@@ -174,8 +162,6 @@ function useEmblem(
 		return letsTalkInterest.subscribe(() => scene.cheer())
 	}, [scene])
 
-	// A burst flings the pixels further out than the canvas round the slot
-	// reaches: while they fly, it takes the whole window, as the intro does.
 	const [flying, setFlying] = useState(false)
 	const burst = useCallback(() => {
 		const landing = latest.current.scene?.burst()
@@ -187,14 +173,6 @@ function useEmblem(
 	return { phase, scene, onPosterShown, flying, burst }
 }
 
-/**
- * The avatar as a live 3D medallion. The page first paints the intro's
- * opening frame; the scene takes over on that frame, assembles the
- * avatar and shrinks it into the slot, where it follows the pointer or
- * looks at what it's given to, blinks, flips, bursts on hover and cheers
- * at the invitation to talk. With reduced motion it's the flat JPG, and
- * three.js never loads.
- */
 export function HeroEmblem(props: HeroEmblemProps) {
 	const introStage = useRef<HTMLDivElement>(null)
 	const slot = useRef<HTMLDivElement>(null)
@@ -205,15 +183,15 @@ export function HeroEmblem(props: HeroEmblemProps) {
 		introStage,
 		slot,
 	)
-	const { reduceMotion, season, attend, onPress } = props
+	const { reduceMotion, season, gazeTarget, onPress } = props
 	const introPlaying = phase === 'poster' || phase === 'intro'
 	const reach = introPlaying || flying ? 'viewport' : 'around'
 
 	// Resizing a canvas clears it: render again before the browser paints.
 	useLayoutEffect(() => scene?.redraw(), [reach, scene])
 	useEffect(() => {
-		scene?.attendTo(attend && (() => centerOf(attend)))
-	}, [scene, attend])
+		scene?.holdGazeOn(gazeTarget && (() => centerOf(gazeTarget)))
+	}, [scene, gazeTarget])
 
 	return (
 		<Box
@@ -235,6 +213,7 @@ export function HeroEmblem(props: HeroEmblemProps) {
 				<ViewportFrame className='z-[60]'>
 					<Box ref={introStage} className={INTRO_STAGE.className}>
 						<ScenePoster
+							bleed={INTRO_STAGE.posterBleed}
 							src={EMBLEM_POSTERS[season ?? 'everyday']}
 							onShown={onPosterShown}
 						/>

@@ -4,7 +4,6 @@ import { useEffect } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { usePostHog } from 'posthog-js/react'
 
-/** Captures a `$pageview` whenever the path or query changes. */
 export function PostHogPageView() {
 	const pathname = usePathname()
 	const searchParams = useSearchParams()

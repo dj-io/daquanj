@@ -16,7 +16,6 @@ type PostCardCoverProps = {
 	variant: PostCardVariant
 }
 
-/** The top of a post card: its painting, its image, or its topic. */
 export function PostCardCover({ post, variant }: PostCardCoverProps) {
 	const { size, coverSizes } = POST_CARD_VARIANTS[variant]
 	const cover = post.coverFigure

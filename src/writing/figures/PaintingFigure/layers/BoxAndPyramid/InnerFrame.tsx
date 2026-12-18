@@ -3,7 +3,6 @@
 import { Stroke } from '@/writing/figures/PaintingFigure/paint/Stroke'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The yellow frame inside the PEZ. */
 export function InnerFrame() {
 	return (
 		<Stroke as='rect'
@@ -14,6 +13,6 @@ export function InnerFrame() {
 			stroke={INK.yellow}
 			strokeWidth="2"
 			transform="rotate(-7 642 177)"
-			delay={480} />
+			delayMs={480} />
 	)
 }

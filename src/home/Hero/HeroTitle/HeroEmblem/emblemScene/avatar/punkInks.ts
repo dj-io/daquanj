@@ -1,10 +1,5 @@
 import type { PixelInk } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/PixelArt'
 
-/**
- * The punk's inks, each cast in what a real figure of it would be:
- * lacquered outline, enamel whites, gold, a felt cap, vinyl skin, a
- * fuzzy beard and brows, glass pupils.
- */
 export const PUNK_INKS: Record<string, PixelInk> = {
 	k: { color: '#000000', finish: 'lacquer' },
 	w: { color: '#ffffff', finish: 'enamel' },

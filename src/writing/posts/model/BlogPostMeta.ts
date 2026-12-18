@@ -2,7 +2,6 @@ import type { BlogCoverFigure } from '@/writing/figures/cover/BlogCoverFigure'
 import type { BlogHeading } from '@/writing/headings/BlogHeading'
 import type { BlogTopicSlug } from '@/writing/topics/blogTopics'
 
-/** What lists and cards need to know about a post. */
 export type BlogPostMeta = {
 	slug: string
 	title: string

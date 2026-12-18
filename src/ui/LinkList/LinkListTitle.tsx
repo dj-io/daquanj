@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Text } from '@/ui/primitives/Text'
 
-/** A link row's title. */
 export function LinkListTitle({ children }: { children: ReactNode }) {
 	return (
 		<Text

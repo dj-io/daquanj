@@ -7,7 +7,6 @@ type AuthorAvatarsProps = {
 	size?: 'sm' | 'md'
 }
 
-/** A post's authors' avatars, overlapping. */
 export function AuthorAvatars({ ids, size = 'md' }: AuthorAvatarsProps) {
 	return (
 		<AvatarStack>

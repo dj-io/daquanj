@@ -14,10 +14,6 @@ type IconLinkProps = {
 	icon?: ComponentType<{ className?: string }>
 } & Omit<ComponentProps<typeof Link>, 'href'>
 
-/**
- * A link drawn as its icon and handle. Internal links open in place and
- * light up while their page is open; external ones open a new tab.
- */
 export function IconLink({
 	link,
 	icon,

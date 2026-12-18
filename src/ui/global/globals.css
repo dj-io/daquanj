@@ -101,11 +101,9 @@
 }
 
 .dark {
-  /* #1B1B1B: a soft black, so the medallion's grey and gold sit in it. */
-  --background: oklch(0.2221 0 0);
+  --background: #1b1b1b;
   --background-secondary: oklch(0.2315 0 0);
   --foreground: oklch(0.985 0 0);
-  /* Surfaces sit a step above the page. */
   --card: oklch(0.2575 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.2575 0 0);
@@ -116,19 +114,14 @@
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.274 0.006 286.033);
-  /* #AAAAAA: the avatar art's own grey, the medallion's face. */
-  --muted-foreground: oklch(0.738 0 0);
+  --muted-foreground: #aaaaaa;
   --accent: oklch(0.274 0.006 286.033);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
-  /* The brand ink lit for a dark page: grit's brown as latte, 7.6:1 on
-     the background, just above the body's grey so headings lead. */
   --grit: oklch(0.75 0.058 56);
   --apollo: oklch(0.6522 0.2134 37.87);
   --blog-accent: var(--apollo);
-  /* Links sit in the body's grey: the brand ink is kept for the hero's
-     line and the header. */
   --link: var(--muted-foreground);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.552 0.016 285.938);
@@ -159,7 +152,6 @@
     padding: 0;
   }
 
-  /* Primary font for content */
   html {
     font-family: var(--font-family-base);
     font-size: 13px;
@@ -174,20 +166,17 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* For headings */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-family-base);
     color: var(--font-primary);
   }
 
-  /* For block content */
   p {
     font-family: var(--font-family-base);
     font-weight: 450;
     color: var(--primary);
   }
 
-  /* For code blocks */
   code, pre {
     font-family: "SF Mono", Menlo, "JetBrains Mono", ui-monospace, monospace;
   }
@@ -354,12 +343,10 @@
   * {
     @apply border-border outline-ring/50;
     caret-color: var(--destructive);
-    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none;
   }
 
-  /* Neutralize browser autofill blue/yellow tint for inputs */
+  /* Browsers tint autofilled fields blue or yellow; keep them in the theme. */
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
@@ -383,11 +370,6 @@
   }
 }
 
-/*
- * Fades what's drawn out toward every edge of its box over a 72px band,
- * so a scene reaching past the box dissolves into the page rather than
- * being sliced off in a line.
- */
 @utility edge-fade {
 	--edge-band: 72px;
 	mask-image:

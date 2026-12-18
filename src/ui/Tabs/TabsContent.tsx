@@ -8,7 +8,6 @@ type TabsContentProps = {
 	children: ReactNode
 }
 
-/** A tab's content, shown while its tab is selected. */
 export function TabsContent({ value, children }: TabsContentProps) {
 	const tabs = useTabs()
 	const id = useId()

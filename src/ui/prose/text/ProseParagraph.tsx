@@ -2,7 +2,6 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
 
-/** A paragraph of a post. */
 export function ProseParagraph({ className, ...props }: ComponentProps<'p'>) {
 	return (
 		<Box

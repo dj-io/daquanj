@@ -5,7 +5,6 @@ type IconHandleProps = {
 	icon?: ComponentType<{ className?: string }>
 }
 
-/** A handle with its icon before it. */
 export function IconHandle({ handle, icon: Icon }: IconHandleProps) {
 	return (
 		<>

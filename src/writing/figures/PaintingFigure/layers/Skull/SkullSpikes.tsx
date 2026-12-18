@@ -3,7 +3,6 @@
 import { Stroke } from '@/writing/figures/PaintingFigure/paint/Stroke'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The spikes standing up off the dome. */
 export function SkullSpikes() {
 	return (
 		<>
@@ -16,7 +15,7 @@ export function SkullSpikes() {
 					y2={8 - (index % 3) * 8}
 					stroke={INK.chalk}
 					strokeWidth="1.6"
-					delay={240 + index * 30} />
+					delayMs={240 + index * 30} />
 			))}
 		</>
 	)

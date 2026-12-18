@@ -14,7 +14,6 @@ import { useMemo, useState } from 'react'
 import type { TableRowSpec } from '@/writing/figures/TableFigure/TableRowSpec'
 import type { TableColumnSpec } from '@/writing/figures/TableFigure/TableColumnSpec'
 
-/** Sortable rows: sort by a column, or flip the order if already sorted by it. */
 function useSortedRows(rows: TableRowSpec[]) {
 	const [sortKey, setSortKey] = useState<string>()
 	const [direction, setDirection] = useState<'asc' | 'desc'>('asc')
@@ -41,7 +40,6 @@ function useSortedRows(rows: TableRowSpec[]) {
 	return { sortedRows, sortKey, direction, sortBy }
 }
 
-/** A table spec's columns; ones without a key are skipped. */
 function readColumns(spec: Record<string, unknown>): TableColumnSpec[] {
 	if (!Array.isArray(spec.columns)) return []
 	return spec.columns.flatMap((column) => {
@@ -61,7 +59,6 @@ function readColumns(spec: Record<string, unknown>): TableColumnSpec[] {
 	})
 }
 
-/** A table spec's rows; malformed ones are skipped. */
 function readRows(spec: Record<string, unknown>): TableRowSpec[] {
 	if (!Array.isArray(spec.rows)) return []
 	return spec.rows.flatMap((row) => {
@@ -77,7 +74,6 @@ function readRows(spec: Record<string, unknown>): TableRowSpec[] {
 	})
 }
 
-/** A data table; with `sortable`, each heading sorts by its column. */
 export function TableFigure({ spec }: { spec: Record<string, unknown> }) {
 	const title = asString(spec.title)
 	const sortable = asBoolean(spec.sortable) ?? false

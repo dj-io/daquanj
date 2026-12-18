@@ -9,7 +9,6 @@ type PostListProps = {
 	emptyLabel?: string
 }
 
-/** The archive's posts in a bordered list, or a note that none match. */
 export function PostList({ posts, emptyLabel = 'No posts found' }: PostListProps) {
 	return (
 		<LinkList>

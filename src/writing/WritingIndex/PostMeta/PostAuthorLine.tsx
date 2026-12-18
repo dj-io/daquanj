@@ -6,14 +6,11 @@ import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
 
 type PostAuthorLineProps = {
 	post: Pick<BlogPostMeta, 'authors' | 'readingTime'>
-	/** How to show reading time: '4 min read' or '4m'. */
 	readingLabel: (minutes: number) => string
 	size: 'xs' | 'caption'
-	/** Places the line among its siblings. */
 	className?: string
 }
 
-/** Small avatars, the authors' names, and the reading time. */
 export function PostAuthorLine({
 	post,
 	readingLabel,

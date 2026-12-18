@@ -8,7 +8,6 @@ import { MaskMouth } from '@/writing/figures/PaintingFigure/layers/Mask/MaskMout
 import { MaskNose } from '@/writing/figures/PaintingFigure/layers/Mask/MaskNose'
 import { MaskShoulders } from '@/writing/figures/PaintingFigure/layers/Mask/MaskShoulders'
 
-/** The lower-left mask: the wide-jawed head the crown sits on. */
 export function Mask() {
 	return (
 		<>

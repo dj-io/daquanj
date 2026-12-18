@@ -1,15 +1,9 @@
 import type { BrandColors } from '@/ui/brandColors'
 import type { NavLink } from '@/ui/IconLink/NavLink'
 
-/** A project in the row, and how the hero tells it when it's picked. */
 export type Project = NavLink & {
 	info: {
 		brand: BrandColors
-		/**
-		 * The hero's statement told as your part in it: your role, then a
-		 * line with `ink` in the brand's colour between `before` and
-		 * `after`, linking to `href` or else the project's site.
-		 */
 		statement: {
 			title: string
 			before: string
@@ -20,7 +14,6 @@ export type Project = NavLink & {
 	}
 }
 
-/** The work in the hero's project row, left to right. */
 export const PROJECTS: Project[] = [
 	{
 		name: 'JAC',

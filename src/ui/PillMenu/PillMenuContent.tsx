@@ -1,7 +1,6 @@
 import type { ComponentProps } from 'react'
 import { DropdownMenuContent } from '@/ui/shadcn/dropdown-menu'
 
-/** The menu a pill opens: a rounded panel of choices. */
 export function PillMenuContent(
 	props: Omit<ComponentProps<typeof DropdownMenuContent>, 'className'>,
 ) {

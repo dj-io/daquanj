@@ -7,13 +7,11 @@ import { PILL_STYLES } from '@/ui/form/pillStyles'
 type SearchFieldProps = {
 	value: string
 	onChange: (value: string) => void
-	/** Read by screen readers in place of a visible label. */
 	label: string
 	placeholder?: string
 	className?: string
 }
 
-/** A rounded search box with a clear button once something's typed. */
 export function SearchField({
 	value,
 	onChange,

@@ -2,7 +2,6 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
 
-/** A fenced code block in a post. */
 export function ProseCodeBlock({ className, ...props }: ComponentProps<'pre'>) {
 	return (
 		<Box

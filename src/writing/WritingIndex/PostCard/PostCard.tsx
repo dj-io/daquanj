@@ -17,7 +17,6 @@ type PostCardProps = {
 	variant?: PostCardVariant
 }
 
-/** A post as a card: cover, date and topic, title, summary, authors. */
 export function PostCard({ post, variant = 'tile' }: PostCardProps) {
 	const { size } = POST_CARD_VARIANTS[variant]
 

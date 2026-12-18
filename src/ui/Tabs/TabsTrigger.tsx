@@ -9,7 +9,6 @@ type TabsTriggerProps = {
 	children: ReactNode
 }
 
-/** Selects its tab; underlined while selected. */
 export function TabsTrigger({ value, children }: TabsTriggerProps) {
 	const tabs = useTabs()
 	const selected = tabs.value === value

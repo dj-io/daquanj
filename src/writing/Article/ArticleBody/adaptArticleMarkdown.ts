@@ -4,12 +4,10 @@ const CALLOUT_TITLE = /^>\s*\*\*(.+)\*\*\s*$/
 
 const ITALIC_CAPTION = /^\*(.+)\*$/
 
-/** A post's Markdown with callouts and figures as MDX components. */
 export function adaptArticleMarkdown(markdown: string) {
 	return adaptFigurePlaceholders(adaptCalloutPlaceholders(markdown))
 }
 
-/** Turns `> **Title**` lines into `<Callout>` tags for MDX. */
 function adaptCalloutPlaceholders(markdown: string) {
 	return markdown
 		.split('\n')
@@ -20,10 +18,6 @@ function adaptCalloutPlaceholders(markdown: string) {
 		.join('\n')
 }
 
-/**
- * Turns figure lines into `<BlogFigure>` tags for MDX. An italic line right
- * after a figure line becomes its caption.
- */
 function adaptFigurePlaceholders(markdown: string) {
 	const lines = markdown.split('\n')
 	const output: string[] = []

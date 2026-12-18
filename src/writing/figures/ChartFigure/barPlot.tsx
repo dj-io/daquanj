@@ -11,10 +11,6 @@ import type { ChartModel } from '@/writing/figures/ChartFigure/readChartSpec'
 
 const TICK = { fill: CHART_PALETTE.muted, fontSize: 12 }
 
-/**
- * A bar chart. A function, not a component: recharts reads its children by
- * element type, and its container sizes the chart it's handed directly.
- */
 export function barPlot(model: ChartModel) {
 	const labels = axisLabels(model)
 

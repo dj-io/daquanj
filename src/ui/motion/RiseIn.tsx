@@ -6,22 +6,16 @@ import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 
 type RiseInProps = {
 	shown: boolean
-	/** Seconds: how long the rise takes, and how long it waits first. */
-	duration: number
-	delay: number
-	/** Places it in its parent. */
+	durationSeconds: number
+	delaySeconds: number
 	className?: string
 	children: ReactNode
 }
 
-/**
- * Its content, lifted 12px into place as it fades in once `shown`, or
- * shown at once when the visitor prefers reduced motion.
- */
 export function RiseIn({
 	shown,
-	duration,
-	delay,
+	durationSeconds,
+	delaySeconds,
 	className,
 	children,
 }: RiseInProps) {
@@ -32,8 +26,8 @@ export function RiseIn({
 			initial={false}
 			animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
 			transition={{
-				duration,
-				delay: reduceMotion ? 0 : delay,
+				duration: durationSeconds,
+				delay: reduceMotion ? 0 : delaySeconds,
 				ease: 'easeOut',
 			}}
 			className={className}

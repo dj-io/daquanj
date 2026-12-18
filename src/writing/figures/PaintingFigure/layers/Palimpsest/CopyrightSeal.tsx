@@ -4,7 +4,6 @@ import { Reveal } from '@/writing/figures/PaintingFigure/paint/Reveal'
 import { Stroke } from '@/writing/figures/PaintingFigure/paint/Stroke'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** A circled ©, scratched into the middle. */
 export function CopyrightSeal() {
 	return (
 		<>
@@ -14,8 +13,15 @@ export function CopyrightSeal() {
 				r="13"
 				stroke={INK.chalk}
 				strokeWidth="1.6"
-				delay={640} />
-			<Reveal as='text' x="385" y="254" fill={INK.chalk} fontSize="16" delay={680}>
+				delayMs={640} />
+			<Reveal
+				as='text'
+				x="385"
+				y="254"
+				fill={INK.chalk}
+				fontSize="16"
+				delayMs={680}
+			>
 				©
 			</Reveal>
 		</>

@@ -18,13 +18,9 @@ const FLING = {
 	strayRadians: 0.35,
 }
 const DISC_SINK = { depth: 0.1, seconds: 1.3 }
-const SPIN = { start: 1, frequency: 9, damping: 0.5 }
+const SPIN = { start: 1, angularFrequency: 9, dampingRatio: 0.5 }
 const SECONDS = 2.5
 
-/**
- * The hover: the pixels burst off the disc toward the eye, swirl, and
- * come home one by one as the medallion spins once and rocks to rest.
- */
 export function burstMotion(
 	medallion: Medallion,
 	layout: EmblemLayout,
@@ -39,11 +35,11 @@ export function burstMotion(
 	return (elapsed) => {
 		medallion.place(layout.slot())
 		const out = EASE.outCubic(progressThrough(elapsed, 0, BURST_SECONDS))
-		const home = (voxel: number) =>
+		const homeProgress = (voxel: number) =>
 			EASE.outCubic(progressThrough(elapsed, homeStarts[voxel], duration))
-		medallion.pose(
+		medallion.scatterPixels(
 			scatter,
-			(voxel) => out * (1 - home(voxel)),
+			(voxel) => out * (1 - homeProgress(voxel)),
 			SWIRL_RADIANS *
 				EASE.inOutSine(progressThrough(elapsed, 0, swirlSeconds)),
 		)
@@ -61,8 +57,6 @@ export function burstMotion(
 	}
 }
 
-// Each pixel flung out roughly the way it lies from the centre, off its
-// own face, tumbling.
 function burstScatter({ rests, count, radius }: Medallion): Scatter {
 	const offsets = new Float32Array(count * 3)
 	const tumbles = new Float32Array(count * 3)

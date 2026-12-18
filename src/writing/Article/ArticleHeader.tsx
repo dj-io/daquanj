@@ -5,7 +5,6 @@ import type { BlogPost } from '@/writing/posts/model/BlogPost'
 import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 import { ArticleByline } from '@/writing/Article/ArticleByline/ArticleByline'
 
-/** The post's topic, title, summary and byline. */
 export function ArticleHeader({ post }: { post: BlogPost }) {
 	const topic = BLOG_TOPICS[post.topic]
 

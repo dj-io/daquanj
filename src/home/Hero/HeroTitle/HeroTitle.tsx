@@ -10,28 +10,19 @@ import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season
 
 type HeroTitleProps = {
 	introComplete: boolean
-	/** The season the avatar is dressed for, if any. */
 	season?: Season
-	/** Starts the rest of the hero in, as the avatar moves into place. */
 	onSettling: () => void
-	/** The project picked, if any, and its link in the row. */
 	picked?: ProjectPick
-	/** Whether the heading is turned to the invitation to talk. */
-	talking: boolean
-	/** Back to your heading: a click on the avatar, once it's turned. */
+	showingEmail: boolean
 	onUnpick: () => void
 }
 
-/**
- * The avatar above the heading. With a project picked, the avatar looks
- * at it and the heading tells your part in it.
- */
 export function HeroTitle({
 	introComplete,
 	season,
 	onSettling,
 	picked,
-	talking,
+	showingEmail,
 	onUnpick,
 }: HeroTitleProps) {
 	const reduceMotion = usePrefersReducedMotion()
@@ -50,13 +41,13 @@ export function HeroTitle({
 				season={season}
 				onSettling={onSettling}
 				onSettled={completeIntro}
-				attend={picked?.element}
-				onPress={picked || talking ? onUnpick : undefined}
+				gazeTarget={picked?.element}
+				onPress={picked || showingEmail ? onUnpick : undefined}
 			/>
 			<HeroHeading
 				visible={showContent}
 				project={picked?.project}
-				talking={talking}
+				showingEmail={showingEmail}
 			/>
 		</Stack>
 	)

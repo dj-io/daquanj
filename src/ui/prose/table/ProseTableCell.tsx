@@ -2,7 +2,6 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
 
-/** A cell in a post's table. */
 export function ProseTableCell({ className, ...props }: ComponentProps<'td'>) {
 	return (
 		<Box

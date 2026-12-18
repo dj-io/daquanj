@@ -8,7 +8,6 @@ type TableFigureRowProps = {
 	columns: TableColumnSpec[]
 }
 
-/** A row of a table figure; a highlighted row gets an accent. */
 export function TableFigureRow({ row, columns }: TableFigureRowProps) {
 	return (
 		<DataTableRow highlight={row.highlight}>

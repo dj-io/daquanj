@@ -2,7 +2,6 @@ import type { BlogPost } from '@/writing/posts/model/BlogPost'
 import { SITE_URL } from '@/site/siteUrl'
 import { getAuthor } from '@/writing/authors/getAuthor'
 
-/** The post as schema.org BlogPosting structured data. */
 function buildArticleJsonLd(post: BlogPost) {
 	const url = `${SITE_URL}/writing/${post.slug}`
 	const image = post.image?.startsWith('http')
@@ -27,7 +26,6 @@ function buildArticleJsonLd(post: BlogPost) {
 	}
 }
 
-/** The post's structured data, for search engines. */
 export function ArticleJsonLd({ post }: { post: BlogPost }) {
 	// Escape '<' so the JSON can't close the script tag early.
 	const json = JSON.stringify(buildArticleJsonLd(post)).replaceAll('<', '\\u003c')

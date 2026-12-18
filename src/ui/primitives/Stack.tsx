@@ -4,7 +4,6 @@ import { cn } from '@/ui/cn'
 const directionStyles = {
 	row: 'flex-row',
 	column: 'flex-col',
-	/** A column on phones, a row from tablet width up. */
 	columnThenRow: 'flex-col md:flex-row',
 }
 const gapStyles = {
@@ -37,11 +36,9 @@ type StackProps<E extends ElementType> = {
 	align?: keyof typeof alignStyles
 	justify?: keyof typeof justifyStyles
 	wrap?: boolean
-	/** Aligns the text inside, not the children. */
 	textAlign?: keyof typeof textAlignStyles
 } & Omit<ComponentProps<E>, 'as'>
 
-/** A flex container: lays its children out in a row or column. */
 export function Stack<E extends ElementType = 'div'>({
 	as,
 	direction = 'column',

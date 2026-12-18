@@ -2,7 +2,6 @@ import { BLOG_AUTHORS, type BlogAuthorId } from '@/writing/authors/blogAuthors'
 import { DEFAULT_AUTHOR_IDS } from '@/writing/authors/defaultAuthorIds'
 import type { ArticleFrontmatter } from '@/writing/posts/model/ArticleFrontmatter'
 
-/** Checks a post's front matter and fills in defaults. Throws if invalid. */
 export function parseFrontmatter(
 	data: Record<string, unknown>,
 	slug: string,
@@ -36,7 +35,6 @@ function readAuthors(value: unknown): string[] {
 	return DEFAULT_AUTHOR_IDS
 }
 
-// An author may be written by id or by name; both resolve to the id.
 function normalizeAuthorId(value: string) {
 	const trimmed = value.trim()
 	if (trimmed in BLOG_AUTHORS) return trimmed as BlogAuthorId

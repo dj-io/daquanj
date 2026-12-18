@@ -8,7 +8,6 @@ type CalloutProps = {
 	children?: ReactNode
 }
 
-/** A boxed note in a post, from a `> **Title**` line. */
 export function Callout({ title, children }: CalloutProps) {
 	return (
 		<Stack

@@ -10,22 +10,17 @@ const sizeStyles = {
 	xl: 'text-xl',
 	'2xl': 'text-2xl',
 	'3xl': 'text-3xl',
-	/** 13px: dates, topics and other meta lines. */
 	caption: 'text-[13px]',
-	/** An article's body size. */
 	prose: 'text-[1.05rem]',
 }
 const toneStyles = {
 	default: 'text-foreground',
 	muted: 'text-muted-foreground',
-	/** Body text a shade softer than headings. */
 	soft: 'text-foreground/90',
 	grit: 'text-grit',
 	link: 'text-link',
 	accent: 'text-blog-accent',
-	/** Light text over an always-dark cover. */
 	inverse: 'text-white/80',
-	/** A separator or disabled label, half seen. */
 	faint: 'opacity-50',
 	inherit: '',
 }
@@ -39,9 +34,7 @@ const leadingStyles = {
 	snug: 'leading-snug',
 	normal: 'leading-6',
 	relaxed: 'leading-relaxed',
-	/** A summary under a title. */
 	lead: 'leading-7',
-	/** Long-form reading. */
 	prose: 'leading-[1.7]',
 }
 const weightStyles = {
@@ -62,15 +55,12 @@ type TextProps<E extends ElementType> = {
 	italic?: boolean
 	mono?: boolean
 	caps?: boolean
-	/** Tighter letter spacing, for headings. */
 	tight?: boolean
 	truncate?: boolean
-	/** Figures of equal width, for numbers that line up. */
 	tabular?: boolean
 	nowrap?: boolean
 } & Omit<ComponentProps<E>, 'as'>
 
-/** Text in the site's type scale. Renders a `span` unless told otherwise. */
 export function Text<E extends ElementType = 'span'>({
 	as,
 	size,
@@ -106,7 +96,7 @@ export function Text<E extends ElementType = 'span'>({
 				tabular && 'tabular-nums',
 				nowrap && 'whitespace-nowrap',
 				className,
-				// Last: a font size in className would otherwise reset it.
+				// tailwind-merge drops a leading class that comes before a font size.
 				leading && leadingStyles[leading],
 			)}
 			{...props}

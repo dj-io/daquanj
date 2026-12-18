@@ -5,16 +5,9 @@ import {
 	RepeatWrapping,
 } from 'three'
 
-// Texels across the texture, and how far each strays below full (0–255):
-// enough to read as bead-blasting up close, never as a pattern.
 const SIZE = 256
 const DEPTH = 70
 
-/**
- * A tiling field of fine random grain: as a bump map it pits a surface
- * like bead-blasting; as a roughness map it breaks up its sheen. Made
- * here rather than downloaded.
- */
 export function surfaceGrain(repeat: number) {
 	const texels = new Uint8Array(SIZE * SIZE * 4)
 	for (let index = 0; index < SIZE * SIZE; index++) {

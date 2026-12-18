@@ -3,7 +3,6 @@
 import { Stroke } from '@/writing/figures/PaintingFigure/paint/Stroke'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The three cyan strokes that draw the points. */
 export function CrownPoints() {
 	return (
 		<>
@@ -19,7 +18,7 @@ export function CrownPoints() {
 				d="M 496 168 L 544 48 L 578 172"
 				stroke={INK.cyanHot}
 				strokeWidth="6.2"
-				delay={320} />
+				delayMs={320} />
 		</>
 	)
 }

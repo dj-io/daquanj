@@ -2,11 +2,6 @@ import type { ReactNode } from 'react'
 import { cn } from '@/ui/cn'
 import { Text } from '@/ui/primitives/Text'
 
-/**
- * A large italic serif headline in the brand colour: a short statement,
- * kept to a narrow measure and balanced when it wraps. A `\n` in it breaks
- * the line.
- */
 export function SerifDisplay({ children }: { children: ReactNode }) {
 	return (
 		<Text

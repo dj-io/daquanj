@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
-/** A card that is one link: a cover on top, text below, lit on hover. */
 export function MediaCard({ href, children }: { href: string; children: ReactNode }) {
 	return (
 		<Link

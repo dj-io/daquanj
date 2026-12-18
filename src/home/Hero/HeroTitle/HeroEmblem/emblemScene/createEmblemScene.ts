@@ -8,13 +8,6 @@ import { Christmas } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/c
 import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
 import { lightStudio } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/studio/lightStudio'
 
-/**
- * Builds the scene on `canvas`, the avatar wearing its cap, or dressed
- * for `season` if there is one, yielding between steps so the page
- * stays responsive, and resolves once every shader has compiled, so no
- * frame stalls on one. Rejects when the browser has no WebGL. A
- * function, not a constructor, since a constructor can't wait.
- */
 export async function createEmblemScene(
 	canvas: HTMLCanvasElement,
 	layout: EmblemLayout,
@@ -22,22 +15,27 @@ export async function createEmblemScene(
 ): Promise<EmblemScene> {
 	const view = new PageRenderer(canvas)
 	const scene = new Scene()
-	await nextTask()
+	await yieldToBrowser()
 	const medallion = new Medallion()
 	scene.add(medallion)
-	await nextTask()
+	await yieldToBrowser()
 	const studio = lightStudio(view.renderer, scene)
-	await nextTask()
-	const dressing =
+	await yieldToBrowser()
+	const seasonDecor =
 		season === 'christmas' ? new Christmas(scene, medallion) : undefined
-	medallion.wear(dressing?.hat ?? new Cap())
-	medallion.restAt(layout.slot())
+	medallion.addLayer(seasonDecor?.hat ?? new Cap())
+	medallion.placeAtRest(layout.slot())
 	await view.compile(scene)
-	return new EmblemScene({ view, scene, medallion, studio, dressing, layout })
+	return new EmblemScene({
+		view,
+		scene,
+		medallion,
+		studio,
+		seasonDecor,
+		layout,
+	})
 }
 
-// Yields to the browser, so it can paint and handle input between the
-// steps of a long build instead of stalling on one long task.
-function nextTask() {
+function yieldToBrowser() {
 	return new Promise<void>((resume) => setTimeout(resume, 0))
 }

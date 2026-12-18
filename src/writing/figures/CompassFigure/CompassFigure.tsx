@@ -13,27 +13,26 @@ import { CompassMotion, type CompassPose } from '@/writing/figures/CompassFigure
 
 const DEFAULT_LABEL = 'Proven with Grit'
 
-// Clamp each frame's step, in seconds, so a stalled tab doesn't jump.
 const MIN_STEP = 0.008
 const MAX_STEP = 0.033
 
 const { degreesPerRadian, origin, restOpening, restSpin } = COMPASS_GEOMETRY
 
-/** Moves the drawing's parts to a pose. */
 function poseCompass(
 	svg: Selection<SVGSVGElement, unknown, null, undefined>,
-	{ opening, y }: CompassPose,
+	{ openingRadians, y }: CompassPose,
 ) {
 	svg.select('[data-part="world"]').attr('transform', `translate(${origin.x} ${origin.y + y})`)
 	svg.select('[data-part="spin"]').attr('transform', `rotate(${restSpin * degreesPerRadian})`)
-	svg.select('[data-part="pencil"]').attr('transform', `rotate(${-opening * degreesPerRadian})`)
-	svg.select('[data-part="guide"]').attr('opacity', 0.45 * Math.min(1, opening / restOpening))
+	const pencilDegrees = -openingRadians * degreesPerRadian
+	svg
+		.select('[data-part="pencil"]')
+		.attr('transform', `rotate(${pencilDegrees})`)
+	svg
+		.select('[data-part="guide"]')
+		.attr('opacity', 0.45 * Math.min(1, openingRadians / restOpening))
 }
 
-/**
- * Plays the compass's entrance each time a quarter of it scrolls into view.
- * With reduced motion it simply rests open.
- */
 function useCompassEntrance(
 	rootRef: RefObject<HTMLDivElement | null>,
 	svgRef: RefObject<SVGSVGElement | null>,
@@ -48,7 +47,7 @@ function useCompassEntrance(
 		const svg = select(svgNode)
 
 		if (reduceMotion) {
-			poseCompass(svg, { opening: COMPASS_GEOMETRY.restOpening, y: 0 })
+			poseCompass(svg, { openingRadians: COMPASS_GEOMETRY.restOpening, y: 0 })
 			return
 		}
 
@@ -87,7 +86,6 @@ function useCompassEntrance(
 	}, [rootRef, svgRef, enabled, reduceMotion])
 }
 
-/** A compass that drops in and opens, beside a short label. */
 export function CompassFigure({ spec }: { spec: Record<string, unknown> }) {
 	const rootRef = useRef<HTMLDivElement>(null)
 	const svgRef = useRef<SVGSVGElement>(null)

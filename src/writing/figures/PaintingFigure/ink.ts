@@ -1,4 +1,3 @@
-/** The painting's pigments: raw colours, since this is artwork. */
 export const INK = {
 	canvas: '#EFE6D2',
 	canvasEdge: '#CDBF9E',

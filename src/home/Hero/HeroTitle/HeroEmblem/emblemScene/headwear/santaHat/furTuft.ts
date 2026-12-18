@@ -1,9 +1,5 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
-// A pixel's cube, rounded most of the way to a ball, its surface lumped
-// in and out by up to `lump` of a pixel: a clump of fur rather than a
-// block. Each lump is a few overlapping waves of the surface's place, so
-// where a cube's faces meet they move together and leave no seam.
 const ROUNDING = { segments: 4, radius: 0.3 }
 const LUMP = 0.09
 const WAVES = [
@@ -12,12 +8,6 @@ const WAVES = [
 	{ x: 4.1, y: -4.8, z: 5.6, phase: 4.1 },
 ]
 
-/**
- * A clump of fur the size of one of the punk's pixels: a soft, lumpy
- * ball of a cube, for the hat's trim and pom-pom. Its normals stay the
- * smooth ones of the rounded cube, so light rolls over it softly and
- * the lumps show in its outline.
- */
 export function furTuft() {
 	const tuft = new RoundedBoxGeometry(
 		1,

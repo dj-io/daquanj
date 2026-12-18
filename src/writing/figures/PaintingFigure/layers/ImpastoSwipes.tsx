@@ -3,7 +3,6 @@
 import { usePaintKit } from '@/writing/figures/PaintingFigure/paint/usePaintKit'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** Broad swipes of paint, laid down first and painted over again. */
 export function ImpastoSwipes() {
 	const { impasto } = usePaintKit()
 	return (

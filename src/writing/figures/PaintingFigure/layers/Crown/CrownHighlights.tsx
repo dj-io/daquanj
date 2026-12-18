@@ -3,7 +3,6 @@
 import { Stroke } from '@/writing/figures/PaintingFigure/paint/Stroke'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** White highlights down each point. */
 export function CrownHighlights() {
 	return (
 		<Stroke
@@ -11,6 +10,6 @@ export function CrownHighlights() {
 			stroke={INK.white}
 			strokeWidth="1.5"
 			opacity="0.65"
-			delay={420} />
+			delayMs={420} />
 	)
 }

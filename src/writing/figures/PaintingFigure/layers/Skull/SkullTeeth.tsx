@@ -3,7 +3,6 @@
 import { Reveal } from '@/writing/figures/PaintingFigure/paint/Reveal'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The skull's row of teeth. */
 export function SkullTeeth() {
 	return (
 		<>
@@ -17,7 +16,7 @@ export function SkullTeeth() {
 					fill={INK.white}
 					stroke={INK.field}
 					strokeWidth="0.8"
-					delay={480 + index * 40} />
+					delayMs={480 + index * 40} />
 			))}
 		</>
 	)

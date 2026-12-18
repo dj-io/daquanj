@@ -8,7 +8,6 @@ type ImageFigureProps = {
 	priority?: boolean
 }
 
-/** A photo or illustration, with an optional title above it. */
 export function ImageFigure({ spec, priority = false }: ImageFigureProps) {
 	const src = asString(spec.src)
 	const title = asString(spec.title)

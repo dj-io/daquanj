@@ -11,7 +11,6 @@ type ChartAxisHintProps = {
 	children: string
 }
 
-/** A note in a chart's corner on which way is good: '↑ better'. */
 export function ChartAxisHint({ corner, children }: ChartAxisHintProps) {
 	return (
 		<Text

@@ -15,34 +15,24 @@ import type { Christmas } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/sea
 import type { Studio } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/studio/lightStudio'
 import { FrameLoop } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/FrameLoop'
 
-/** What `createEmblemScene` builds the scene from, and where it lays it. */
 export type EmblemBuild = {
 	view: PageRenderer
 	scene: Scene
 	medallion: Medallion
 	studio: Studio
-	/** What the medallion's dressed in for the season, if anything. */
-	dressing: Christmas | undefined
+	seasonDecor: Christmas | undefined
 	layout: EmblemLayout
 }
 
 const SECONDS_BETWEEN_IDLE_FLIPS = { least: 7, most: 13 }
-// How fast it wakes from the still art once live, a share a second.
-const WAKE_RATE = 2.5
+const WAKE_RATE_PER_SECOND = 2.5
 
-/**
- * The live medallion on its canvas, as the page drives it. It renders
- * only while the canvas is on screen, and only once `intro` or `rest`
- * has started it. Live, it wakes, follows the pointer or looks at what
- * it's given, blinks, and flips now and then; on cue it bursts or
- * cheers.
- */
 export class EmblemScene {
 	private readonly view: PageRenderer
 	private readonly scene: Scene
 	private readonly medallion: Medallion
 	private readonly studio: Studio
-	private readonly dressing: Christmas | undefined
+	private readonly seasonDecor: Christmas | undefined
 	private readonly layout: EmblemLayout
 	private readonly gaze: Gaze
 	private readonly blinking: Blinking
@@ -50,13 +40,11 @@ export class EmblemScene {
 	private readonly motions = new MotionPlayer()
 	private readonly pointerGust = new PointerGust()
 	private live = false
-	/** How awake it is: 0 the still art, 1 fully. */
 	private aliveness = 0
 	private nextFlipAt = 0
-	// An arrow, so it keeps `this` as the window calls it.
 	private readonly followPointer = (event: PointerEvent) => {
 		this.gaze.lookAt({ x: event.clientX, y: event.clientY })
-		this.dressing?.blow(this.pointerGust.from(event))
+		this.seasonDecor?.applyWind(this.pointerGust.gustFrom(event))
 	}
 
 	constructor(build: EmblemBuild) {
@@ -64,13 +52,13 @@ export class EmblemScene {
 		this.scene = build.scene
 		this.medallion = build.medallion
 		this.studio = build.studio
-		this.dressing = build.dressing
+		this.seasonDecor = build.seasonDecor
 		this.layout = build.layout
 		this.gaze = new Gaze(build.medallion)
 		this.blinking = new Blinking(build.medallion)
 		this.loop = new FrameLoop(
 			build.view.renderer.domElement,
-			(now, seconds) => this.frame(now, seconds),
+			(now, seconds) => this.renderFrame(now, seconds),
 			() => this.scheduleFlip(),
 		)
 		window.addEventListener('pointermove', this.followPointer, {
@@ -78,49 +66,35 @@ export class EmblemScene {
 		})
 	}
 
-	/**
-	 * Plays the intro from the poster's frame, then goes live.
-	 * `onShrinking` fires as it starts shrinking into the slot.
-	 */
-	intro(onShrinking: () => void) {
-		this.dressing?.start()
+	playIntro(onShrinking: () => void) {
+		this.seasonDecor?.startSnow()
 		const motion = introMotion(this.medallion, this.layout, onShrinking)
-		return this.play(motion).then(() => this.rest())
+		return this.play(motion).then(() => this.goLive())
 	}
 
-	/** Goes live in the slot, without an intro. */
-	rest() {
+	goLive() {
 		this.live = true
-		this.dressing?.settle()
+		this.seasonDecor?.settleSnow()
 		this.scheduleFlip()
 		this.loop.start()
 	}
 
-	/**
-	 * The hover burst, if it plays: only when live and idle. Resolves once
-	 * its pixels are all home.
-	 */
 	burst() {
 		return this.playIfIdle(() => burstMotion(this.medallion, this.layout))
 	}
 
-	/** A happy jump and spin; ignored unless live and idle. */
 	cheer() {
 		void this.playIfIdle(() =>
 			flipMotion(this.medallion, this.layout, 'happy'),
 		)
 	}
 
-	/**
-	 * Looks at where `target` says on the page, with a blink, and keeps
-	 * looking there, still, until given none.
-	 */
-	attendTo(target?: () => { x: number; y: number }) {
-		this.gaze.attend(target)
+	holdGazeOn(target?: () => { x: number; y: number }) {
+		this.gaze.fixOn(target)
 		this.blinking.blink()
 	}
 
-	/** Renders now: resizing a canvas clears it. */
+	// Resizing a canvas clears it, so callers redraw after a resize.
 	redraw() {
 		this.studio.follow(this.medallion)
 		this.view.render(this.scene, this.medallion, this.layout.viewport())
@@ -130,26 +104,24 @@ export class EmblemScene {
 		this.loop.dispose()
 		window.removeEventListener('pointermove', this.followPointer)
 		this.medallion.dispose()
-		this.dressing?.dispose()
+		this.seasonDecor?.dispose()
 		this.studio.dispose()
 		this.view.dispose()
 	}
 
-	// Wakes and moves it while live, plays its motion or rests it in the
-	// slot, steps what it's dressed in, and draws it.
-	private frame(now: number, seconds: number) {
-		if (this.live) this.liveFrame(now, seconds)
-		if (!this.motions.step(now)) this.medallion.restAt(this.layout.slot())
-		this.dressing?.step(seconds)
+	private renderFrame(now: number, seconds: number) {
+		if (this.live) this.updateLive(now, seconds)
+		if (!this.motions.step(now)) this.medallion.placeAtRest(this.layout.slot())
+		this.seasonDecor?.step(seconds)
 		this.redraw()
 	}
 
-	private liveFrame(now: number, seconds: number) {
-		const waking = 1 - Math.exp(-WAKE_RATE * seconds)
+	private updateLive(now: number, seconds: number) {
+		const waking = 1 - Math.exp(-WAKE_RATE_PER_SECOND * seconds)
 		this.aliveness += (1 - this.aliveness) * waking
 		this.gaze.step(seconds, this.centerOnScreen(), this.aliveness)
 		this.blinking.step(seconds)
-		const idle = !this.motions.playing && !this.gaze.attending
+		const idle = !this.motions.playing && !this.gaze.isFixed
 		if (!idle || now < this.nextFlipAt) return
 		const flip = flipMotion(this.medallion, this.layout, 'idle')
 		void this.play(flip).then(() => this.scheduleFlip())
@@ -160,8 +132,6 @@ export class EmblemScene {
 		return { x: x - window.scrollX, y: -y - window.scrollY }
 	}
 
-	// Draws the motion's first frame at once, so whatever the page shows
-	// in its place can hand over on the same frame.
 	private play(motion: Motion) {
 		const playing = this.motions.play(motion)
 		this.redraw()
@@ -170,7 +140,7 @@ export class EmblemScene {
 	}
 
 	private playIfIdle(motion: () => Motion) {
-		const busy = this.motions.playing || this.gaze.attending
+		const busy = this.motions.playing || this.gaze.isFixed
 		if (!this.live || busy) return undefined
 		return this.play(motion())
 	}

@@ -3,7 +3,6 @@
 import { Stroke } from '@/writing/figures/PaintingFigure/paint/Stroke'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The underdrawing: ribs and hatching. */
 export function Underdrawing() {
 	return (
 		<>
@@ -16,7 +15,7 @@ export function Underdrawing() {
 					x2={132}
 					y2={154 + index * 10}
 					strokeWidth={index % 3 === 0 ? 1.8 : 1.1}
-					delay={180 + index * 40} />
+					delayMs={180 + index * 40} />
 			))}
 			{[0, 1, 2, 3, 4, 5].map((index) => (
 				<Stroke as='line'
@@ -26,7 +25,7 @@ export function Underdrawing() {
 					x2={508 + index * 16}
 					y2={610}
 					strokeWidth="0.9"
-					delay={520 + index * 50} />
+					delayMs={520 + index * 50} />
 			))}
 		</g>
 		</>

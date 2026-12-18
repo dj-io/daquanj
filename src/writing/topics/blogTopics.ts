@@ -1,4 +1,3 @@
-/** The topics a post can be filed under, by slug. */
 export const BLOG_TOPICS = {
 	research: {
 		slug: 'research',
@@ -17,5 +16,4 @@ export const BLOG_TOPICS = {
 	},
 } as const
 
-/** A topic's slug. */
 export type BlogTopicSlug = keyof typeof BLOG_TOPICS

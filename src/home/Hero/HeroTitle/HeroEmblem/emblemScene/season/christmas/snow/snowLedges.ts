@@ -1,24 +1,14 @@
 import { COIN_GRID } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/coinGrid'
 
-/** Somewhere snow can settle: a pixel's or the rim's top, in pixels. */
 export type SnowLedge = {
 	x: number
-	/** The height of its top, snow resting on it. */
 	top: number
-	/** The depth across the face it spans, front to back. */
 	near: number
 	far: number
-	/** How many layers of snow it holds before more slides off. */
 	most: number
-	/** On a pixel, which a burst can scatter, or on the rim, which stays. */
 	on: 'pixel' | 'rim'
 }
 
-/**
- * A pixel standing on a face, upright in the medallion's pixels: where
- * it is, the depth its top spans, and whether it stays put at rest, so
- * snow can settle on it, or swings, so snow only can't fall through it.
- */
 export type SnowSolid = {
 	x: number
 	y: number
@@ -30,13 +20,6 @@ export type SnowSolid = {
 const columnOf = (x: number, center: number) => Math.round(x + center)
 const LAYERS = { pixel: 2, rim: 3 }
 
-/**
- * Where snow can settle on the medallion, upright in its own pixels: the
- * top of each steady solid with nothing on top of it, on either face,
- * and the rim's top edge over each of the art's columns. `byColumn`
- * lists them by the art's columns, `column` finds the one an x falls in;
- * `center` is where the art's grid puts the medallion's centre.
- */
 export function snowLedges(
 	solids: SnowSolid[],
 	radius: number,

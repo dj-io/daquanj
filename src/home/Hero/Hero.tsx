@@ -13,16 +13,9 @@ import type { ProjectPick } from '@/home/ProjectRow/ProjectPick'
 import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
 
 type HeroProps = {
-	/** The season the avatar dresses for, if any. */
 	season?: Season
 }
 
-/**
- * Whether the hero's intro has started settling, and how to start it: the
- * avatar starts it as it moves into place. With reduced motion it settles
- * at once and marks the whole intro complete; back on the page after the
- * intro, it's already settled.
- */
 function useIntroSequence() {
 	const reduceMotion = usePrefersReducedMotion()
 	const { isIntroComplete, completeIntro } = useIntro()
@@ -36,9 +29,6 @@ function useIntroSequence() {
 	return { settled: settling || reduceMotion || isIntroComplete, settle }
 }
 
-// Back to your heading, from the medallion, which isn't a link: it takes
-// the `#` off the URL, adding a history entry as a link to `#` would, and
-// says so, as the browser does when it follows one.
 function showHeading() {
 	if (!window.location.hash) return
 	const { pathname, search } = window.location
@@ -46,17 +36,11 @@ function showHeading() {
 	window.dispatchEvent(new HashChangeEvent('hashchange'))
 }
 
-/**
- * The home page's hero: avatar, heading, then the projects. What it shows
- * is the URL's `#`: a project picked turns the heading to your part in it
- * and the avatar to look at it; `#contact` turns it to your email. The
- * avatar dresses for `season`, if there is one.
- */
 export function Hero({ season }: HeroProps) {
 	const { isIntroComplete } = useIntro()
 	const { settled, settle } = useIntroSequence()
 	const [picked, setPicked] = useState<ProjectPick>()
-	const talking = useHeroHash() === HERO_EMAIL_COPY.slug
+	const showingEmail = useHeroHash() === HERO_EMAIL_COPY.slug
 
 	return (
 		<Stage clip={isIntroComplete}>
@@ -66,7 +50,7 @@ export function Hero({ season }: HeroProps) {
 					season={season}
 					onSettling={settle}
 					picked={picked}
-					talking={talking}
+					showingEmail={showingEmail}
 					onUnpick={showHeading}
 				/>
 				<ProjectRow introComplete={settled} onPick={setPicked} />

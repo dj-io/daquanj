@@ -2,7 +2,6 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
 
-/** A bulleted list in a post. */
 export function ProseBulletList({ className, ...props }: ComponentProps<'ul'>) {
 	return (
 		<Box

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Stack } from '@/ui/primitives/Stack'
 
-/** A dark pill of actions, floating at the bottom center of the screen. */
 export function FloatingBar({ label, children }: { label: string; children: ReactNode }) {
 	return (
 		<Stack

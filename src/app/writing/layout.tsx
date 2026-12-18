@@ -9,7 +9,6 @@ const TITLE = "Writing · Da'Quan Johnson"
 const DESCRIPTION =
 	'Field notes from applied AI, shipping software, and the work of thinking clearly.'
 
-/** The writing section's title, social card, canonical URL and feed. */
 export const metadata: Metadata = {
 	title: TITLE,
 	description: DESCRIPTION,
@@ -20,10 +19,6 @@ export const metadata: Metadata = {
 	},
 }
 
-/**
- * Every writing page, with the site's footer below. The mark at the top of
- * the content is what the header watches to know when to slide away.
- */
 export default function Layout({ children }: { children: ReactNode }) {
 	return (
 		<FullHeightColumn>

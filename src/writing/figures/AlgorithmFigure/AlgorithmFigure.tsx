@@ -11,7 +11,6 @@ import {
 	type AlgorithmLine,
 } from '@/writing/figures/AlgorithmFigure/AlgorithmStep'
 
-/** Numbered pseudocode, with its inputs above and a note below. */
 export function AlgorithmFigure({ spec }: { spec: Record<string, unknown> }) {
 	const title = asString(spec.title)
 	const note = asString(spec.note)

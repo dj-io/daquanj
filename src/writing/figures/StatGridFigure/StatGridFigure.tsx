@@ -5,7 +5,6 @@ import { StatGridCell } from '@/ui/StatGrid/StatGridCell'
 import { asNumber } from '@/writing/figures/spec/asNumber'
 import { asString } from '@/writing/figures/spec/asString'
 
-/** One number in a stat grid. */
 type Stat = {
 	label?: string
 	value?: string
@@ -13,7 +12,6 @@ type Stat = {
 	trend?: string
 }
 
-/** A row (or two) of headline numbers. */
 export function StatGridFigure({ spec }: { spec: Record<string, unknown> }) {
 	const title = asString(spec.title)
 	const columns = asNumber(spec.columns) ?? 4

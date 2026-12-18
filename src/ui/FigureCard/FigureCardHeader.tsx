@@ -2,9 +2,7 @@ import { cn } from '@/ui/cn'
 import { CardHeader, CardTitle } from '@/ui/shadcn/card'
 
 const variantStyles = {
-	/** Ruled off from the content below. */
 	ruled: { header: 'border-b', title: '' },
-	/** No rule, a lighter title. */
 	plain: { header: '', title: 'font-normal' },
 }
 const sizeStyles = { sm: 'text-sm', base: 'text-base' }
@@ -15,7 +13,6 @@ type FigureCardHeaderProps = {
 	size?: keyof typeof sizeStyles
 }
 
-/** A figure card's title bar. */
 export function FigureCardHeader({
 	title,
 	variant = 'ruled',

@@ -22,7 +22,6 @@ function matchesQuery(post: BlogPostMeta, needle: string) {
 		.includes(needle)
 }
 
-/** The archive's search and topic filter, and the posts that pass both. */
 function useArchiveFilter(posts: BlogPostMeta[], topic?: BlogTopicSlug) {
 	const [query, setQuery] = useState('')
 	const [activeTopic, setActiveTopic] = useState<TopicFilter>(topic ?? 'all')
@@ -48,7 +47,6 @@ function useArchiveFilter(posts: BlogPostMeta[], topic?: BlogTopicSlug) {
 	}
 }
 
-/** Older posts, filterable by topic and searchable. */
 export function Archive({ posts, topic }: ArchiveProps) {
 	const filter = useArchiveFilter(posts, topic)
 	if (posts.length === 0 && !filter.filtering) return null
