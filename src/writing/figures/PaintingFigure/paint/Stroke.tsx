@@ -7,13 +7,12 @@ type StrokeShape = 'path' | 'line' | 'ellipse' | 'circle' | 'rect'
 
 type StrokeProps<T extends StrokeShape> = {
 	as?: T
-	// In ms after the entrance begins.
-	delay?: number
+	delayMs?: number
 } & SVGProps<SVGElementTagNameMap[T]>
 
 export function Stroke<T extends StrokeShape = 'path'>({
 	as,
-	delay,
+	delayMs,
 	...props
 }: StrokeProps<T>) {
 	const { draw, wait } = usePaintKit()
@@ -22,7 +21,7 @@ export function Stroke<T extends StrokeShape = 'path'>({
 		<Shape
 			className={draw}
 			pathLength={1}
-			style={delay === undefined ? undefined : wait(delay)}
+			style={delayMs === undefined ? undefined : wait(delayMs)}
 			{...(props as SVGProps<SVGPathElement>)}
 		/>
 	)

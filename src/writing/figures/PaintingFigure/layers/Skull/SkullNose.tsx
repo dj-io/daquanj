@@ -9,6 +9,6 @@ export function SkullNose() {
 			d="M 128 96 L 122 118 L 142 116"
 			stroke={INK.chalk}
 			strokeWidth="1.8"
-			delay={400} />
+			delayMs={400} />
 	)
 }

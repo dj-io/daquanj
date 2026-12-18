@@ -33,8 +33,6 @@ import { ProseTableCell } from '@/ui/prose/table/ProseTableCell'
 import { ProseTableHeader } from '@/ui/prose/table/ProseTableHeader'
 import { ProseTitle } from '@/ui/prose/headings/ProseTitle'
 
-// `figures` are looked up by `<BlogFigure id>`; `priorityFigureId` loads first
-// (the post's lead image).
 function createMdxComponents(
 	figures: BlogFigures,
 	priorityFigureId?: string,
@@ -76,7 +74,6 @@ function createMdxComponents(
 }
 
 export function ArticleBody({ post }: { post: BlogPost }) {
-	// Load the lead image first; failing that, the first figure.
 	const priorityFigureId =
 		post.figureIds.find((id) => post.figures[id]?.kind === 'image') ??
 		post.figureIds[0]

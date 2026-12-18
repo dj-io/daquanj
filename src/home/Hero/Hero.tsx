@@ -16,8 +16,6 @@ type HeroProps = {
 	season?: Season
 }
 
-// With reduced motion it settles at once and marks the whole intro complete;
-// back on the page after the intro, it's already settled.
 function useIntroSequence() {
 	const reduceMotion = usePrefersReducedMotion()
 	const { isIntroComplete, completeIntro } = useIntro()
@@ -31,8 +29,6 @@ function useIntroSequence() {
 	return { settled: settling || reduceMotion || isIntroComplete, settle }
 }
 
-// The medallion isn't a link, so this does what following a link to `#` would:
-// removes the hash with a history entry and dispatches `hashchange`.
 function showHeading() {
 	if (!window.location.hash) return
 	const { pathname, search } = window.location

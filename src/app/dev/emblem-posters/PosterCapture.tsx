@@ -9,7 +9,6 @@ import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season
 import { INTRO_STAGE } from '@/home/Hero/HeroTitle/HeroEmblem/introStage'
 import { pageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
 
-// `crop` is in the canvas's own pixels; `size` is what to save it at.
 export type PosterFrame = {
 	png: string
 	crop: { left: number; top: number; width: number; height: number }
@@ -22,13 +21,10 @@ declare global {
 	}
 }
 
-// Keyed like `EMBLEM_POSTERS`, so a season without a poster fails to compile.
 const DRESSES: Record<Season | 'everyday', Season | undefined> = {
 	everyday: undefined,
 	christmas: 'christmas',
 }
-// Matches how `ScenePoster` lays the poster out: 3.2 times the stage's width.
-const BLEED = 3.2
 
 // The browser clears the canvas once it's shown, so the frame is read back
 // immediately.
@@ -53,7 +49,7 @@ async function captureFrame(
 	scene.dispose()
 	const frame = pageBox(canvas)
 	const ratio = canvas.width / frame.width
-	const span = BLEED * stage.diameter
+	const span = INTRO_STAGE.posterBleed * stage.diameter
 	const side = Math.round(span * ratio)
 	return {
 		png,

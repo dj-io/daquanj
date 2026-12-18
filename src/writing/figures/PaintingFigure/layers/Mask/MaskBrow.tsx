@@ -10,6 +10,6 @@ export function MaskBrow() {
 			stroke={INK.cyan}
 			strokeWidth="1.4"
 			opacity="0.7"
-			delay={240} />
+			delayMs={240} />
 	)
 }

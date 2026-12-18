@@ -8,7 +8,6 @@ export function adaptArticleMarkdown(markdown: string) {
 	return adaptFigurePlaceholders(adaptCalloutPlaceholders(markdown))
 }
 
-// From `> **Title**` lines.
 function adaptCalloutPlaceholders(markdown: string) {
 	return markdown
 		.split('\n')
@@ -19,7 +18,6 @@ function adaptCalloutPlaceholders(markdown: string) {
 		.join('\n')
 }
 
-// An italic line right after a figure line becomes its caption.
 function adaptFigurePlaceholders(markdown: string) {
 	const lines = markdown.split('\n')
 	const output: string[] = []

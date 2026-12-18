@@ -8,9 +8,6 @@ const MASK =
 	'rgba(0,0,0,0.7) 48%, rgba(0,0,0,0.35) 72%, rgba(0,0,0,0.08) 90%, ' +
 	'rgba(0,0,0,0) 100%)'
 
-// `blur` frosts the page scrolling under the band's content; `veil` lays the
-// page's colour over it so it recedes. The veil doesn't blur: blurring what
-// sits in the band smears it into soft boxes.
 const LAYERS = {
 	blur: 'z-20 backdrop-blur-2xl',
 	veil: 'z-40 bg-background/55',
@@ -20,7 +17,6 @@ type BottomFadeProps = {
 	layer: keyof typeof LAYERS
 } & HTMLMotionProps<'div'>
 
-// Put the `blur` layer under the band's content and the `veil` over it.
 export function BottomFade({ layer, ...props }: BottomFadeProps) {
 	return (
 		<motion.div

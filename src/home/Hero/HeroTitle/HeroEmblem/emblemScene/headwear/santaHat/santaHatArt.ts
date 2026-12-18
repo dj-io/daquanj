@@ -85,7 +85,6 @@ export const SANTA_HAT_ART = {
 			],
 		},
 	] as HatLayer[],
-	// The last point is the pom-pom's centre.
 	flopSpine: [
 		{ column: 10.6, row: 2.2, width: 2 },
 		{ column: 12.6, row: 2.4, width: 2 },

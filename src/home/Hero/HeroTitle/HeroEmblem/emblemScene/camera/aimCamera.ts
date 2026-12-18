@@ -6,10 +6,6 @@ import type { PageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
 const NEAR = 1
 const FAR_IN_EYE_DISTANCES = 4
 
-// Places the eye in front of (`x`, `y`) at the viewport's eye distance and
-// skews the frustum to look through `frame`, where the canvas lies, so the page
-// plane (z = 0) maps 1:1 onto CSS pixels: the art is seen head-on wherever it
-// sits, and the canvas can move or resize without anything moving on screen.
 export function aimCamera(
 	camera: PerspectiveCamera,
 	frame: PageBox,

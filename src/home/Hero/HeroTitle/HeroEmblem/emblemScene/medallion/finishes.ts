@@ -8,8 +8,6 @@ type Finish = MeshPhysicalMaterialParameters
 export const FINISHES: Record<MedallionFinish, Finish> = {
 	lacquer: { roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.08 },
 	enamel: { roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.04 },
-	// Metal shows only what it reflects, so gold takes more of the environment
-	// than the rest.
 	gold: { metalness: 1, roughness: 0.28, envMapIntensity: 3 },
 	felt: {
 		roughness: 0.95,
@@ -30,8 +28,6 @@ export const FINISHES: Record<MedallionFinish, Finish> = {
 		sheenRoughness: 0.8,
 		sheenColor: '#7a6660',
 	},
-	// Sheen (three's Charlie model) gives velvet its glow along edges that turn
-	// away from the eye.
 	velvet: {
 		roughness: 0.9,
 		sheen: 1,
@@ -47,8 +43,6 @@ export const FINISHES: Record<MedallionFinish, Finish> = {
 		envMapIntensity: 0.9,
 	},
 	glass: { roughness: 0.02, clearcoat: 1, clearcoatRoughness: 0, ior: 1.6 },
-	// Satin with a fine grain, so the face stays grey at any angle instead of
-	// mirroring the room.
 	face: {
 		metalness: 0.1,
 		roughness: 0.72,

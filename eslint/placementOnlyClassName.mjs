@@ -1,10 +1,5 @@
-// Outside ui/, `className` may only place an element in its parent (margin,
-// gap, size, flex or grid placement, position, visibility). Anything that
-// styles it belongs to a named ui/ element and its variants.
-
 const BREAKPOINTS = new Set(['sm', 'md', 'lg', 'xl', '2xl'])
 
-// Inside an <svg>, elements are artwork: their classes draw.
 const ARTWORK = new Set([
 	'g', 'path', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'rect',
 	'text', 'tspan', 'textPath', 'defs', 'filter', 'mask', 'clipPath', 'use',
@@ -30,7 +25,6 @@ function isPlacement(token) {
 	return PLACEMENT.some((pattern) => pattern.test(utility))
 }
 
-// Literals, template parts, and the arguments of cn(...) and conditionals.
 function strings(node) {
 	if (!node) return []
 	switch (node.type) {
@@ -56,6 +50,11 @@ function strings(node) {
 export const placementOnlyClassName = {
 	meta: {
 		type: 'problem',
+		docs: {
+			description:
+				'Outside ui/, className only places an element in its parent; ' +
+				'styling belongs to a named ui/ element and its variants.',
+		},
 		schema: [],
 		messages: {
 			style:

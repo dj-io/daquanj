@@ -13,7 +13,6 @@ type ArticlePagerProps = {
 
 const COPIED_MS = 1600
 
-// Uses the system share sheet where there is one, otherwise copies the link.
 function useShareLink() {
 	const [copied, setCopied] = useState(false)
 

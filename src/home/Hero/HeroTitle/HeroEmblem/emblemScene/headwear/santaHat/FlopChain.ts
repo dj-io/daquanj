@@ -2,8 +2,6 @@ import { Vector2 } from 'three'
 
 export type ChainPoint = { x: number; y: number; mass: number }
 
-// `sagRadians`: how far gravity bends each joint when the chain beyond it is
-// held level; this sets each joint's stiffness.
 export type ChainBuild = {
 	points: ChainPoint[]
 	gravity: number
@@ -19,11 +17,7 @@ export type AccelerationField = (
 	out: Vector2,
 ) => Vector2
 
-// Fixed substeps per second, independent of frame rate and far above the
-// stiffest joint's natural frequency, so the integration stays stable.
-const STEPS_PER_SECOND = 240
-// The rim pushes points back inside like a spring-damper. Values are per unit
-// mass.
+const SUBSTEPS_PER_SECOND = 240
 const RIM = { stiffness: 8000, damping: 120 }
 
 const direction = new Vector2()
@@ -33,9 +27,7 @@ function perpendicular(angle: number, out: Vector2) {
 	return out.set(-Math.sin(angle), Math.cos(angle))
 }
 
-// Gaussian elimination without pivoting is safe here: a mass matrix is
-// symmetric positive definite.
-function solveSymmetric(
+function solveSymmetricPositiveDefinite(
 	matrix: Float64Array,
 	values: Float64Array,
 	size: number,
@@ -59,11 +51,6 @@ function solveSymmetric(
 	}
 }
 
-// Articulated-body simulation of the hat's flop in the coin's plane. The state
-// is each link's angle, advanced with Lagrange's equations (one mass-matrix
-// solve per step), so links never stretch or drift. Each joint's preset angle
-// is offset by the sag gravity causes there, so under gravity the chain hangs
-// exactly as drawn.
 export class FlopChain {
 	readonly points: Vector2[]
 	private readonly links: number
@@ -123,7 +110,7 @@ export class FlopChain {
 	}
 
 	step(seconds: number, field: AccelerationField) {
-		const steps = Math.max(1, Math.round(seconds * STEPS_PER_SECOND))
+		const steps = Math.max(1, Math.round(seconds * SUBSTEPS_PER_SECOND))
 		const step = seconds / steps
 		for (let index = 1; index <= steps; index++) {
 			this.positionPoints()
@@ -133,10 +120,6 @@ export class FlopChain {
 		this.positionPoints()
 	}
 
-	// Stiffness is chosen so gravity bends the joint by `sag` with everything
-	// past it held level. Damping is `dampingRatio` times critical for the
-	// inertia it carries. The preset angle is offset by gravity's torque so the
-	// chain rests as drawn.
 	private tuneJoint(
 		points: ChainPoint[],
 		joint: number,
@@ -178,8 +161,6 @@ export class FlopChain {
 		}
 	}
 
-	// Drag is taken relative to the coin, so the flop settles when the coin is
-	// still.
 	private computeForces(field: AccelerationField) {
 		const { points, velocities, forces } = this
 		for (let index = 1; index <= this.links; index++) {
@@ -199,9 +180,6 @@ export class FlopChain {
 		}
 	}
 
-	// Semi-implicit step of Lagrange's equations for the link angles. Joint
-	// springs and dampers are evaluated at the end of the step, so stiff joints
-	// can't overshoot: (M + hC + h²K) ω' = Mω + hQ.
 	private integrate(step: number) {
 		const { links, lengths, angles, angularVelocities, massBeyond } = this
 		const { matrix, values } = this
@@ -229,15 +207,13 @@ export class FlopChain {
 			}
 		}
 		this.addJointResistance(step)
-		solveSymmetric(matrix, values, links)
+		solveSymmetricPositiveDefinite(matrix, values, links)
 		for (let link = 0; link < links; link++) {
 			angularVelocities[link] = values[link]
 			angles[link] += angularVelocities[link] * step
 		}
 	}
 
-	// A joint resists its own link one way and the previous link the other, so it
-	// couples both in the matrix.
 	private addJointResistance(step: number) {
 		const { links, matrix } = this
 		for (let joint = 0; joint < links; joint++) {

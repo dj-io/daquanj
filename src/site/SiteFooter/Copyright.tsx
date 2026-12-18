@@ -2,7 +2,6 @@ import { Text } from '@/ui/primitives/Text'
 
 const CAREER = {
 	startYear: 2021,
-	// Years away from the field, excluded from the count.
 	gapYears: 1,
 }
 

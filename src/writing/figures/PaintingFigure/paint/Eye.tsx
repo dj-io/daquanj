@@ -7,8 +7,13 @@ import { INK } from '@/writing/figures/PaintingFigure/ink'
 type EyeProps = {
 	cx: number
 	cy: number
-	// Painted on at `delay` ms; `fill` darkens its hollow.
-	socket: { rx: number; ry: number; width: number; delay: number; fill?: string }
+	socket: {
+		rx: number
+		ry: number
+		width: number
+		delayMs: number
+		fill?: string
+	}
 	iris: { rx: number; ry: number; fill: string }
 	pupil: { r: number; fill: string }
 }
@@ -25,7 +30,7 @@ export function Eye({ cx, cy, socket, iris, pupil }: EyeProps) {
 				stroke={INK.chalk}
 				strokeWidth={socket.width}
 				fill={socket.fill}
-				delay={socket.delay}
+				delayMs={socket.delayMs}
 			/>
 			<Animated
 				as='ellipse'

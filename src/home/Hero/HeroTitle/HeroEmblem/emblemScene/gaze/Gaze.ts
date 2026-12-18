@@ -3,9 +3,6 @@ import { randomBetween } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/rand
 
 type Point = { x: number; y: number }
 
-// The head turns at most this far, most of the way once the pointer is
-// `reachPx` away. The eyes reach their corners sooner and faster: eyes lead,
-// the head follows.
 const HEAD = {
 	yawRadians: 0.42,
 	pitchRadians: 0.3,
@@ -16,12 +13,8 @@ const HEAD = {
 const PUPILS = { reachPx: 220, rate: 16, risePixels: 0.18 }
 const IDLE_SECONDS = 4
 const GLANCE = { leastSeconds: 1.4, mostSeconds: 3.2, reachPx: 360 }
-// When fixed on a target, the head turns most of the way sooner: a look, not a
-// drift.
 const ATTENTION_REACH_PX = 240
 
-// Exponential smoothing: closes the gap at `rate` per second regardless of
-// frame rate.
 function smoothingShare(rate: number, seconds: number) {
 	return 1 - Math.exp(-rate * seconds)
 }
@@ -54,7 +47,6 @@ export class Gaze {
 		this.idleSeconds = 0
 	}
 
-	// `aliveness` scales the motion: 0 is the still art, 1 fully awake.
 	step(seconds: number, center: Point, aliveness: number) {
 		this.idleSeconds += seconds
 		this.nextGlanceIn -= seconds

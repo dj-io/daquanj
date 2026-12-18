@@ -19,21 +19,15 @@ export type HatFinish = 'velvet' | 'fur' | 'lacquer'
 
 type Shape = { turn: Matrix4; across: number; depth: number; whole: Matrix4 }
 
-// Per finish: how far each pixel overlaps its neighbours so the cloth reads as
-// one piece, random shade variation, and bump grain as [repeat, depth].
 const CASTS = {
 	velvet: { overlap: 1.04, shade: 0.045, grain: [2, 0.6] },
 	fur: { overlap: 1.3, shade: 0.03, grain: [3, 1.1] },
 	lacquer: { overlap: 1, shade: 0, grain: undefined },
 }
-// As few segments as still read as rounded: every pixel is drawn twice (front
-// and back face) and again for its shadow.
 const ROUNDING = {
 	velvet: { bevel: 0.22, segments: 3 },
 	lacquer: { bevel: 0.04, segments: 2 },
 }
-// Random turn, tip, size and height per fur tuft, so the trim reads as one
-// fluffy mass rather than a row of balls.
 const TUFT = { turn: 0.7, tip: 0.16, least: 0.94, most: 1.12, stand: 0.25 }
 
 const sized = new Matrix4()
@@ -78,16 +72,12 @@ function shapeOf(
 	return { turn, across, depth, whole }
 }
 
-// Blends a pixel's own shape toward a plain cube as it scatters, so it flies
-// like the avatar's pixels and grows back into the hat as it lands.
 function scatteredShape({ turn, across, depth }: Shape, out: number) {
 	const wide = across + (1 - across) * out
 	const deep = depth + (1 - depth) * out
 	return flying.copy(turn).multiply(sized.makeScale(wide, wide, deep))
 }
 
-// One instanced mesh per finish. Every pixel has two instances: front face and
-// back.
 export class HatCast {
 	readonly voxels: number[]
 	private readonly geometry: BufferGeometry

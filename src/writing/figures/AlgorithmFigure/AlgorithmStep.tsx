@@ -24,7 +24,6 @@ function withBold(text: string) {
 	)
 }
 
-// `**words**` are set in bold.
 export function AlgorithmStep({ line, fallbackNumber }: AlgorithmStepProps) {
 	return (
 		<CodeLine

@@ -12,7 +12,7 @@ export function Pyramid() {
 					d="M 610 690 L 762 698 L 684 548 Z"
 					stroke={INK.blue}
 					strokeWidth="2.6"
-					delay={700} />
+					delayMs={700} />
 			</Animated>
 		</>
 	)

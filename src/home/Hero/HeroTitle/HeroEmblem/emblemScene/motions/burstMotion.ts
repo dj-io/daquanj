@@ -18,7 +18,7 @@ const FLING = {
 	strayRadians: 0.35,
 }
 const DISC_SINK = { depth: 0.1, seconds: 1.3 }
-const SPIN = { start: 1, frequency: 9, damping: 0.5 }
+const SPIN = { start: 1, angularFrequency: 9, dampingRatio: 0.5 }
 const SECONDS = 2.5
 
 export function burstMotion(

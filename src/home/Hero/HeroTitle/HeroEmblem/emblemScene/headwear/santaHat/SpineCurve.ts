@@ -4,19 +4,14 @@ export type CurvePoint = {
 	x: number
 	y: number
 	angle: number
-	// Radians turned per pixel of length, anticlockwise positive.
 	bend: number
 }
 
-// Sample spacing in pixels: fine enough to place pixels to a tenth of a pixel.
 const SPACING = 0.1
-// Values per sample: x, y, angle, bend.
 const STRIDE = 4
 
 const heading = { angle: 0, bend: 0 }
 
-// Scans from the first link on every read: with about 8 links, carrying a
-// cursor between reads measured slower.
 function headingAt(angles: number[], middles: number[], along: number) {
 	heading.bend = 0
 	if (along <= middles[0]) {
@@ -45,9 +40,6 @@ function interpolateSample(
 	return here + (samples[from + STRIDE + offset] - here) * share
 }
 
-// A smooth curve through the chain's points, as a bent rod would lie: its
-// direction changes linearly between link midpoints, so curvature is
-// continuous, and its length equals the chain's.
 export class SpineCurve {
 	length = 0
 	private samples = new Float32Array(0)

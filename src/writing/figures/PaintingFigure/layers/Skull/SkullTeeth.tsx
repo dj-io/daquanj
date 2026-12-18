@@ -16,7 +16,7 @@ export function SkullTeeth() {
 					fill={INK.white}
 					stroke={INK.field}
 					strokeWidth="0.8"
-					delay={480 + index * 40} />
+					delayMs={480 + index * 40} />
 			))}
 		</>
 	)

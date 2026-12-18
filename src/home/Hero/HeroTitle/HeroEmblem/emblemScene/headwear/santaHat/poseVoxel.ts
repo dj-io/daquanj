@@ -4,8 +4,6 @@ import type {
 	SpineCurve,
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/headwear/santaHat/SpineCurve'
 
-// Position in the face's plane plus a row-major 2×2 rotation and stretch
-// matrix.
 export type VoxelPose = {
 	x: number
 	y: number
@@ -23,13 +21,10 @@ export type Rigging = {
 	restPomPom: PomPomPose
 }
 
-// Cloth stretches on the outside of a bend and bunches on the inside, within
-// these limits.
 const STRETCH = { least: 0.6, most: 1.8 }
 
 const now: CurvePoint = { x: 0, y: 0, angle: 0, bend: 0 }
 
-// Runs for every pixel every frame, so it allocates nothing.
 export function poseVoxel(voxel: HatVoxel, rigging: Rigging, out: VoxelPose) {
 	if (voxel.rig === 'head') return poseOnHead(voxel, out)
 	if (voxel.rig === 'pomPom') return poseOnPomPom(voxel, rigging, out)
@@ -79,8 +74,6 @@ function poseOnPomPom(
 	)
 }
 
-// Rotates from the spine's rest direction to its current one, stretching along
-// it by how much the cloth lengthened at this offset.
 function poseOnFlop(voxel: HatVoxel, { spine }: Rigging, out: VoxelPose) {
 	const { along, ahead, aside, restCos, restSin, restBend } = voxel
 	spine.pointAt(along, now)

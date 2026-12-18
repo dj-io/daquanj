@@ -16,22 +16,17 @@ export type Studio = {
 	dispose: () => void
 }
 
-// Blurred enough that gold and lacquer reflect a room, not a mirror; dim enough
-// that, with the key light, the art shows its own colours.
 const ROOM = { blur: 0.04, intensity: 0.5 }
-// Warm, from above front-left; the only light that casts shadows.
 const KEY = {
 	color: '#fff4e6',
 	intensity: 1.1,
 	direction: new Vector3(-0.5, 0.75, 0.8),
 }
-// From behind right, so edges glow as the medal turns.
 const RIM = {
 	color: '#ffd6a0',
 	intensity: 3,
 	direction: new Vector3(0.8, 0.5, -0.9),
 }
-// Everything here scales with the medallion's radius on screen.
 const IN_RADII = {
 	lightDistance: 8,
 	hoverAbovePage: 0.2,
@@ -42,14 +37,8 @@ const IN_RADII = {
 	shadowNormalBias: 0.004,
 }
 const SHADOW = { opacity: 0.14, mapSize: 2048, softness: 10, bias: -0.0004 }
-// Shadows on the page fade out around the medallion, in its radii: full over
-// it, gone just inside the light's shadow frame, so a far shadow dissolves
-// rather than ending at a line.
 const SHADOW_FADE = { from: 1.4, to: 2.3 }
 
-// Product-shot lighting: a softbox room for reflections, a key light for soft
-// shadows, a rim light, and the page as an invisible floor that only darkens
-// under shadows.
 export function lightStudio(renderer: WebGLRenderer, scene: Scene): Studio {
 	const pmrem = new PMREMGenerator(renderer)
 	const room = pmrem.fromScene(new RoomEnvironment(), ROOM.blur).texture
@@ -100,9 +89,6 @@ export function lightStudio(renderer: WebGLRenderer, scene: Scene): Studio {
 	}
 }
 
-// three's shadow material with the fade worked into its alpha. The plane is a
-// unit square scaled to `pageSize` radii, so its own coordinates measure
-// distance from the centre.
 function shadowCatcher() {
 	const material = new ShadowMaterial({
 		opacity: SHADOW.opacity,

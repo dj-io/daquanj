@@ -10,6 +10,6 @@ export function MaskChin() {
 			stroke={INK.ochre}
 			strokeWidth="7"
 			opacity="0.8"
-			delay={640} />
+			delayMs={640} />
 	)
 }

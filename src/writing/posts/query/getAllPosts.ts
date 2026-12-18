@@ -9,7 +9,6 @@ import path from 'node:path'
 import { BLOG_DIRECTORY } from '@/writing/posts/read/blogDirectory'
 import { POST_SLUG_PATTERN } from '@/writing/posts/read/postSlugPattern'
 
-// Newest first, cached per request.
 export const getAllPosts = cache((): BlogPost[] =>
 	listPostSlugs().map(readArticleFile).filter(isPublished).sort(newestFirst),
 )
@@ -18,7 +17,6 @@ function newestFirst(a: BlogPostMeta, b: BlogPostMeta) {
 	return parsePostDate(b.date).getTime() - parsePostDate(a.date).getTime()
 }
 
-// Folders with a valid slug and an article.json.
 function listPostSlugs() {
 	if (!fs.existsSync(BLOG_DIRECTORY)) return []
 	return fs

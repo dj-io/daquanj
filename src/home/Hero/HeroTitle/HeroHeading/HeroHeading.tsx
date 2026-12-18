@@ -19,8 +19,6 @@ type HeroHeadingProps = {
 const SELF = 'self'
 const EMAIL = 'email'
 
-// Yours first: it sets the heading's size, and longer statements run past it
-// above and below without moving anything.
 const STATEMENTS = [
 	{
 		key: SELF,
@@ -43,8 +41,8 @@ export function HeroHeading({
 	return (
 		<RiseIn
 			shown={visible}
-			duration={INTRO_FADE.duration}
-			delay={0.15}
+			durationSeconds={INTRO_FADE.durationSeconds}
+			delaySeconds={0.15}
 			className='w-full'
 		>
 			<SerifDisplay>

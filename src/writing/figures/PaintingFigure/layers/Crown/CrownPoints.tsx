@@ -18,7 +18,7 @@ export function CrownPoints() {
 				d="M 496 168 L 544 48 L 578 172"
 				stroke={INK.cyanHot}
 				strokeWidth="6.2"
-				delay={320} />
+				delayMs={320} />
 		</>
 	)
 }

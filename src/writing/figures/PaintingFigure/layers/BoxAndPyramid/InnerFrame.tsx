@@ -13,6 +13,6 @@ export function InnerFrame() {
 			stroke={INK.yellow}
 			strokeWidth="2"
 			transform="rotate(-7 642 177)"
-			delay={480} />
+			delayMs={480} />
 	)
 }

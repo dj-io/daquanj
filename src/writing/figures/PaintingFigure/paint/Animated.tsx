@@ -5,7 +5,6 @@ import { usePaintKit } from '@/writing/figures/PaintingFigure/paint/usePaintKit'
 
 type AnimatedShape = 'g' | 'path' | 'circle' | 'ellipse'
 
-// The looping effects in globals.css, as `paint-<effect>` classes.
 type PaintEffect = 'float' | 'drift' | 'pulse' | 'flicker' | 'glow' | 'drip' | 'jitter'
 
 type AnimatedProps<T extends AnimatedShape> = {
@@ -13,7 +12,6 @@ type AnimatedProps<T extends AnimatedShape> = {
 	effect: PaintEffect
 } & SVGProps<SVGElementTagNameMap[T]>
 
-// Loops only once painted, and not when motion is off.
 export function Animated<T extends AnimatedShape = 'g'>({
 	as,
 	effect,

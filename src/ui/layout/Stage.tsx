@@ -3,14 +3,10 @@ import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
 
 type StageProps = {
-	// Clips horizontal overflow so phones never scroll sideways; turn it off
-	// while something animates past the edges. Vertical overflow is never
-	// clipped, so the hero's avatar can play above.
 	clip: boolean
 	children: ReactNode
 }
 
-// Padded equally above and below, so its content sits at the screen's centre.
 export function Stage({ clip, children }: StageProps) {
 	return (
 		<Box

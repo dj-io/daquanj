@@ -25,11 +25,8 @@ export type EmblemBuild = {
 }
 
 const SECONDS_BETWEEN_IDLE_FLIPS = { least: 7, most: 13 }
-// The share per second by which it wakes from the still art once live.
-const WAKE_RATE = 2.5
+const WAKE_RATE_PER_SECOND = 2.5
 
-// Renders only while the canvas is on screen, and only after `playIntro` or
-// `goLive` has started it.
 export class EmblemScene {
 	private readonly view: PageRenderer
 	private readonly scene: Scene
@@ -43,7 +40,6 @@ export class EmblemScene {
 	private readonly motions = new MotionPlayer()
 	private readonly pointerGust = new PointerGust()
 	private live = false
-	// 0 is the still art, 1 fully animated.
 	private aliveness = 0
 	private nextFlipAt = 0
 	private readonly followPointer = (event: PointerEvent) => {
@@ -70,7 +66,6 @@ export class EmblemScene {
 		})
 	}
 
-	// `onShrinking` fires as the medallion starts shrinking into its slot.
 	playIntro(onShrinking: () => void) {
 		this.seasonDecor?.startSnow()
 		const motion = introMotion(this.medallion, this.layout, onShrinking)
@@ -84,19 +79,16 @@ export class EmblemScene {
 		this.loop.start()
 	}
 
-	// Only plays when live and idle; resolves once every pixel is home.
 	burst() {
 		return this.playIfIdle(() => burstMotion(this.medallion, this.layout))
 	}
 
-	// Ignored unless live and idle.
 	cheer() {
 		void this.playIfIdle(() =>
 			flipMotion(this.medallion, this.layout, 'happy'),
 		)
 	}
 
-	// Blinks, then keeps looking at `target` until called without one.
 	holdGazeOn(target?: () => { x: number; y: number }) {
 		this.gaze.fixOn(target)
 		this.blinking.blink()
@@ -125,7 +117,7 @@ export class EmblemScene {
 	}
 
 	private updateLive(now: number, seconds: number) {
-		const waking = 1 - Math.exp(-WAKE_RATE * seconds)
+		const waking = 1 - Math.exp(-WAKE_RATE_PER_SECOND * seconds)
 		this.aliveness += (1 - this.aliveness) * waking
 		this.gaze.step(seconds, this.centerOnScreen(), this.aliveness)
 		this.blinking.step(seconds)
@@ -140,8 +132,6 @@ export class EmblemScene {
 		return { x: x - window.scrollX, y: -y - window.scrollY }
 	}
 
-	// Draws the first frame immediately, so the page can hand over to the scene
-	// on the same frame.
 	private play(motion: Motion) {
 		const playing = this.motions.play(motion)
 		this.redraw()

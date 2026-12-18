@@ -23,9 +23,6 @@ import { pageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
 import { EMBLEM_POSTERS } from '@/home/Hero/HeroTitle/HeroEmblem/emblemPosters'
 import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
 
-// `poster`: the prerendered first frame while three.js loads. `intro`: playing
-// it. `flat`: the JPG, when the scene is late or can't run. `live`: the 3D
-// avatar.
 type Phase = 'poster' | 'intro' | 'flat' | 'live'
 
 type HeroEmblemProps = {
@@ -56,7 +53,6 @@ function centerOf(element: HTMLElement) {
 	return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
 }
 
-// The loaders are read when called, so new ones don't rebuild the scene.
 function useEmblemScene(
 	canvas: HTMLCanvasElement | null,
 	introStage: RefObject<HTMLElement | null>,
@@ -97,8 +93,6 @@ function useEmblemScene(
 	}, [canvas, introStage, slot, season])
 }
 
-// The intro starts only once the scene is built and the poster has painted, so
-// the scene takes over on the very frame the page drew.
 function useEmblem(
 	{ reduceMotion, season, onSettling, onSettled }: HeroEmblemProps,
 	canvas: HTMLCanvasElement | null,
@@ -168,8 +162,6 @@ function useEmblem(
 		return letsTalkInterest.subscribe(() => scene.cheer())
 	}, [scene])
 
-	// A burst flings pixels beyond the canvas around the slot, so while they fly
-	// the canvas covers the whole window, as during the intro.
 	const [flying, setFlying] = useState(false)
 	const burst = useCallback(() => {
 		const landing = latest.current.scene?.burst()
@@ -221,6 +213,7 @@ export function HeroEmblem(props: HeroEmblemProps) {
 				<ViewportFrame className='z-[60]'>
 					<Box ref={introStage} className={INTRO_STAGE.className}>
 						<ScenePoster
+							bleed={INTRO_STAGE.posterBleed}
 							src={EMBLEM_POSTERS[season ?? 'everyday']}
 							onShown={onPosterShown}
 						/>

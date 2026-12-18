@@ -13,7 +13,7 @@ export function CrownJewel() {
 				r="28"
 				stroke={INK.cyan}
 				strokeWidth="2.4"
-				delay={460} />
+				delayMs={460} />
 			<Animated as='circle' effect='pulse'
 				cx="448"
 				cy="214"

@@ -8,8 +8,6 @@ import { HERO_EMAIL_COPY } from '@/home/Hero/HeroTitle/HeroHeading/HeroEmail/her
 import { LETS_TALK_COPY } from '@/site/Header/LetsTalk/letsTalkCopy'
 import { letsTalkInterest } from '@/site/Header/LetsTalk/letsTalkInterest'
 
-// On the home page it toggles `#contact` in place; elsewhere it links to the
-// home page at `#contact`.
 function hrefFor(onHome: boolean, open: boolean, slug: string) {
 	if (!onHome) return `/#${slug}`
 	return open ? '#' : `#${slug}`

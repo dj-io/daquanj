@@ -4,8 +4,6 @@ import type { NavLink } from '@/ui/IconLink/NavLink'
 export type Project = NavLink & {
 	info: {
 		brand: BrandColors
-		// `ink` shows in the brand's colour between `before` and `after`, linking
-		// to `href` or else the project's site.
 		statement: {
 			title: string
 			before: string

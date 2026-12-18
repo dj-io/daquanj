@@ -11,21 +11,17 @@ import { LetsTalk } from '@/site/Header/LetsTalk/LetsTalk'
 import { Theme } from '@/site/Header/Theme/Theme'
 import { useEffect, useState } from 'react'
 
-// Writing pages mark where their content starts; the header slides away once
-// that mark scrolls out of view.
 const CONTENT_START_ID = 'blog-content-start'
 const WAITING = { opacity: 0, y: 0 }
 const SHOWN = { opacity: 1, y: 0 }
 const SLID_AWAY = { opacity: 0, y: '-120%' }
 const SLIDE_SECONDS = 0.3
 
-// Only watches while `enabled`, and starts fresh on each page.
 function useScrolledPastSentinel(
 	sentinelId: string,
 	enabled: boolean,
 	pathname: string,
 ) {
-	// Keyed by page, so a new page starts unscrolled.
 	const [scrolledPastOn, setScrolledPastOn] = useState<string>()
 
 	useEffect(() => {
@@ -60,7 +56,7 @@ export function Header() {
 			initial={reduceMotion ? false : WAITING}
 			animate={hidden ? SLID_AWAY : shown ? SHOWN : WAITING}
 			transition={{
-				duration: hidden ? SLIDE_SECONDS : INTRO_FADE.duration,
+				duration: hidden ? SLIDE_SECONDS : INTRO_FADE.durationSeconds,
 				ease: 'easeOut',
 			}}
 			inert={!shown}

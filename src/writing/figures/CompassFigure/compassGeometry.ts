@@ -2,7 +2,6 @@ const DEGREES_PER_RADIAN = 180 / Math.PI
 const LEG = 44
 const REST_OPENING = 30 / DEGREES_PER_RADIAN
 
-// SVG units and radians.
 export const COMPASS_GEOMETRY = {
 	degreesPerRadian: DEGREES_PER_RADIAN,
 	leg: LEG,

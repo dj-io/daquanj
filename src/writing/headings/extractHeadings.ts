@@ -2,7 +2,6 @@ import type { BlogHeading } from '@/writing/headings/BlogHeading'
 import { slugifyHeading } from '@/writing/headings/slugifyHeading'
 import { matchFigureLine } from '@/writing/figures/placeholders/matchFigureLine'
 
-// Posts with no `##` headings list their pull quotes instead.
 export function extractHeadings(content: string): BlogHeading[] {
 	const headings = extractMarkdownHeadings(content)
 	if (headings.some((heading) => heading.level === 2)) return headings
@@ -39,7 +38,6 @@ function stripEmphasis(text: string) {
 	return text.replace(/[*_`]/g, '').trim()
 }
 
-// A quote's first sentence, cut to fit the table of contents.
 function headingLabel(text: string) {
 	const dot = text.indexOf('. ')
 	const sentence = (dot === -1 ? text : text.slice(0, dot + 1)).trim()

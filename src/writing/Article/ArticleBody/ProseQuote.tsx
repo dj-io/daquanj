@@ -12,8 +12,6 @@ function textOf(node: ReactNode): string {
 	return ''
 }
 
-// Carries an anchor id, since posts without `##` headings list their quotes in
-// the table of contents.
 export function ProseQuote({ children, ...props }: ComponentProps<'blockquote'>) {
 	const text = textOf(children).replace(/\s+/g, ' ').trim()
 

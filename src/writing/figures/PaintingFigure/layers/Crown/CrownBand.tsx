@@ -9,6 +9,6 @@ export function CrownBand() {
 			d="M 318 174 C 380 186, 470 182, 580 170"
 			stroke={INK.yellow}
 			strokeWidth="3.4"
-			delay={380} />
+			delayMs={380} />
 	)
 }

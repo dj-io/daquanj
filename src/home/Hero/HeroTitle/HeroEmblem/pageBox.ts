@@ -1,4 +1,3 @@
-// CSS pixels from the document's top-left.
 export type PageBox = {
 	left: number
 	top: number
@@ -6,8 +5,6 @@ export type PageBox = {
 	height: number
 }
 
-// Screen position plus scroll: the scene is laid out in page coordinates, so it
-// holds still however its canvas moves or resizes.
 export function pageBox(element: Element): PageBox {
 	const { left, top, width, height } = element.getBoundingClientRect()
 	return {

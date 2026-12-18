@@ -2,7 +2,6 @@ import { matchFigureLine } from '@/writing/figures/placeholders/matchFigureLine'
 
 const WORDS_PER_MINUTE = 220
 
-// Figure lines are left out.
 export function readingStats(content: string) {
 	const wordCount = content
 		.split('\n')

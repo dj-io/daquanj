@@ -61,7 +61,6 @@ type TextProps<E extends ElementType> = {
 	nowrap?: boolean
 } & Omit<ComponentProps<E>, 'as'>
 
-// Renders a `span` unless told otherwise.
 export function Text<E extends ElementType = 'span'>({
 	as,
 	size,
@@ -97,7 +96,7 @@ export function Text<E extends ElementType = 'span'>({
 				tabular && 'tabular-nums',
 				nowrap && 'whitespace-nowrap',
 				className,
-				// Last: a font size in className would otherwise reset it.
+				// tailwind-merge drops a leading class that comes before a font size.
 				leading && leadingStyles[leading],
 			)}
 			{...props}

@@ -1,7 +1,5 @@
 import type { Vector3 } from 'three'
 
-// `out` runs from 0 (at rest) to 1 (fully scattered). Offsets are in art
-// pixels, angles in radians.
 export type PixelScatter = {
 	out: number
 	flung: Vector3
@@ -9,7 +7,6 @@ export type PixelScatter = {
 	swirled: number
 }
 
-// Values per pixel: flung x, y, z, tumbled x, y, z, swirl, and out.
 const STRIDE = 8
 
 export class ScatteredPixels {

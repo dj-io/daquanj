@@ -35,8 +35,11 @@ alwaysApply: true
 <rule>Name functions and fields literally, for what they do or hold (`separateMovingFromStill`, `computeJointTorques`, `angularVelocities`), never as a figure of speech (`settleWhereTheyMeet`, `feelSpin`, `spins`). A reader should know what a call does without opening it.</rule>
 </naming>
 <comments>
-<rule>Names and structure say what code does, so a comment only says why: a constraint, a workaround, where a number comes from, or a choice a reader would otherwise undo. No JSDoc, no section labels, no comment that restates the code below it.</rule>
-<rule>Write comments plainly, as `//` lines. No metaphor or flourish: a reader should get the reason in one read.</rule>
+<rule>Code documents itself. Names, types and structure say what code does and why, so our own code gets no comments: no JSDoc, no section labels, no narration, no units or ranges, no rationale for our own choices. A surprise in our own code is a refactor, not a comment: rename, extract, type or restructure until it's obvious (`duration` → `durationSeconds`, `solveSymmetric` → `solveSymmetricPositiveDefinite`). Reasoning that no name can carry goes in the commit message or PR, not the code.</rule>
+<rule>A comment is not a fix. Code that needs a comment to explain a workaround gets implemented properly instead: shape the API so the wrong call can't be made (`resize` redraws itself rather than telling callers to), use the library's supported path, or name the step so the name says why (`scriptSafeJson`).</rule>
+<rule>The only comments allowed: behaviour forced by something we can't reshape (a browser, platform, library, vendor or protocol), a link to the issue, spec or RFC behind a constraint code can't express (an upstream bug we patch links its issue, so the patch goes once it's fixed), `// prettier-ignore`, a lint suppression for a style-only rule, and license headers. When unsure whether a comment qualifies, delete it.</rule>
+<rule>A constraint a comment would guard ("don't remove", "keep in sync with X") is encoded instead: a type, a runtime check, a test or a lint rule, so breaking it fails loudly.</rule>
+<rule>Write the comments that stay plainly, as `//` lines. No metaphor or flourish: a reader should get the reason in one read.</rule>
 </comments>
 </styling>
 

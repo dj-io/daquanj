@@ -6,11 +6,8 @@ import {
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/artCells'
 import { StruckPixels } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/StruckPixels'
 
-// How far (art pixels) a pupil stands in front of the eye white behind it.
 const PUPIL_RISE = 0.14
 
-// Front pupils get an eye white behind them, so they have something to slide
-// across.
 function headCells(): ArtCell[] {
 	const { palette } = BARE_HEAD_PIXELS
 	return artCells(BARE_HEAD_PIXELS).flatMap((cell) => {
@@ -30,7 +27,6 @@ function eyeCells(cells: ArtCell[], part: 'pupil' | 'white') {
 
 export class Avatar extends StruckPixels {
 	private readonly pupils: number[]
-	// Each pupil's leftmost x, then y.
 	private readonly pupilHomes: Float32Array
 	private readonly blinking: number[]
 	private readonly lidColor = new Color(BARE_HEAD_PIXELS.palette.s.color)
@@ -52,7 +48,6 @@ export class Avatar extends StruckPixels {
 		})
 	}
 
-	// Shut eyes take the skin colour above them: a pixel-art blink.
 	setEyesShut(shut: boolean) {
 		const { meshes, meshOf, slotOf, restingColors } = this
 		for (const voxel of this.blinking) {

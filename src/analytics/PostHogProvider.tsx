@@ -13,14 +13,12 @@ function initPostHog() {
 		api_host:
 			process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
 		person_profiles: 'always',
-		// Page views are captured manually by PostHogPageView.
 		capture_pageview: false,
 		capture_pageleave: true,
 		disable_session_recording: true,
 	})
 }
 
-// Starts PostHog only outside local development.
 export function PostHogProvider({ children }: { children: ReactNode }) {
 	useEffect(initPostHog, [])
 

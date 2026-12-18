@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { cn } from '@/ui/cn'
 import { Text } from '@/ui/primitives/Text'
 
-// A `\n` in it breaks the line.
 export function SerifDisplay({ children }: { children: ReactNode }) {
 	return (
 		<Text

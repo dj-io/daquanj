@@ -11,7 +11,7 @@ export function CrossingMarks() {
 				d="M 48 36 C 220 180, 430 360, 772 700"
 				stroke={INK.red}
 				strokeWidth="3.4"
-				delay={160} />
+				delayMs={160} />
 			<Animated as='path' effect='drift'
 				d="M 70 680 C 240 500, 470 280, 760 90"
 				stroke={INK.blue}
@@ -22,7 +22,7 @@ export function CrossingMarks() {
 				stroke={INK.cyan}
 				strokeWidth="1.8"
 				opacity="0.85"
-				delay={240} />
+				delayMs={240} />
 		</>
 	)
 }

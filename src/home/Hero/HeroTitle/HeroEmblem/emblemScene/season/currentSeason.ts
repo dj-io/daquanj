@@ -1,6 +1,6 @@
 export type Season = 'christmas'
 
-// From 1 December to Epiphany, 6 January (months are 0-based).
+// Date months count from 0: December is 11, January is 0.
 const CHRISTMAS = { startMonth: 11, startDay: 1, endMonth: 0, endDay: 6 }
 
 export function currentSeason(date = new Date()): Season | undefined {

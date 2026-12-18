@@ -10,7 +10,6 @@ import { COIN_GRID } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallio
 import { FINISHES } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/finishes'
 import { surfaceGrain } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/surfaceGrain'
 
-// Art pixels: the gold lip's tube radius and its inset from the edge.
 const LIP = { tube: 0.28, inset: 0.3 }
 const ROUND_SEGMENTS = 128
 const LIP_TUBE_SEGMENTS = 16

@@ -14,7 +14,6 @@ import { useMemo, useState } from 'react'
 import type { TableRowSpec } from '@/writing/figures/TableFigure/TableRowSpec'
 import type { TableColumnSpec } from '@/writing/figures/TableFigure/TableColumnSpec'
 
-// Sorting by the current column flips the order.
 function useSortedRows(rows: TableRowSpec[]) {
 	const [sortKey, setSortKey] = useState<string>()
 	const [direction, setDirection] = useState<'asc' | 'desc'>('asc')
@@ -41,7 +40,6 @@ function useSortedRows(rows: TableRowSpec[]) {
 	return { sortedRows, sortKey, direction, sortBy }
 }
 
-// Columns without a key are skipped.
 function readColumns(spec: Record<string, unknown>): TableColumnSpec[] {
 	if (!Array.isArray(spec.columns)) return []
 	return spec.columns.flatMap((column) => {
@@ -61,7 +59,6 @@ function readColumns(spec: Record<string, unknown>): TableColumnSpec[] {
 	})
 }
 
-// Malformed rows are skipped.
 function readRows(spec: Record<string, unknown>): TableRowSpec[] {
 	if (!Array.isArray(spec.rows)) return []
 	return spec.rows.flatMap((row) => {

@@ -10,6 +10,6 @@ export function CrownHighlights() {
 			stroke={INK.white}
 			strokeWidth="1.5"
 			opacity="0.65"
-			delay={420} />
+			delayMs={420} />
 	)
 }

@@ -7,9 +7,8 @@ type ViewportFrameProps = {
 	children: ReactNode
 }
 
-// Sits a hair inside the viewport's edges: an image filling the whole viewport
-// reads to the browser as a background and is left out of the page's largest
-// paint, while one a hair smaller counts.
+// Chrome leaves an image that fills the whole viewport out of Largest
+// Contentful Paint, so the frame sits just inside the viewport's edges.
 export function ViewportFrame({ className, children }: ViewportFrameProps) {
 	return (
 		<Box

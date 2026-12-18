@@ -23,11 +23,9 @@ import { Artboard } from '@/ui/media/Artboard'
 
 type PaintingFigureProps = {
 	spec: Record<string, unknown>
-	// Unique on the page; the figure's filters are named for it.
 	id?: string
 }
 
-// In ms.
 const STROKE_MS = 1850
 const REVEAL_MS = 900
 
@@ -42,8 +40,6 @@ function delayOf(node: Element) {
 	return Number.isFinite(ms) ? ms : 0
 }
 
-// Paints in the first time it scrolls into view, each stroke and shape after
-// its own `animationDelay`; with reduced motion it's shown finished.
 function usePaintEntrance(
 	svgRef: RefObject<SVGSVGElement | null>,
 	animate: boolean,
@@ -100,8 +96,6 @@ function filterId(id: string, name: string) {
 	return `${id.replace(/[^a-zA-Z0-9_-]+/g, '-')}-${name}`
 }
 
-// `id` keeps its filter ids apart from other paintings on the page (a post's
-// figure and its card can share a page).
 function buildPaintKit(id: string, animate: boolean): PaintKit {
 	return {
 		animate,

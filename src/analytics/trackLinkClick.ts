@@ -2,7 +2,6 @@
 
 import { captureEvent } from '@/analytics/captureEvent'
 
-// `location` is where the link was, such as 'footer' or 'hero_statement'.
 export function trackLinkClick(
 	link: { name: string; url: string },
 	location: string,

@@ -1,1 +1,1 @@
-export const INTRO_FADE = { duration: 0.45 }
+export const INTRO_FADE = { durationSeconds: 0.45 }

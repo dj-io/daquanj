@@ -4,7 +4,6 @@ import type { Motion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motion
 import { dampedSpring } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/dampedSpring'
 import { progressThrough } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/progressThrough'
 
-// Height in medallion diameters, timing in seconds.
 type Hop = { height: number; start: number; duration: number }
 
 const FLIPS = {
@@ -12,7 +11,7 @@ const FLIPS = {
 		hops: [{ height: 0.14, start: 0, duration: 0.55 }],
 		tipBackRadians: 0.22,
 		turns: 1,
-		turnSpring: { frequency: 9, damping: 0.62 },
+		turnSpring: { angularFrequency: 9, dampingRatio: 0.62 },
 		seconds: 1.5,
 	},
 	happy: {
@@ -22,15 +21,13 @@ const FLIPS = {
 		],
 		tipBackRadians: 0.3,
 		turns: 2,
-		turnSpring: { frequency: 7.5, damping: 0.58 },
+		turnSpring: { angularFrequency: 7.5, dampingRatio: 0.58 },
 		seconds: 1.9,
 	},
 }
 
 export type FlipMood = keyof typeof FLIPS
 
-// Turns on a damped spring, so it overshoots and rocks back like something with
-// weight.
 export function flipMotion(
 	medallion: Medallion,
 	layout: EmblemLayout,

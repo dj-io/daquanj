@@ -2,7 +2,6 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 import { Text } from '@/ui/primitives/Text'
 
-// The table of contents links here.
 export function ProseHeading({ className, ...props }: ComponentProps<'h2'>) {
 	return (
 		<Text

@@ -10,6 +10,6 @@ export function CrownBody() {
 			fill={INK.gold}
 			fillOpacity="0.88"
 			stroke="none"
-			delay={280} />
+			delayMs={280} />
 	)
 }

@@ -15,8 +15,6 @@ function secondsUntilNextBlink() {
 		: secondsOpen()
 }
 
-// Pixel-art blinking: the eyes briefly take the skin colour, sometimes twice in
-// quick succession.
 export class Blinking {
 	private readonly medallion: Medallion
 	private secondsLeft = secondsOpen()

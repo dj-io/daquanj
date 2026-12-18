@@ -12,8 +12,6 @@ type BlogFigureProps = {
 	priority?: boolean
 }
 
-// Compasses carry their own label; paintings and images get centred credit
-// lines.
 export function BlogFigure({ id, record, caption, priority }: BlogFigureProps) {
 	if (!record) throw new Error(`Unknown figure "${id}"`)
 

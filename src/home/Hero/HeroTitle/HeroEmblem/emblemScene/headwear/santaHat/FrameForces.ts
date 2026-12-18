@@ -1,12 +1,7 @@
 import { Quaternion, Vector2, Vector3 } from 'three'
 import type { Medallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 
-// Inertial acceleration (pixels/s²) is soft-capped here with tanh: hop launches
-// and landings happen within a single frame, and real fabric would give rather
-// than take the full jolt.
 const MOST_INERTIA = 1500
-// Spreads a jolt over this many seconds instead of the single frame the motion
-// is sampled at.
 const JOLT_SECONDS = 0.03
 
 const turn = new Quaternion()
@@ -19,11 +14,6 @@ function softCap(felt: number) {
 	return MOST_INERTIA * Math.tanh(felt / MOST_INERTIA)
 }
 
-// Accelerations felt by something riding the medallion's face, in the face's
-// plane: gravity tilted into the face, the inertial pull opposite the
-// medallion's acceleration, and the centrifugal pull ω² out from the spin axis.
-// Measured from how the medallion actually moved over recent frames, so it
-// works for any motion.
 export class FrameForces {
 	private readonly medallion: Medallion
 	private readonly gravity: number
@@ -77,8 +67,6 @@ export class FrameForces {
 		this.faceGravity.set(sky.x, sky.y)
 	}
 
-	// Second difference of the last three positions, converted to face pixels and
-	// negated, since inertia pulls against the acceleration.
 	private updateInertia(seconds: number) {
 		const [before, then, now] = this.positions
 		const [first, second] = this.durations
@@ -94,8 +82,6 @@ export class FrameForces {
 		this.inertia.y += (accelerated.y - this.inertia.y) * share
 	}
 
-	// Angular velocity from the rotation between the last two frames, as an axis
-	// and angle.
 	private updateSpin(seconds: number) {
 		const step = turn.copy(this.lastRotation).invert().multiply(this.rotation)
 		if (step.w < 0) step.set(-step.x, -step.y, -step.z, -step.w)

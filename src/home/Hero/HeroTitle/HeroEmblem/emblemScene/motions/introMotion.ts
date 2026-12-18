@@ -17,25 +17,18 @@ import {
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/random/seededRandom'
 import { progressThrough } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/progressThrough'
 
-// Seeded so every visit scatters the same way: the first frame is prerendered
-// as the page's poster (`bun run posters`). Each pixel has its own random
-// stream, so headwear never changes how the avatar scatters. Changing the seed,
-// spread or look means re-rendering the posters.
 const SEED = 1884
 
 const HOMECOMING_SECONDS = { first: 0.35, last: 0.8, duration: 0.85 }
 const SWIRL_RADIANS = { atStart: 0.4, perSecond: 0.6 }
-const SPIN = { start: 1.4, frequency: 9, damping: 0.5 }
+const SPIN = { start: 1.4, angularFrequency: 9, dampingRatio: 0.5 }
 const SHRINK_SECONDS = { start: 2.4, duration: 1 }
-// Screen spread in coin diameters from the centre, inside the poster's bleed;
-// depth in eye distances, negative behind the page.
 const SPREAD = {
 	outInCoins: { least: 0.7, most: 1.5 },
 	strayRadians: 0.45,
 	depthInEyes: { least: -0.5, most: 0.35 },
 }
 
-// `onShrinking` fires as the shrink into the slot begins.
 export function introMotion(
 	medallion: Medallion,
 	layout: EmblemLayout,
@@ -77,8 +70,6 @@ export function introMotion(
 	}
 }
 
-// Pixels nearer the eye render bigger, so they're placed proportionally nearer
-// the middle to land on the same spot on screen.
 function introScatter(
 	{ rests, count, radius }: Medallion,
 	viewport: ViewSize,

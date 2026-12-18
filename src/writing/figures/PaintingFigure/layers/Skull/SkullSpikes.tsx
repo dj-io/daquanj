@@ -15,7 +15,7 @@ export function SkullSpikes() {
 					y2={8 - (index % 3) * 8}
 					stroke={INK.chalk}
 					strokeWidth="1.6"
-					delay={240 + index * 30} />
+					delayMs={240 + index * 30} />
 			))}
 		</>
 	)

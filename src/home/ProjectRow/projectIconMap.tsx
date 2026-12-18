@@ -27,7 +27,6 @@ export const PROJECT_ICON_MAP = {
 			height={16}
 		/>
 	),
-	// The mark is drawn in black; tinted, it takes the theme's colour.
 	'JAC': () => (
 		<TintedMark
 			src='/images/jac-mark-top-down.png'

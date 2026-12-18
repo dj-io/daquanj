@@ -7,13 +7,12 @@ type RevealShape = 'path' | 'rect' | 'text'
 
 type RevealProps<T extends RevealShape> = {
 	as?: T
-	// In ms after the entrance begins.
-	delay?: number
+	delayMs?: number
 } & SVGProps<SVGElementTagNameMap[T]>
 
 export function Reveal<T extends RevealShape = 'path'>({
 	as,
-	delay,
+	delayMs,
 	...props
 }: RevealProps<T>) {
 	const { reveal, wait } = usePaintKit()
@@ -21,7 +20,7 @@ export function Reveal<T extends RevealShape = 'path'>({
 	return (
 		<Shape
 			className={reveal}
-			style={delay === undefined ? undefined : wait(delay)}
+			style={delayMs === undefined ? undefined : wait(delayMs)}
 			{...(props as SVGProps<SVGPathElement>)}
 		/>
 	)

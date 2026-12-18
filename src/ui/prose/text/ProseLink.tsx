@@ -7,7 +7,6 @@ const LINK_STYLES =
 	'underline decoration-blog-accent/45 underline-offset-3 transition-colors ' +
 	'hover:text-blog-accent hover:decoration-blog-accent'
 
-// Opens this site's pages in place and others in a new tab.
 export function ProseLink({ href, className, ...props }: ComponentProps<'a'>) {
 	const styles = cn(LINK_STYLES, className)
 	if (href?.startsWith('/')) {

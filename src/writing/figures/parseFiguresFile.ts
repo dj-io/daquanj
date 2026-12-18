@@ -2,7 +2,6 @@ import type { BlogFigures } from '@/writing/figures/model/FigureRecord'
 import { FIGURE_ID_PATTERN } from '@/writing/figures/model/figureIdPattern'
 import { isRenderableFigureKind } from '@/writing/figures/model/isRenderableFigureKind'
 
-// Throws on anything malformed.
 export function parseFiguresFile(slug: string, data: unknown): BlogFigures {
 	if (data == null) return {}
 	if (typeof data !== 'object') {

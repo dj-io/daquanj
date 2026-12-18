@@ -11,8 +11,7 @@ type SwatchLinkProps = {
 	className?: string
 } & Omit<ComponentProps<'a'>, 'className' | 'children' | 'href'>
 
-// A place on this page is a plain link the browser follows itself; another page
-// goes through the router.
+// An in-page link stays a plain anchor, so the browser fires `hashchange`.
 export function SwatchLink({
 	label,
 	href,

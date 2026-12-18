@@ -3,8 +3,6 @@ import type { BlogCoverFigure } from '@/writing/figures/cover/BlogCoverFigure'
 import { uniqueIds } from '@/writing/figures/cover/uniqueIds'
 import { asString } from '@/writing/figures/spec/asString'
 
-// The first placed painting, else a '/cover' figure, else the first painting or
-// image.
 export function coverVisualFromFigures(
 	figureIds: string[],
 	figures: BlogFigures,

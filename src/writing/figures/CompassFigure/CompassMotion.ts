@@ -1,14 +1,11 @@
 import { COMPASS_GEOMETRY } from '@/writing/figures/CompassFigure/compassGeometry'
 
-// Opening in radians, drop in SVG units.
-export type CompassPose = { opening: number; y: number }
+export type CompassPose = { openingRadians: number; y: number }
 
-// SVG units and seconds.
 const MOTION = {
 	startY: -14,
 	gravity: 520,
 	bounce: 0.32,
-	// Below this speed a bounce counts as landed.
 	settleSpeed: 22,
 	maxDropSeconds: 0.55,
 	openStiffness: 78,
@@ -25,7 +22,7 @@ export class CompassMotion {
 	private yVelocity = 0
 
 	get pose(): CompassPose {
-		return { opening: this.opening, y: this.y }
+		return { openingRadians: this.opening, y: this.y }
 	}
 
 	get done() {
@@ -35,7 +32,6 @@ export class CompassMotion {
 	step(seconds: number) {
 		this.phaseTime += seconds
 		if (this.phase === 'drop') this.fall(seconds)
-		// Not `else`: the spring starts on the frame the compass lands.
 		if (this.phase === 'open') this.open(seconds)
 	}
 

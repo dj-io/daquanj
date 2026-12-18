@@ -3,7 +3,6 @@ import type { ComponentProps } from 'react'
 import { Box } from '@/ui/primitives/Box'
 
 type FramedImageProps = {
-	// A CSS aspect ratio, such as '16 / 10'.
 	aspect: string
 } & Omit<ComponentProps<typeof Image>, 'className' | 'fill'>
 

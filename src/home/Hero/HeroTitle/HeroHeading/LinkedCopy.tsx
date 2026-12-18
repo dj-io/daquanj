@@ -9,7 +9,6 @@ type LinkedCopyProps = {
 	links: Links
 }
 
-// Each link's first occurrence in the text, in reading order.
 function findLinks(text: string, links: Links) {
 	return links
 		.map((link) => ({ ...link, index: text.indexOf(link.label) }))

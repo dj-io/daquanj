@@ -11,7 +11,14 @@ export function ScrawledLabels() {
 	return (
 		<>
 		<Animated effect='jitter'  filter={`url(#${stick})`}>
-			<Scrawl x={198} y={62} color={INK.chalk} size={34} tilt={-8} delay={80}>
+			<Scrawl
+				x={198}
+				y={62}
+				color={INK.chalk}
+				size={34}
+				tiltDegrees={-8}
+				delayMs={80}
+			>
 				RAMESES II
 			</Scrawl>
 			<Stroke as='line'
@@ -21,29 +28,64 @@ export function ScrawledLabels() {
 				y2="50"
 				stroke={INK.red}
 				strokeWidth="5"
-				delay={220} />
-			<Scrawl x={228} y={102} color={INK.yellow} size={26} tilt={-4} delay={140}>
+				delayMs={220} />
+			<Scrawl
+				x={228}
+				y={102}
+				color={INK.yellow}
+				size={26}
+				tiltDegrees={-4}
+				delayMs={140}
+			>
 				RAMESES II
 			</Scrawl>
-			<Scrawl x={448} y={128} color={INK.cyanHot} size={22} tilt={6} delay={180}>
+			<Scrawl
+				x={448}
+				y={128}
+				color={INK.cyanHot}
+				size={22}
+				tiltDegrees={6}
+				delayMs={180}
+			>
 				CROWN COPYRIGHT
 			</Scrawl>
-			<Scrawl x={472} y={146} color={INK.cyan} size={24} delay={200}>
+			<Scrawl x={472} y={146} color={INK.cyan} size={24} delayMs={200}>
 				©
 			</Scrawl>
-			<Scrawl x={428} y={258} color={INK.cyan} size={16} delay={220} textAnchor="middle">
+			<Scrawl
+				x={428}
+				y={258}
+				color={INK.cyan}
+				size={16}
+				delayMs={220}
+				textAnchor="middle"
+			>
 				CROWN
 			</Scrawl>
-			<Scrawl x={78} y={188} color={INK.bone} size={18} tilt={-18} delay={120}>
+			<Scrawl
+				x={78}
+				y={188}
+				color={INK.bone}
+				size={18}
+				tiltDegrees={-18}
+				delayMs={120}
+			>
 				SCALP
 			</Scrawl>
-			<Scrawl x={332} y={500} color={INK.red} size={28} delay={200}>
+			<Scrawl x={332} y={500} color={INK.red} size={28} delayMs={200}>
 				TEETH
 			</Scrawl>
-			<Scrawl x={54} y={524} color={INK.chalk} size={26} tilt={-12} delay={160}>
+			<Scrawl
+				x={54}
+				y={524}
+				color={INK.chalk}
+				size={26}
+				tiltDegrees={-12}
+				delayMs={160}
+			>
 				JAW
 			</Scrawl>
-			<Scrawl x={88} y={704} color={INK.ochre} size={32} delay={240}>
+			<Scrawl x={88} y={704} color={INK.ochre} size={32} delayMs={240}>
 				TORSO
 			</Scrawl>
 			<Stroke as='line'
@@ -53,17 +95,39 @@ export function ScrawledLabels() {
 				y2="708"
 				stroke={INK.yellow}
 				strokeWidth="3"
-				delay={280} />
-			<Scrawl x={556} y={252} color={INK.yellow} size={15} tilt={-7} delay={180}>
+				delayMs={280} />
+			<Scrawl
+				x={556}
+				y={252}
+				color={INK.yellow}
+				size={15}
+				tiltDegrees={-7}
+				delayMs={180}
+			>
 				SIDE VIEW OF HEAD
 			</Scrawl>
-			<Scrawl x={604} y={478} color={INK.magenta} size={26} delay={220}>
+			<Scrawl x={604} y={478} color={INK.magenta} size={26} delayMs={220}>
 				PEZ
 			</Scrawl>
-			<Scrawl x={640} y={176} color={INK.red} size={28} tilt={8} delay={160}>
+			<Scrawl
+				x={640}
+				y={176}
+				color={INK.red}
+				size={28}
+				tiltDegrees={8}
+				delayMs={160}
+			>
 				II
 			</Scrawl>
-			<Scrawl x={430} y={710} color={INK.chalk} size={18} tilt={-3} delay={260} opacity="0.75">
+			<Scrawl
+				x={430}
+				y={710}
+				color={INK.chalk}
+				size={18}
+				tiltDegrees={-3}
+				delayMs={260}
+				opacity="0.75"
+			>
 				KINGS
 			</Scrawl>
 		</Animated>

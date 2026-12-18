@@ -2,7 +2,6 @@ import type { BlogFigures } from '@/writing/figures/model/FigureRecord'
 import { uniqueIds } from '@/writing/figures/cover/uniqueIds'
 import { asString } from '@/writing/figures/spec/asString'
 
-// Prefers a '/cover' figure, then the first placed image, then any image.
 export function coverImageFromFigures(
 	figureIds: string[],
 	figures: BlogFigures,

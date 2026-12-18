@@ -1,7 +1,6 @@
 import { cn } from '@/ui/cn'
 
 const SIZES = { inherit: '', lg: 'text-lg' }
-// The brand colour comes from the variables `brandColors` sets.
 const HOVERS = {
 	ink: 'hover:text-foreground dark:hover:text-white',
 	brand: 'hover:text-(--brand-light) dark:hover:text-(--brand-dark)',

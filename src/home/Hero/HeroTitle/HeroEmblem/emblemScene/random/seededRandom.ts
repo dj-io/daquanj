@@ -1,7 +1,5 @@
 export type SeededRandom = ReturnType<typeof seededRandom>
 
-// mulberry32: the same seed draws the same scene every time, so a prerendered
-// poster can stand in for it.
 export function seededRandom(seed: number) {
 	let state = seed >>> 0
 	return (min: number, max: number) => {

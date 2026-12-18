@@ -2,7 +2,6 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 
 type ArtboardProps = {
-	// Draws `currentColor` in the text colour.
 	inked?: boolean
 } & ComponentProps<'svg'>
 

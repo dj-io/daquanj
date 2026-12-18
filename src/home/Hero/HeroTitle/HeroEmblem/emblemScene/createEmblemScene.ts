@@ -8,10 +8,6 @@ import { Christmas } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/c
 import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
 import { lightStudio } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/studio/lightStudio'
 
-// Yields between build steps so the page stays responsive, and resolves only
-// once every shader has compiled, so no frame stalls on one. Rejects when WebGL
-// is unavailable. A function rather than a constructor, because construction
-// has to await.
 export async function createEmblemScene(
 	canvas: HTMLCanvasElement,
 	layout: EmblemLayout,

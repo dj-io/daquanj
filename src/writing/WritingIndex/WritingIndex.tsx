@@ -7,7 +7,6 @@ import { LeadPosts } from '@/writing/WritingIndex/LeadPosts'
 
 type WritingIndexProps = {
 	posts: BlogPostMeta[]
-	// Opens the archive filtered to this topic.
 	topic?: BlogTopicSlug
 }
 

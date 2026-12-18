@@ -12,6 +12,6 @@ export function SkullJaw() {
 			y2="118"
 			stroke={INK.red}
 			strokeWidth="2.4"
-			delay={560} />
+			delayMs={560} />
 	)
 }

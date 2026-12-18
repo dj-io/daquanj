@@ -37,8 +37,6 @@ function voxelMaterial(finish: PixelFinish) {
 	return material
 }
 
-// One instanced mesh per finish. Rests can change after construction (pupils
-// move), so `draw` reads them every frame.
 export class StruckPixels implements MedallionLayer {
 	readonly name: string
 	readonly rests: Float32Array

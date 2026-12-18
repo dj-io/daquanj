@@ -5,7 +5,6 @@ type BoxProps<E extends ElementType> = {
 	as?: E
 } & Omit<ComponentProps<E>, 'as'>
 
-// Features reach for `Stack` or `Text` first; `Box` is for one-off layout.
 export function Box<E extends ElementType = 'div'>({
 	as,
 	className,

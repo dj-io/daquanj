@@ -13,6 +13,6 @@ export function MaskShoulders() {
 			strokeWidth="22"
 			opacity="0.32"
 			filter={`url(#${impasto})`}
-			delay={700} />
+			delayMs={700} />
 	)
 }

@@ -13,7 +13,7 @@ export function CrownHalo() {
 					fill={INK.cyan}
 					fillOpacity="0.28"
 					stroke="none"
-					delay={240} />
+					delayMs={240} />
 			</Animated>
 		</>
 	)

@@ -3,7 +3,6 @@ type HeroCopyLink = {
 	href: string
 }
 
-// A `\n` in `text` breaks the line.
 export type HeroCopy = {
 	heading: string
 	links: HeroCopyLink[]

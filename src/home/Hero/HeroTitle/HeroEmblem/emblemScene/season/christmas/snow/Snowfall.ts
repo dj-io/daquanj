@@ -19,12 +19,8 @@ import type {
 	snowLedges,
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/christmas/snow/snowLedges'
 
-// Art pixels and seconds: the most flakes at once, spawn rate, size, gravity
-// against air drag (which sets fall speed), and sway.
 const FLAKES = { most: 180, perSecond: 14, size: 0.55, softness: 0.35 }
 const AIR = { gravity: 40, drag: 2.5, swaySpeed: 5 }
-// Snow is translucent ice: light scattered through it lifts the shaded side to
-// pale blue instead of dark, so it reads as snow on light and dark pages alike.
 const SNOW = {
 	color: '#ffffff',
 	roughness: 0.8,
@@ -34,17 +30,10 @@ const SNOW = {
 	emissiveIntensity: 0.5,
 	envMapIntensity: 0.7,
 }
-// Thrown snow falls as a clump: heavier, with less drag.
 const CLUMP = { gravity: 220, drag: 0.6 }
-// Reach around the pointer in coin diameters, the share of the pointer's speed
-// lent to a flake, and decay per second.
 const WIND = { reach: 1.2, share: 0.6, decay: 4 }
-// Snow is thrown off when the spin's centripetal pull, ω²r, exceeds this.
 const GRIP = 2400
 const LAYER = 0.5
-// Each settled layer is a soft mound: slightly wider than its pixel so
-// neighbours merge, narrower the higher it piles, a little puffed, and each
-// drifted, turned and tipped a little.
 const MOUND = {
 	width: 1.15,
 	taper: 0.18,
@@ -59,7 +48,6 @@ const local = new Vector3()
 const before = new Vector3()
 const fling = new Vector3()
 
-// In the medallion's art pixels.
 function moundCentre(ledge: SnowLedge, layer: number, out: Vector3) {
 	return out.set(
 		ledge.x,
@@ -68,7 +56,6 @@ function moundCentre(ledge: SnowLedge, layer: number, out: Vector3) {
 	)
 }
 
-// Seeded per mound, so it looks the same every time it's drawn.
 function poseMound(ledge: SnowLedge, index: number, layer: number) {
 	const random = seededRandom(index * 31 + layer)
 	const jitter = (most: number) => random(-most, most)
@@ -124,7 +111,6 @@ export class Snowfall {
 		this.lastTurn = medallion.spin.rotation.y
 	}
 
-	// Until the medallion is at rest, its pixels aren't where its ledges are.
 	enableSettling() {
 		this.settling = true
 	}
@@ -225,7 +211,6 @@ export class Snowfall {
 		if (dropped) this.drawSettled()
 	}
 
-	// When spun faster than snow grips (ω²r), a pile flies off along the spin.
 	private shakeOff(seconds: number, scale: number) {
 		const spin = this.medallion.spin
 		const turn = spin.rotation.y
@@ -245,8 +230,6 @@ export class Snowfall {
 		if (shed) this.drawSettled()
 	}
 
-	// Velocity along the spin's tangent (ω × r), taken as the position a moment
-	// ahead minus now, over that moment.
 	private throwLayer(
 		ledge: SnowLedge,
 		layer: number,

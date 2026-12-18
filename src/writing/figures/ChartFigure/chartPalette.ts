@@ -1,5 +1,4 @@
 export const CHART_PALETTE = {
-	// Used in order when the spec doesn't pick its own.
 	series: [
 		'var(--chart-1)',
 		'var(--chart-2)',

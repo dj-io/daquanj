@@ -1,10 +1,7 @@
 type OnFrame = (now: number, seconds: number) => void
 
-// After a stall or a hidden tab, one frame advances time by at most this.
 const LONGEST_FRAME_SECONDS = 1 / 20
 
-// Only requests frames while `element` is on screen; when it returns, calls
-// `onResume` and continues.
 export class FrameLoop {
 	private readonly onFrame: OnFrame
 	private readonly visibility: IntersectionObserver

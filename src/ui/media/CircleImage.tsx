@@ -3,7 +3,6 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 
 type CircleImageProps = ComponentProps<typeof Image> & {
-	// Hidden, it still holds its place for something drawn over it.
 	shown?: boolean
 }
 

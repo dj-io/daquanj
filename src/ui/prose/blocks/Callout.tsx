@@ -8,7 +8,6 @@ type CalloutProps = {
 	children?: ReactNode
 }
 
-// From a `> **Title**` line in the Markdown.
 export function Callout({ title, children }: CalloutProps) {
 	return (
 		<Stack

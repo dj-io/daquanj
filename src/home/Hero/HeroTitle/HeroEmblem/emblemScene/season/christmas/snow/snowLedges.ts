@@ -1,18 +1,14 @@
 import { COIN_GRID } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/coinGrid'
 
-// A pixel's or the rim's top, in art pixels.
 export type SnowLedge = {
 	x: number
 	top: number
-	// Depth span across the face, front to back.
 	near: number
 	far: number
-	// Layers of snow it holds before more slides off.
 	most: number
 	on: 'pixel' | 'rim'
 }
 
-// Steady solids hold snow; swinging ones only stop it falling through.
 export type SnowSolid = {
 	x: number
 	y: number
@@ -24,8 +20,6 @@ export type SnowSolid = {
 const columnOf = (x: number, center: number) => Math.round(x + center)
 const LAYERS = { pixel: 2, rim: 3 }
 
-// The top of each steady solid with nothing on it, on either face, plus the
-// rim's top edge over each art column. `byColumn` indexes them by column.
 export function snowLedges(
 	solids: SnowSolid[],
 	radius: number,

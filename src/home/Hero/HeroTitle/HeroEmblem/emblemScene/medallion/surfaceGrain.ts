@@ -5,8 +5,6 @@ import {
 	RepeatWrapping,
 } from 'three'
 
-// Texture size, and how far each texel drops below white (0–255): reads as
-// bead-blasting up close, never as a pattern.
 const SIZE = 256
 const DEPTH = 70
 

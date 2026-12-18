@@ -6,10 +6,8 @@ import type {
 
 export type ArtCell = { x: number; y: number; z: number; ink: PixelInk }
 
-// The back face carries the art too, so a flip shows it mirrored.
 const FACES = [COIN_GRID.face, -COIN_GRID.face]
 
-// Front face first; art pixels from the centre, y up.
 export function artCells({ rows, palette }: PixelArt): ArtCell[] {
 	const { center } = COIN_GRID
 	return FACES.flatMap((z) =>

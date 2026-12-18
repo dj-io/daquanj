@@ -13,7 +13,7 @@ export function FixedSiteFooter() {
 	const fade = {
 		initial: reduceMotion ? false : { opacity: 0 },
 		animate: { opacity: shown ? 1 : 0 },
-		transition: { duration: INTRO_FADE.duration },
+		transition: { duration: INTRO_FADE.durationSeconds },
 	} as const
 
 	return (

@@ -7,12 +7,9 @@ const { degreesPerRadian, leg, markRadius, origin, restOpening, restSpin } =
 
 type CompassDrawingProps = {
 	ref: Ref<SVGSVGElement>
-	// Hides the traced circle until the entrance draws it in.
 	animate: boolean
 }
 
-// Its `data-part` groups are what the entrance moves: the whole (`world`), its
-// lean (`spin`), the pencil leg, the circle.
 export function CompassDrawing({ ref, animate }: CompassDrawingProps) {
 	return (
 		<Artboard

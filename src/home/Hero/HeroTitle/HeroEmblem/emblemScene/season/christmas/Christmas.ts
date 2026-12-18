@@ -25,8 +25,6 @@ function pixelSolid(
 	return { x, y, near, far, steady }
 }
 
-// Only pixels fixed to the head hold snow; the swinging flop and pom-pom only
-// stop it falling through.
 function snowSolids({ avatar }: Medallion, hat: SantaHat): SnowSolid[] {
 	const { rests } = avatar
 	const covered = new Set(hat.voxels.map(({ x, y }) => cellOf(x, y)))

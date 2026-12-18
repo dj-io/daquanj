@@ -21,8 +21,6 @@ function projectSlug(project: Project) {
 	return project.name.toLowerCase().replaceAll(' ', '-')
 }
 
-// Each project is a plain `#` link the browser follows, so a pick can be shared
-// and Back steps through picks.
 export function ProjectRow({ introComplete, onPick }: ProjectRowProps) {
 	const hash = useHeroHash()
 	const picked = PROJECTS.find((project) => projectSlug(project) === hash)
@@ -33,15 +31,14 @@ export function ProjectRow({ introComplete, onPick }: ProjectRowProps) {
 		onPick(picked && element ? { project: picked, element } : undefined)
 	}, [picked, onPick])
 
-	// A picked project's link returns to your heading.
 	const hrefOf = (project: Project) =>
 		project === picked ? '#' : (`#${projectSlug(project)}` as const)
 
 	return (
 		<RiseIn
 			shown={introComplete}
-			duration={INTRO_FADE.duration}
-			delay={0.4}
+			durationSeconds={INTRO_FADE.durationSeconds}
+			delaySeconds={0.4}
 			className='z-10 mt-18 sm:mt-20'
 		>
 			<Stack

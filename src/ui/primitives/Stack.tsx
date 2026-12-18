@@ -36,7 +36,6 @@ type StackProps<E extends ElementType> = {
 	align?: keyof typeof alignStyles
 	justify?: keyof typeof justifyStyles
 	wrap?: boolean
-	// Aligns the text inside, not the children.
 	textAlign?: keyof typeof textAlignStyles
 } & Omit<ComponentProps<E>, 'as'>
 

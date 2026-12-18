@@ -24,11 +24,7 @@ import {
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/headwear/santaHat/poseVoxel'
 import { SANTA_HAT_ART } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/headwear/santaHat/santaHatArt'
 
-// Earth's gravity in pixels/s², at roughly 1.6 cm per pixel at head size.
 const GRAVITY = 600
-// Cloth mass per pixel of width, the pom-pom's mass, each joint's sag in
-// radians (root first), the damping ratio, and air drag (a hat falls no faster
-// than about 2.5 m/s).
 const FLOP = {
 	clothPerPixel: 0.25,
 	pomPom: 1.2,
@@ -36,10 +32,7 @@ const FLOP = {
 	dampingRatio: 0.3,
 	drag: 4,
 }
-// How far inside the medallion's radius the flop must stay.
 const RIM = { inset: 0.6, clearance: 0.5 }
-// Pointer wind: reach in pixels, push per unit of pointer speed, maximum push,
-// and decay per second.
 const WIND = { reach: 30, push: 1.2, most: 240, decay: 4 }
 const SEED = 1225
 
@@ -57,7 +50,6 @@ const scattered: PixelScatter = {
 const turned = new Quaternion()
 const scratch = new Vector3()
 const breeze = new Vector2()
-// Front face, then back: the order the medallion stores pixel positions in.
 const SIDES = [1, -1]
 
 function flopChainBuild(center: number, radius: number) {
@@ -114,9 +106,6 @@ function scatteredMatrix(
 	return out.multiply(tumbled.makeRotationFromEuler(tumbling))
 }
 
-// The Santa hat, on both faces of the coin. The crown and brim are fixed to the
-// head; the flop is a physics chain driven by gravity, the medallion's motion
-// and pointer wind, and its pixels follow the chain's spine.
 export class SantaHat implements MedallionLayer {
 	readonly name = 'santaHat'
 	readonly voxels: HatVoxel[]
@@ -171,7 +160,6 @@ export class SantaHat implements MedallionLayer {
 		this.pomPomPose(this.rigging.spine, this.rigging.pomPom)
 	}
 
-	// Runs every frame for every pixel, so it allocates nothing.
 	draw(posed: ScatteredPixels, from: number) {
 		for (const cast of this.casts) {
 			const indices = cast.voxels

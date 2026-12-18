@@ -1,11 +1,7 @@
 import type { Gust } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/gust/Gust'
 
-// A move more than this long after the last starts from still air: the pointer
-// had stopped.
 const STILL_AFTER_MS = 100
-// Moves closer together than this are timed as this far apart, so two events in
-// one frame don't read as a rush of air.
-const LEAST_SECONDS = 1 / 240
+const SHORTEST_EVENT_GAP_SECONDS = 1 / 240
 
 export class PointerGust {
 	private x = 0
@@ -16,7 +12,7 @@ export class PointerGust {
 		const x = clientX + window.scrollX
 		const y = -(clientY + window.scrollY)
 		const since = timeStamp - this.at
-		const seconds = Math.max(since / 1000, LEAST_SECONDS)
+		const seconds = Math.max(since / 1000, SHORTEST_EVENT_GAP_SECONDS)
 		const moving = since < STILL_AFTER_MS
 		const gust = {
 			x,

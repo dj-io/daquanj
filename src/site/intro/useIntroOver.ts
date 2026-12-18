@@ -6,7 +6,6 @@ import { useIntro } from '@/site/intro/useIntro'
 
 const INTRO_PATH = '/'
 
-// True once the home page's intro has played, and on pages without one.
 export function useIntroOver() {
 	const pathname = usePathname()
 	const reduceMotion = usePrefersReducedMotion()

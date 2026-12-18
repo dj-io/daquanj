@@ -20,7 +20,6 @@ const HOME_LINK: NavLink = {
 	internal: true,
 }
 
-// On writing pages, Writing becomes a link home.
 function useFooterLinks(): NavLink[] {
 	const pathname = usePathname()
 	if (!pathname.startsWith(WRITING_PATH)) return SOCIAL_LINKS

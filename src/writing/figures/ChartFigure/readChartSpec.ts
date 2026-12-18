@@ -84,8 +84,6 @@ function isNumeric(value: unknown) {
 	)
 }
 
-// Long rows (one per x and series) into wide rows (one per x, a column per
-// series). Without a series field the rows are already wide.
 function pivotSeries(
 	data: Record<string, unknown>[],
 	xField: string,

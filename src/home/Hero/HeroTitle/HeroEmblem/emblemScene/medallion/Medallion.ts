@@ -5,14 +5,10 @@ import { MedallionDisc } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/meda
 import type { MedallionLayer } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/MedallionLayer'
 import { ScatteredPixels } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/ScatteredPixels'
 
-// CSS pixels from the document's top-left.
 export type Placement = { x: number; y: number; diameter: number }
 
-// Per pixel x, y, z: the offset at full scatter in art pixels, and the tumble
-// in radians.
 export type Scatter = { offsets: Float32Array; tumbles: Float32Array }
 
-// A pixel scattered more than this fraction of the way counts as out of place.
 const SCATTERED = 0.03
 
 const NO_SCATTER: Scatter = {
@@ -20,21 +16,17 @@ const NO_SCATTER: Scatter = {
 	tumbles: new Float32Array(0),
 }
 
-// FNV-1a hash of the layer name and index, so a pixel's seed doesn't change
-// when other layers are added.
+const FNV1A = { offsetBasis: 0x811c9dc5, prime: 0x01000193 }
+
 function pixelSeed(name: string, index: number) {
-	let hash = 0x811c9dc5
+	let hash = FNV1A.offsetBasis
 	for (const character of `${name}:${index}`) {
-		hash = Math.imul(hash ^ character.charCodeAt(0), 0x01000193)
+		hash = Math.imul(hash ^ character.charCodeAt(0), FNV1A.prime)
 	}
 	return hash >>> 0
 }
 
-// Nested groups so each motion owns one transform: the medallion is placed on
-// the page, `tilt` follows the pointer, and `spin` plays flips. Every layer's
-// pixels scatter together, so headwear bursts and re-forms with the avatar.
 export class Medallion extends Group {
-	// In art pixels.
 	readonly radius = COIN_GRID.radius
 	readonly center = COIN_GRID.center
 	readonly tilt = new Group()
@@ -95,9 +87,6 @@ export class Medallion extends Group {
 		this.scatterPixels()
 	}
 
-	// `scatteredBy(pixel)` is 0 at rest and 1 fully scattered; `swirl` is the
-	// rotation in radians at full scatter. Layers added after the scatter was
-	// made have no offsets, so they stay at rest.
 	scatterPixels(
 		scatter: Scatter = NO_SCATTER,
 		scatteredBy: (pixel: number) => number = () => 0,

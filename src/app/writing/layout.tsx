@@ -19,7 +19,6 @@ export const metadata: Metadata = {
 	},
 }
 
-// The header watches the content-start mark to know when to slide away.
 export default function Layout({ children }: { children: ReactNode }) {
 	return (
 		<FullHeightColumn>

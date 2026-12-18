@@ -1,7 +1,5 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
-// A cube rounded most of the way to a ball, its surface displaced by a few
-// overlapping sine waves, so neighbouring faces lump together without seams.
 const ROUNDING = { segments: 4, radius: 0.3 }
 const LUMP = 0.09
 const WAVES = [
@@ -10,8 +8,6 @@ const WAVES = [
 	{ x: 4.1, y: -4.8, z: 5.6, phase: 4.1 },
 ]
 
-// Keeps the rounded cube's smooth normals, so light rolls over it softly while
-// the lumps show in its outline.
 export function furTuft() {
 	const tuft = new RoundedBoxGeometry(
 		1,

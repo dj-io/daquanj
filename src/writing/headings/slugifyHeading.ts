@@ -1,4 +1,3 @@
-// Matches what rehype-slug gives the page.
 export function slugifyHeading(value: string) {
 	return value
 		.toLowerCase()

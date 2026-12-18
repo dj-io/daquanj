@@ -10,8 +10,6 @@ import type {
 	SpineCurve,
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/headwear/santaHat/SpineCurve'
 
-// A flop pixel is anchored to the spine at arc length `along`, offset `ahead`
-// along it and `aside` across it (left positive).
 export type HatVoxel = {
 	rig: HatRig
 	ink: PixelInk
@@ -21,8 +19,6 @@ export type HatVoxel = {
 	along: number
 	ahead: number
 	aside: number
-	// The spine's direction and bend at the anchor when at rest, precomputed so
-	// posing doesn't sample the rest spine every frame.
 	restCos: number
 	restSin: number
 	restBend: number
@@ -30,14 +26,8 @@ export type HatVoxel = {
 
 type Cell = { column: number; row: number; key: string }
 
-// Relief only swells within this many pixels of the edge, so the edge-distance
-// search stops here.
 const DEEPEST = 4
-// How far a fur tuft can extend past its pixel's front, including into
-// neighbouring cells: HatCast and furTuft give each tuft a random height, lumps
-// and overlap.
 const FUR_REACH = 0.35
-// Minimum depth gap between a moving pixel and a still one where they touch.
 const CLEARANCE = 0.1
 const OFF_SPINE = {
 	along: 0,
@@ -79,8 +69,6 @@ function layerCells({ rows }: HatLayer): Cell[] {
 	)
 }
 
-// Rounded like stuffed cloth: height rises from `edge` at the silhouette to
-// `edge + swell` at `reach` pixels in, along a quarter circle.
 function reliefFront({ relief }: HatLayer, cell: Cell, filled: Set<string>) {
 	const { edge, swell, reach } = relief
 	const inward = Math.min(1, distanceFromEdge(cell, filled) / reach)
@@ -113,11 +101,6 @@ function spineAnchor(spine: SpineCurve, x: number, y: number) {
 	}
 }
 
-// Moving pixels (flop, pom-pom) must never share a depth with the still head
-// pixels they touch, or they flicker through each other as the flop sways. A
-// moving pixel hidden at rest (sharing a cell with fur, or an outline over
-// anything) sinks below every still pixel it touches; any other rises above
-// them.
 function separateMovingFromStill(voxels: HatVoxel[]) {
 	const still = new Map<string, HatVoxel[]>()
 	for (const voxel of voxels) {

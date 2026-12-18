@@ -13,8 +13,15 @@ export function CopyrightSeal() {
 				r="13"
 				stroke={INK.chalk}
 				strokeWidth="1.6"
-				delay={640} />
-			<Reveal as='text' x="385" y="254" fill={INK.chalk} fontSize="16" delay={680}>
+				delayMs={640} />
+			<Reveal
+				as='text'
+				x="385"
+				y="254"
+				fill={INK.chalk}
+				fontSize="16"
+				delayMs={680}
+			>
 				©
 			</Reveal>
 		</>

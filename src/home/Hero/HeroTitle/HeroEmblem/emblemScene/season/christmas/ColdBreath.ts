@@ -18,14 +18,10 @@ type Puff = {
 	age: number
 }
 
-// Art pixels and seconds: how often a breath comes, its wisps and how they
-// leave the mouth, warm air's lift against the cold air's drag, and how long a
-// wisp lasts, spreads and fades.
 const EVERY = { least: 3.2, most: 5.5 }
 const BREATH = { wisps: 7, forward: 9, up: 2, spread: 3 }
 const AIR = { lift: 6, drag: 1.6 }
 const LIFE = { seconds: 1.8, sizeFrom: 0.5, sizeTo: 1.8, opacity: 0.55 }
-// Between the two lip pixels, at the front.
 const MOUTH = { column: 11.5, row: 14.4, z: COIN_GRID.front }
 
 const pose = new Object3D()
@@ -65,7 +61,6 @@ export class ColdBreath {
 		this.geometry.dispose()
 	}
 
-	// A breath behind the coin would be hidden.
 	private isFacingViewer() {
 		const spin = this.medallion.spin
 		spin.localToWorld(facing.set(0, 0, 1))

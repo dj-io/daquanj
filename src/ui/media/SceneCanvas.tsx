@@ -3,15 +3,10 @@
 import { useCallback, useLayoutEffect, useRef, type Ref } from 'react'
 import { cn } from '@/ui/cn'
 
-// Either way it's anchored at its parent's centre, so switching never moves its
-// box, which the browser would count as a layout shift.
 const ANCHORED = 'pointer-events-none absolute top-1/2 left-1/2 z-50'
 const REACHES = {
-	// 5x its parent's width, and 6.5x its height with 2.5 of that above the
-	// centre, leaving room below for what falls. The edges fade, so nothing flies
-	// into one.
 	around: cn(
-		'h-[650%] w-[500%] -translate-x-1/2 -translate-y-[38.4615%]',
+		'h-[650%] w-[500%] -translate-x-1/2 -translate-y-[calc(100%*2.5/6.5)]',
 		'edge-fade',
 	),
 	viewport: 'edge-fade',
@@ -38,7 +33,6 @@ function clearViewportFit(canvas: HTMLCanvasElement) {
 	}
 }
 
-// Decorative: takes no pointer input, and nearby text says what it shows.
 export function SceneCanvas({ ref, reach }: SceneCanvasProps) {
 	const canvas = useRef<HTMLCanvasElement>(null)
 	const attach = useCallback(
