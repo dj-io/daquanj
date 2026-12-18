@@ -2,7 +2,6 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 import { Text } from '@/ui/primitives/Text'
 
-/** A post's `#` heading. */
 export function ProseTitle({ className, ...props }: ComponentProps<'h1'>) {
 	return (
 		<Text

@@ -3,19 +3,17 @@ import { Box } from '@/ui/primitives/Box'
 
 type ScenePosterProps = {
 	src: string
-	/** Fires once it's decoded and painted: the scene may take over. */
+	// Fires once decoded and painted, so the scene can take over.
 	onShown: () => void
 }
 
-// The frame spreads 3.2 times as wide as the box sizing its centrepiece.
+// 3.2 times the width of the box sizing its centrepiece.
 const BLEED = '-inset-[110%]'
-// On screen for a moment, so fetched at about half its drawn size.
+// On screen only briefly, so fetched at about half its drawn size.
 const SIZES = '(max-width: 768px) 90vw, 704px'
 
-/**
- * A 3D scene's opening frame, prerendered: the page's first and largest
- * paint, held until the scene loads and takes over on the same frame.
- */
+// The page's first and largest paint, held until the scene takes over on the
+// same frame.
 export function ScenePoster({ src, onShown }: ScenePosterProps) {
 	return (
 		<Box aria-hidden className={`pointer-events-none absolute ${BLEED}`}>

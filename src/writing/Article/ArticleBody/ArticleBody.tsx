@@ -33,11 +33,8 @@ import { ProseTableCell } from '@/ui/prose/table/ProseTableCell'
 import { ProseTableHeader } from '@/ui/prose/table/ProseTableHeader'
 import { ProseTitle } from '@/ui/prose/headings/ProseTitle'
 
-/**
- * What MDX draws each Markdown element and post component with.
- * @param figures the post's figures, looked up by `<BlogFigure id>`.
- * @param priorityFigureId the figure to load first: the post's lead image.
- */
+// `figures` are looked up by `<BlogFigure id>`; `priorityFigureId` loads first
+// (the post's lead image).
 function createMdxComponents(
 	figures: BlogFigures,
 	priorityFigureId?: string,
@@ -78,7 +75,6 @@ function createMdxComponents(
 	}
 }
 
-/** The post's Markdown, drawn with the site's prose and figures. */
 export function ArticleBody({ post }: { post: BlogPost }) {
 	// Load the lead image first; failing that, the first figure.
 	const priorityFigureId =

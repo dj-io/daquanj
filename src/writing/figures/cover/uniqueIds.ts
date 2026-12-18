@@ -1,4 +1,4 @@
-/** Ids in order of first appearance, duplicates dropped. */
+// In order of first appearance.
 export function uniqueIds(...groups: string[][]) {
 	return [...new Set(groups.flat())]
 }

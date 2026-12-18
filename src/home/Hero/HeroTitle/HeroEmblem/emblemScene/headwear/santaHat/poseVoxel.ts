@@ -4,10 +4,8 @@ import type {
 	SpineCurve,
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/headwear/santaHat/SpineCurve'
 
-/**
- * Where a pixel is in the face's plane, and how it's turned and
- * stretched there: a 2×2 matrix, row by row.
- */
+// Position in the face's plane plus a row-major 2×2 rotation and stretch
+// matrix.
 export type VoxelPose = {
 	x: number
 	y: number
@@ -17,44 +15,31 @@ export type VoxelPose = {
 	yy: number
 }
 
-/** Where the pom-pom hangs, and the angle it hangs off its cord at. */
-export type Hanging = { x: number; y: number; angle: number }
+export type PomPomPose = { x: number; y: number; angle: number }
 
-/**
- * What the hat's pixels ride on now: the flop's spine, and where its
- * pom-pom hangs against where it hung at rest. Each pixel knows its own
- * place on the spine at rest.
- */
 export type Rigging = {
 	spine: SpineCurve
-	pomPom: Hanging
-	restPomPom: Hanging
+	pomPom: PomPomPose
+	restPomPom: PomPomPose
 }
 
-// Cloth stretches along a bend's outside and gathers on its inside, but
-// only so far.
+// Cloth stretches on the outside of a bend and bunches on the inside, within
+// these limits.
 const STRETCH = { least: 0.6, most: 1.8 }
 
 const now: CurvePoint = { x: 0, y: 0, angle: 0, bend: 0 }
 
-/**
- * Into `out`: where `voxel` is now, carried by what it's rigged to. On
- * the head it stays put; on the pom-pom it turns with it; on the flop
- * it holds its place along and across the spine, turning as the spine
- * turns there and stretching as the cloth there does. Called for every
- * pixel every frame, so it builds nothing.
- */
+// Runs for every pixel every frame, so it allocates nothing.
 export function poseVoxel(voxel: HatVoxel, rigging: Rigging, out: VoxelPose) {
-	if (voxel.rig === 'head') return onHead(voxel, out)
-	if (voxel.rig === 'pomPom') return onPomPom(voxel, rigging, out)
-	return onFlop(voxel, rigging, out)
+	if (voxel.rig === 'head') return poseOnHead(voxel, out)
+	if (voxel.rig === 'pomPom') return poseOnPomPom(voxel, rigging, out)
+	return poseOnFlop(voxel, rigging, out)
 }
 
-function onHead({ x, y }: HatVoxel, out: VoxelPose) {
+function poseOnHead({ x, y }: HatVoxel, out: VoxelPose) {
 	return setPose(out, x, y, 1, 0, 0, 1)
 }
 
-// Fills `out` in place: where it is, then its matrix row by row.
 function setPose(
 	out: VoxelPose,
 	x: number,
@@ -73,7 +58,7 @@ function setPose(
 	return out
 }
 
-function onPomPom(
+function poseOnPomPom(
 	{ x, y }: HatVoxel,
 	{ pomPom, restPomPom }: Rigging,
 	out: VoxelPose,
@@ -94,11 +79,11 @@ function onPomPom(
 	)
 }
 
-// Turned from the spine's direction at rest to its direction now, and
-// stretched along it between, by how much longer the cloth is there.
-function onFlop(voxel: HatVoxel, { spine }: Rigging, out: VoxelPose) {
+// Rotates from the spine's rest direction to its current one, stretching along
+// it by how much the cloth lengthened at this offset.
+function poseOnFlop(voxel: HatVoxel, { spine }: Rigging, out: VoxelPose) {
 	const { along, ahead, aside, restCos, restSin, restBend } = voxel
-	spine.at(along, now)
+	spine.pointAt(along, now)
 	const cos = Math.cos(now.angle)
 	const sin = Math.sin(now.angle)
 	const stretch = Math.min(

@@ -3,7 +3,6 @@
 import { Stroke } from '@/writing/figures/PaintingFigure/paint/Stroke'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The yellow frame inside the PEZ. */
 export function InnerFrame() {
 	return (
 		<Stroke as='rect'

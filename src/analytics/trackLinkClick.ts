@@ -2,10 +2,7 @@
 
 import { captureEvent } from '@/analytics/captureEvent'
 
-/**
- * Records a click on one of the site's outbound or section links.
- * @param location where the link was: 'footer', 'hero_statement'.
- */
+// `location` is where the link was, such as 'footer' or 'hero_statement'.
 export function trackLinkClick(
 	link: { name: string; url: string },
 	location: string,

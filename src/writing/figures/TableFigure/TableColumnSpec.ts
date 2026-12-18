@@ -1,4 +1,3 @@
-/** A column of a table figure. */
 export type TableColumnSpec = {
 	key: string
 	label: string

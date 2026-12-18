@@ -4,11 +4,9 @@ import { Text } from '@/ui/primitives/Text'
 import { DropdownMenuItem } from '@/ui/shadcn/dropdown-menu'
 
 type PillMenuItemProps = {
-	/** The current choice, ticked. */
 	checked: boolean
 } & Omit<ComponentProps<typeof DropdownMenuItem>, 'className'>
 
-/** A choice in a pill's menu. */
 export function PillMenuItem({ checked, children, ...props }: PillMenuItemProps) {
 	return (
 		<DropdownMenuItem

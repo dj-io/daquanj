@@ -3,17 +3,10 @@ import { cn } from '@/ui/cn'
 import { Stack } from '@/ui/primitives/Stack'
 
 type FooterBarProps = {
-	/** The links, kept together in one row. */
 	children: ReactNode
-	/** A closing line, such as the copyright. */
 	note: ReactNode
 }
 
-/**
- * A page-wide `<footer>`. Phones wrap the links and centre them; from `sm`
- * up they spread edge to edge. `note` sits on its own centred line below
- * until `lg`, where it joins the links in one edge-to-edge row.
- */
 export function FooterBar({ children, note }: FooterBarProps) {
 	return (
 		<Stack

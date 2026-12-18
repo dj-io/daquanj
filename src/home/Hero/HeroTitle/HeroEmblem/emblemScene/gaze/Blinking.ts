@@ -15,11 +15,8 @@ function secondsUntilNextBlink() {
 		: secondsOpen()
 }
 
-/**
- * The punk's blinking, the pixel-art way: now and then its eyes' pixels
- * take the colour of the skin over them for a moment, sometimes twice in
- * quick succession. Advance it with `step`.
- */
+// Pixel-art blinking: the eyes briefly take the skin colour, sometimes twice in
+// quick succession.
 export class Blinking {
 	private readonly medallion: Medallion
 	private secondsLeft = secondsOpen()
@@ -29,7 +26,6 @@ export class Blinking {
 		this.medallion = medallion
 	}
 
-	/** Blinks now, as attention moves. */
 	blink() {
 		this.shut = false
 		this.secondsLeft = 0

@@ -1,7 +1,6 @@
 import { CodeLine } from '@/ui/FigureCard/CodeLine'
 import { Text } from '@/ui/primitives/Text'
 
-/** A line of an algorithm: its number, indent and text. */
 export type AlgorithmLine = {
 	number?: number
 	indent?: number
@@ -25,7 +24,7 @@ function withBold(text: string) {
 	)
 }
 
-/** One numbered line of pseudocode; `**words**` are set in bold. */
+// `**words**` are set in bold.
 export function AlgorithmStep({ line, fallbackNumber }: AlgorithmStepProps) {
 	return (
 		<CodeLine

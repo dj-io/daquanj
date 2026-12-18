@@ -19,7 +19,6 @@ const MAX_STEP = 0.033
 
 const { degreesPerRadian, origin, restOpening, restSpin } = COMPASS_GEOMETRY
 
-/** Moves the drawing's parts to a pose. */
 function poseCompass(
 	svg: Selection<SVGSVGElement, unknown, null, undefined>,
 	{ opening, y }: CompassPose,
@@ -30,10 +29,8 @@ function poseCompass(
 	svg.select('[data-part="guide"]').attr('opacity', 0.45 * Math.min(1, opening / restOpening))
 }
 
-/**
- * Plays the compass's entrance each time a quarter of it scrolls into view.
- * With reduced motion it simply rests open.
- */
+// Plays each time a quarter of it scrolls into view; with reduced motion it
+// rests open.
 function useCompassEntrance(
 	rootRef: RefObject<HTMLDivElement | null>,
 	svgRef: RefObject<SVGSVGElement | null>,
@@ -87,7 +84,6 @@ function useCompassEntrance(
 	}, [rootRef, svgRef, enabled, reduceMotion])
 }
 
-/** A compass that drops in and opens, beside a short label. */
 export function CompassFigure({ spec }: { spec: Record<string, unknown> }) {
 	const rootRef = useRef<HTMLDivElement>(null)
 	const svgRef = useRef<SVGSVGElement>(null)

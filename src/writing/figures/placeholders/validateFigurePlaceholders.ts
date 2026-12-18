@@ -3,10 +3,8 @@ import { FIGURE_ID_PATTERN } from '@/writing/figures/model/figureIdPattern'
 import { isRenderableFigureKind } from '@/writing/figures/model/isRenderableFigureKind'
 import type { FigurePlaceholder } from '@/writing/figures/placeholders/FigurePlaceholder'
 
-/**
- * Checks each placed figure exists in the post's JSON with the same kind.
- * Throws on the first one that doesn't.
- */
+// Throws on the first placed figure that's missing from the post's JSON or has
+// a different kind.
 export function validateFigurePlaceholders(
 	slug: string,
 	placeholders: FigurePlaceholder[],

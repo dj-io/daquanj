@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import type { ComponentProps } from 'react'
 
-/** A cover photo filling its frame, easing larger on hover. */
 export function MediaCardImage({
 	alt,
 	...props

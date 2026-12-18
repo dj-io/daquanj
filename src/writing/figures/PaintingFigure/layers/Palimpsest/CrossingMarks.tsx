@@ -4,7 +4,6 @@ import { Animated } from '@/writing/figures/PaintingFigure/paint/Animated'
 import { Stroke } from '@/writing/figures/PaintingFigure/paint/Stroke'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The long red, blue and cyan marks crossing the canvas. */
 export function CrossingMarks() {
 	return (
 		<>

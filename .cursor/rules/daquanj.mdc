@@ -32,7 +32,12 @@ alwaysApply: true
 <upper>ENV vars & constants. An UPPER_SNAKE constant lives in its camelCase file (`PROJECT_LINKS` in `projectLinks.ts`)</upper>
 <rule>A file is named exactly as its export. No kebab-case or snake_case anywhere. Next's route files keep the names Next gives them.</rule>
 <rule>No two files in a folder may differ only by case (`TimelineDomain.ts` beside `timelineDomain.ts`): macOS filesystems are case-insensitive, so one silently overwrites the other. Name the function for what it does (`projectTimelineDomain`, `buildPaintKit`).</rule>
+<rule>Name functions and fields literally, for what they do or hold (`separateMovingFromStill`, `computeJointTorques`, `angularVelocities`), never as a figure of speech (`settleWhereTheyMeet`, `feelSpin`, `spins`). A reader should know what a call does without opening it.</rule>
 </naming>
+<comments>
+<rule>Names and structure say what code does, so a comment only says why: a constraint, a workaround, where a number comes from, or a choice a reader would otherwise undo. No JSDoc, no section labels, no comment that restates the code below it.</rule>
+<rule>Write comments plainly, as `//` lines. No metaphor or flourish: a reader should get the reason in one read.</rule>
+</comments>
 </styling>
 
 <!-- Repo structure -->

@@ -3,7 +3,6 @@
 import { Stroke } from '@/writing/figures/PaintingFigure/paint/Stroke'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** Hieroglyphic chatter. */
 export function Hieroglyphs() {
 	return (
 		<>

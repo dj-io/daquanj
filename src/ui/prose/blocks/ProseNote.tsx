@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Box } from '@/ui/primitives/Box'
 
-/** An aside in a post, set off by a rule on its left. */
 export function ProseNote({ children }: { children: ReactNode }) {
 	return (
 		<Box

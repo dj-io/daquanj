@@ -18,32 +18,28 @@ import {
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/headwear/santaHat/hatVoxels'
 import {
 	poseVoxel,
-	type Hanging,
+	type PomPomPose,
 	type Rigging,
 	type VoxelPose,
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/headwear/santaHat/poseVoxel'
 import { SANTA_HAT_ART } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/headwear/santaHat/santaHatArt'
 
-// In the punk's pixels a second squared: a pixel is about 1.6cm at a
-// head's size, so this is the earth's.
+// Earth's gravity in pixels/s², at roughly 1.6 cm per pixel at head size.
 const GRAVITY = 600
-// The flop: its cloth's weight for each pixel of its width, the
-// pom-pom's on its end; how far gravity bends each joint, root first;
-// how much they ring; and the air's drag on it, about a hat's, which
-// falls no faster than 2.5 m/s.
+// Cloth mass per pixel of width, the pom-pom's mass, each joint's sag in
+// radians (root first), the damping ratio, and air drag (a hat falls no faster
+// than about 2.5 m/s).
 const FLOP = {
 	clothPerPixel: 0.25,
 	pomPom: 1.2,
-	sags: [0.2, 0.3, 0.4, 0.45, 0.45, 0.45, 0.4, 0.6],
-	springiness: 0.3,
+	sagRadians: [0.2, 0.3, 0.4, 0.45, 0.45, 0.45, 0.4, 0.6],
+	dampingRatio: 0.3,
 	drag: 4,
 }
-// The rim's inner edge, in from the medallion's radius, and the room
-// the flop's edge keeps from it.
+// How far inside the medallion's radius the flop must stay.
 const RIM = { inset: 0.6, clearance: 0.5 }
-// The pointer's air, the same that blows the snow: how far it reaches,
-// in pixels, about a diameter and a bit; how hard it pushes for its
-// speed, never harder than a breeze; and how fast it dies away.
+// Pointer wind: reach in pixels, push per unit of pointer speed, maximum push,
+// and decay per second.
 const WIND = { reach: 30, push: 1.2, most: 240, decay: 4 }
 const SEED = 1225
 
@@ -61,14 +57,10 @@ const scattered: PixelScatter = {
 const turned = new Quaternion()
 const scratch = new Vector3()
 const breeze = new Vector2()
-// The faces a pixel is struck on, front then back, as the medallion lists
-// them: `side` 1 and -1.
+// Front face, then back: the order the medallion stores pixel positions in.
 const SIDES = [1, -1]
 
-// The flop's chain, from the art's spine: light cloth along it, the
-// pom-pom heavy on its end, each point kept inside the rim by as much
-// as its width.
-function flopBuild(center: number, radius: number) {
+function flopChainBuild(center: number, radius: number) {
 	const spine = SANTA_HAT_ART.flopSpine
 	const last = spine.length - 1
 	return {
@@ -78,37 +70,30 @@ function flopBuild(center: number, radius: number) {
 			mass: index === last ? FLOP.pomPom : width * FLOP.clothPerPixel,
 		})),
 		gravity: GRAVITY,
-		sags: FLOP.sags,
-		springiness: FLOP.springiness,
+		sagRadians: FLOP.sagRadians,
+		dampingRatio: FLOP.dampingRatio,
 		drag: FLOP.drag,
-		reaches: spine.map(
+		maxRadii: spine.map(
 			({ width }) => radius - RIM.inset - width / 2 - RIM.clearance,
 		),
 	}
 }
 
-// Where a pixel's column stands on a face: centred between the disc's
-// face and its front, on the front (`side` 1) or the back (-1).
-function columnCentre({ front }: HatVoxel, side: number) {
+function columnCenterZ({ front }: HatVoxel, side: number) {
 	return (side * (COIN_GRID.face + front)) / 2
 }
 
-// Where each pixel rests on the medallion, front face then back, x, y,
-// z in a row: the medallion scatters them from here.
-function restingColumns(voxels: HatVoxel[]) {
+function restPositions(voxels: HatVoxel[]) {
 	return new Float32Array(
 		voxels.flatMap((voxel) =>
 			SIDES.flatMap((side) => {
-				return [voxel.x, voxel.y, columnCentre(voxel, side)]
+				return [voxel.x, voxel.y, columnCenterZ(voxel, side)]
 			}),
 		),
 	)
 }
 
-// Into `out`: a pixel posed at `pose`, its column centred `z` out from
-// the disc, where the medallion's last pose left it: flung from there,
-// swirled round the centre, tumbled about itself.
-function placeScattered(
+function scatteredMatrix(
 	pose: VoxelPose,
 	z: number,
 	{ flung, tumbled: tumble, swirled }: PixelScatter,
@@ -129,26 +114,18 @@ function placeScattered(
 	return out.multiply(tumbled.makeRotationFromEuler(tumbling))
 }
 
-/**
- * The punk's Santa hat, worn in place of its cap on both faces of the
- * coin. The crown and its fur brim sit on the head; the flop hangs off
- * the fold, a chain of cloth swinging under the gravity, hops, turns and
- * breeze it feels in the face's plane, its pixels carried along its
- * spine as it bends, the pom-pom swinging on its end. Worn on the
- * medallion, its pixels scatter and come home with the avatar's; `step`
- * moves the cloth, and the medallion's next pose draws it.
- */
+// The Santa hat, on both faces of the coin. The crown and brim are fixed to the
+// head; the flop is a physics chain driven by gravity, the medallion's motion
+// and pointer wind, and its pixels follow the chain's spine.
 export class SantaHat implements MedallionLayer {
 	readonly name = 'santaHat'
-	/** Its pixels at rest. */
 	readonly voxels: HatVoxel[]
 	readonly rests: Float32Array
 	readonly group = new Group()
 	private readonly medallion: Medallion
 	private readonly forces: FrameForces
 	private readonly chain: FlopChain
-	/** The chain's points up to the pom-pom: the flop's spine. */
-	private readonly flop: Vector2[]
+	private readonly spinePoints: Vector2[]
 	private readonly rigging: Rigging
 	private readonly casts: HatCast[]
 	private readonly wind = { at: new Vector2(), blowing: new Vector2() }
@@ -157,16 +134,16 @@ export class SantaHat implements MedallionLayer {
 		this.medallion = medallion
 		this.forces = new FrameForces(medallion, GRAVITY)
 		const { center, radius } = medallion
-		this.chain = new FlopChain(flopBuild(center, radius))
-		this.flop = this.chain.points.slice(0, -1)
+		this.chain = new FlopChain(flopChainBuild(center, radius))
+		this.spinePoints = this.chain.points.slice(0, -1)
 		const restSpine = new SpineCurve()
 		const spine = new SpineCurve()
-		restSpine.fit(this.flop)
-		spine.fit(this.flop)
-		const restPomPom = this.hangPomPom(restSpine, { x: 0, y: 0, angle: 0 })
+		restSpine.fit(this.spinePoints)
+		spine.fit(this.spinePoints)
+		const restPomPom = this.pomPomPose(restSpine, { x: 0, y: 0, angle: 0 })
 		this.rigging = { spine, pomPom: { ...restPomPom }, restPomPom }
 		this.voxels = hatVoxels(center, restSpine)
-		this.rests = restingColumns(this.voxels)
+		this.rests = restPositions(this.voxels)
 		const random = seededRandom(SEED)
 		this.casts = (['velvet', 'fur', 'lacquer'] as const).map((finish) => {
 			const cast = new HatCast(finish, this.voxels, random)
@@ -175,8 +152,7 @@ export class SantaHat implements MedallionLayer {
 		})
 	}
 
-	/** Air from the pointer, in the scene: it stirs the flop near it. */
-	blow({ x, y, vx, vy }: Gust) {
+	applyWind({ x, y, vx, vy }: Gust) {
 		const { spin, scale } = this.medallion
 		const at = spin.worldToLocal(scratch.set(x, y, 0))
 		this.wind.at.set(at.x, at.y)
@@ -185,20 +161,17 @@ export class SantaHat implements MedallionLayer {
 		this.wind.blowing.set(blowing.x, blowing.y).divideScalar(scale.x)
 	}
 
-	/** Moves the cloth `seconds` on, as the medallion has moved. */
 	step(seconds: number) {
 		this.forces.measure(seconds)
 		this.wind.blowing.multiplyScalar(Math.exp(-WIND.decay * seconds))
 		this.chain.step(seconds, (point, _, out) =>
-			this.forces.at(point, out).add(this.breezeAt(point)),
+			this.forces.accelerationAt(point, out).add(this.windAt(point)),
 		)
-		this.rigging.spine.fit(this.flop)
-		this.hangPomPom(this.rigging.spine, this.rigging.pomPom)
+		this.rigging.spine.fit(this.spinePoints)
+		this.pomPomPose(this.rigging.spine, this.rigging.pomPom)
 	}
 
-	// Each pixel where its rig carries it, then as far out as the
-	// medallion's last pose scattered it, front face and back. Runs every
-	// frame for every pixel, so its loops build nothing.
+	// Runs every frame for every pixel, so it allocates nothing.
 	draw(posed: ScatteredPixels, from: number) {
 		for (const cast of this.casts) {
 			const indices = cast.voxels
@@ -209,8 +182,8 @@ export class SantaHat implements MedallionLayer {
 				for (let face = 0; face < SIDES.length; face++) {
 					const side = SIDES[face]
 					posed.read(from + index * 2 + face, scattered)
-					const z = columnCentre(voxel, side)
-					const matrix = placeScattered(pose, z, scattered, placed)
+					const z = columnCenterZ(voxel, side)
+					const matrix = scatteredMatrix(pose, z, scattered, placed)
 					cast.place(slot, side, matrix, scattered.out)
 				}
 			}
@@ -223,20 +196,18 @@ export class SantaHat implements MedallionLayer {
 		for (const cast of this.casts) cast.dispose()
 	}
 
-	// Into `out`: where the pom-pom hangs off the end of the flop laid
-	// along `spine`, as far off it as the chain's last link is long.
-	private hangPomPom(spine: SpineCurve, out: Hanging) {
+	private pomPomPose(spine: SpineCurve, out: PomPomPose) {
 		const { points } = this.chain
 		const cord = points[points.length - 2]
 		const pomPom = points[points.length - 1]
-		spine.at(spine.length, end)
+		spine.pointAt(spine.length, end)
 		out.x = end.x + pomPom.x - cord.x
 		out.y = end.y + pomPom.y - cord.y
 		out.angle = Math.atan2(pomPom.y - cord.y, pomPom.x - cord.x)
 		return out
 	}
 
-	private breezeAt(point: Vector2) {
+	private windAt(point: Vector2) {
 		const away = point.distanceTo(this.wind.at)
 		const reached = Math.max(0, 1 - away / WIND.reach)
 		return breeze

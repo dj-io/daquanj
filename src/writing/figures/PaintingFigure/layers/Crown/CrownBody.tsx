@@ -3,7 +3,6 @@
 import { Reveal } from '@/writing/figures/PaintingFigure/paint/Reveal'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The gold fill of the crown's three points. */
 export function CrownBody() {
 	return (
 		<Reveal

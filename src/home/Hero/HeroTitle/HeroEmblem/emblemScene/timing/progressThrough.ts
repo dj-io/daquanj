@@ -1,4 +1,3 @@
-/** 0 before `start`, 1 from `start + duration` on, linear between. */
 export function progressThrough(
 	seconds: number,
 	start: number,

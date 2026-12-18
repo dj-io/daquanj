@@ -8,7 +8,6 @@ import { ChartAxisHint } from '@/writing/figures/ChartFigure/ChartAxisHint'
 import { linePlot } from '@/writing/figures/ChartFigure/linePlot'
 import { readChartSpec } from '@/writing/figures/ChartFigure/readChartSpec'
 
-/** A bar, line or scatter chart, titled, with hints on which way is good. */
 export function ChartFigure({ spec }: { spec: Record<string, unknown> }) {
 	const model = readChartSpec(spec)
 	const { axisHints, height } = model

@@ -11,7 +11,6 @@ import { Header } from '@/site/Header/Header'
 import { IntroProvider } from '@/site/intro/IntroProvider'
 import { SITE_URL } from '@/site/siteUrl'
 
-/** The serif for the hero and articles, exposed as `--font-crimson`. */
 const crimsonText = Crimson_Text({
 	weight: ['400', '600', '700'],
 	style: ['normal', 'italic'],
@@ -20,12 +19,10 @@ const crimsonText = Crimson_Text({
 })
 
 const NAME = "Da'Quan Johnson"
-// Plain "Engineer", as the hero says: no prefix to hedge or box it in.
 const TITLE = `${NAME} · Engineer`
 const DESCRIPTION = 'Engineer. Building AI tools and products.'
 const IMAGE = `${SITE_URL}/images/gleam_crypto_punk.jpg`
 
-/** The site's metadata: title, social cards, icons and canonical URL. */
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	title: TITLE,
@@ -66,7 +63,6 @@ export const metadata: Metadata = {
 	alternates: { canonical: SITE_URL },
 }
 
-/** Fixed-scale viewport for phones, and the browser chrome's colour. */
 export const viewport: Viewport = {
 	width: 'device-width',
 	initialScale: 1,
@@ -84,10 +80,6 @@ export const viewport: Viewport = {
 	],
 }
 
-/**
- * Every page: the document and its fonts, analytics, themes, the intro
- * state, the header, then the page.
- */
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
 		<html

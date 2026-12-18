@@ -18,10 +18,7 @@ import type { ChartModel } from '@/writing/figures/ChartFigure/readChartSpec'
 
 const TICK = { fill: CHART_PALETTE.muted, fontSize: 12 }
 
-/**
- * A line or scatter chart, with any overlay lines. A function, not a
- * component, for the same reason as `barPlot`.
- */
+// A function, not a component, for the same reason as `barPlot`.
 export function linePlot(model: ChartModel) {
 	const labels = axisLabels(model)
 

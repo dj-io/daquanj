@@ -3,10 +3,8 @@ import type { ViewSize } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/Embl
 const SHARE_OF_VIEWPORT = { width: 0.72, height: 0.7 }
 const LARGEST_PX = 440
 
-/**
- * The large coin the intro opens on, sized by one rule in CSS for the
- * page and in pixels for the scene: kept together so they can't drift.
- */
+// One sizing rule, in CSS for the page and in pixels for the scene, kept
+// together so they can't drift.
 export const INTRO_STAGE = {
 	className:
 		'absolute inset-0 m-auto ' +

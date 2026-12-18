@@ -4,11 +4,9 @@ import { Text } from '@/ui/primitives/Text'
 
 type PageTitleProps = {
 	children: ReactNode
-	/** Places the title among its siblings. */
 	className?: string
 }
 
-/** A page's `<h1>`: large, bold and tightly set. */
 export function PageTitle({ children, className }: PageTitleProps) {
 	return (
 		<Text

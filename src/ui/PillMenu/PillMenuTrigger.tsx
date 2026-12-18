@@ -4,7 +4,6 @@ import { cn } from '@/ui/cn'
 import { PILL_STYLES } from '@/ui/form/pillStyles'
 import { DropdownMenuTrigger } from '@/ui/shadcn/dropdown-menu'
 
-/** A pill showing the current choice, its chevron flipping while open. */
 export function PillMenuTrigger({
 	children,
 	...props

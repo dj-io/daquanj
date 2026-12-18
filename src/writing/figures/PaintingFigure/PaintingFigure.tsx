@@ -23,32 +23,27 @@ import { Artboard } from '@/ui/media/Artboard'
 
 type PaintingFigureProps = {
 	spec: Record<string, unknown>
-	/** Unique on the page; the figure's filters are named for it. */
+	// Unique on the page; the figure's filters are named for it.
 	id?: string
 }
 
-// How long each stroke takes to draw, and each shape to fade in, in ms.
+// In ms.
 const STROKE_MS = 1850
 const REVEAL_MS = 900
 
-/** The marker hand the painting's labels are scrawled in. */
 const scrawlFont = Permanent_Marker({
 	weight: '400',
 	subsets: ['latin'],
 	display: 'swap',
 })
 
-// A layer's `animationDelay`, in ms; 0 if it has none.
 function delayOf(node: Element) {
 	const ms = Number.parseFloat((node as SVGElement).style.animationDelay)
 	return Number.isFinite(ms) ? ms : 0
 }
 
-/**
- * Paints the picture in the first time it scrolls into view: strokes draw
- * on and shapes fade in, each after its own `animationDelay`. With reduced
- * motion it's shown finished.
- */
+// Paints in the first time it scrolls into view, each stroke and shape after
+// its own `animationDelay`; with reduced motion it's shown finished.
 function usePaintEntrance(
 	svgRef: RefObject<SVGSVGElement | null>,
 	animate: boolean,
@@ -105,10 +100,8 @@ function filterId(id: string, name: string) {
 	return `${id.replace(/[^a-zA-Z0-9_-]+/g, '-')}-${name}`
 }
 
-/**
- * The kit for one painting. `id` keeps its filter ids apart from any other
- * painting on the page (a post's figure and its card can share a page).
- */
+// `id` keeps its filter ids apart from other paintings on the page (a post's
+// figure and its card can share a page).
 function buildPaintKit(id: string, animate: boolean): PaintKit {
 	return {
 		animate,
@@ -122,10 +115,6 @@ function buildPaintKit(id: string, animate: boolean): PaintKit {
 	}
 }
 
-/**
- * A neo-expressionist painting drawn in SVG, layer over layer, that paints
- * itself in when it scrolls into view.
- */
 export function PaintingFigure({ spec, id = 'painting' }: PaintingFigureProps) {
 	const svgRef = useRef<SVGSVGElement>(null)
 	const kit = buildPaintKit(id, asBoolean(spec.animate) ?? true)

@@ -4,7 +4,7 @@ import {
 	type BlogAuthorId,
 } from '@/writing/authors/blogAuthors'
 
-/** An author by id; an unknown id becomes an author named for itself. */
+// An unknown id becomes an author named for itself.
 export function getAuthor(id: string): BlogAuthor {
 	return (
 		BLOG_AUTHORS[id as BlogAuthorId] ?? {

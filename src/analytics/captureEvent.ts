@@ -2,7 +2,6 @@
 
 import posthog from 'posthog-js'
 
-/** Sends an event to PostHog with the session and page attached. */
 export function captureEvent(
 	eventName: string,
 	properties?: Record<string, unknown>,

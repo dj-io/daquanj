@@ -8,7 +8,6 @@ type TabsProps = {
 	children: ReactNode
 }
 
-/** A set of tabs: a `TabsList` of triggers, then a `TabsContent` per tab. */
 export function Tabs({ defaultValue, children }: TabsProps) {
 	const [value, setValue] = useState(defaultValue)
 	return (

@@ -8,18 +8,13 @@ import { HERO_EMAIL_COPY } from '@/home/Hero/HeroTitle/HeroHeading/HeroEmail/her
 import { LETS_TALK_COPY } from '@/site/Header/LetsTalk/letsTalkCopy'
 import { letsTalkInterest } from '@/site/Header/LetsTalk/letsTalkInterest'
 
-// Where it leads: on the home page, to `#contact` and once there back to
-// `#`, which the browser follows in place; anywhere else, to the home
-// page at `#contact`.
+// On the home page it toggles `#contact` in place; elsewhere it links to the
+// home page at `#contact`.
 function hrefFor(onHome: boolean, open: boolean, slug: string) {
 	if (!onHome) return `/#${slug}`
 	return open ? '#' : `#${slug}`
 }
 
-/**
- * The header's invitation to talk: a link to the home page showing your
- * email, and once it shows, back to your heading.
- */
 export function LetsTalk() {
 	const onHome = usePathname() === '/'
 	const hash = useHeroHash()

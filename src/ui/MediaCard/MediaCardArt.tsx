@@ -1,10 +1,6 @@
 import type { ReactNode } from 'react'
 import { Box } from '@/ui/primitives/Box'
 
-/**
- * Artwork cropped to fill the cover: centered a little high and drawn wider
- * than the frame, on near-black, easing larger on hover.
- */
 export function MediaCardArt({ children }: { children: ReactNode }) {
 	return (
 		<Box

@@ -11,10 +11,8 @@ type FloatingBarActionProps = {
 	| { onClick: () => void; href?: never }
 )
 
-/**
- * An item in a floating bar: a link with `href`, a button with `onClick`, or,
- * with neither, a dimmed label for a step that isn't there.
- */
+// A link with `href`, a button with `onClick`, or with neither a dimmed label
+// for a step that isn't there.
 export function FloatingBarAction({ href, onClick, children }: FloatingBarActionProps) {
 	if (href) {
 		return (

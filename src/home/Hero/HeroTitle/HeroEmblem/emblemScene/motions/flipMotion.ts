@@ -4,7 +4,7 @@ import type { Motion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motion
 import { dampedSpring } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/dampedSpring'
 import { progressThrough } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/progressThrough'
 
-/** A hop, its height in medallion diameters, its timing in seconds. */
+// Height in medallion diameters, timing in seconds.
 type Hop = { height: number; start: number; duration: number }
 
 const FLIPS = {
@@ -29,10 +29,8 @@ const FLIPS = {
 
 export type FlipMood = keyof typeof FLIPS
 
-/**
- * Hops out of the slot and turns about its upright axis on a spring, so
- * it overshoots and rocks back like something with weight.
- */
+// Turns on a damped spring, so it overshoots and rocks back like something with
+// weight.
 export function flipMotion(
 	medallion: Medallion,
 	layout: EmblemLayout,
@@ -55,7 +53,6 @@ export function flipMotion(
 	}
 }
 
-// Up and down in a half sine.
 function hopHeight({ height, start, duration }: Hop, elapsed: number) {
 	const progress = progressThrough(elapsed, start, duration)
 	return height * Math.sin(Math.PI * progress)

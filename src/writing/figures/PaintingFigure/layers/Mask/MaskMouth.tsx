@@ -4,7 +4,6 @@ import { Reveal } from '@/writing/figures/PaintingFigure/paint/Reveal'
 import { Stroke } from '@/writing/figures/PaintingFigure/paint/Stroke'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The mask's mouth: its dark fill, teeth and lip line. */
 export function MaskMouth() {
 	return (
 		<>

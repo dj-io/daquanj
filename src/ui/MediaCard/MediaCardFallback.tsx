@@ -1,7 +1,6 @@
 import { Stack } from '@/ui/primitives/Stack'
 import { Text } from '@/ui/primitives/Text'
 
-/** A cover with no picture: a label in serif on a dark gradient. */
 export function MediaCardFallback({ label }: { label: string }) {
 	return (
 		<Stack

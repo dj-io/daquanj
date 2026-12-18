@@ -1,7 +1,5 @@
-/**
- * The site's origin, without a trailing slash: the configured URL, the
- * Vercel deployment, or local.
- */
+// Without a trailing slash: the configured URL, then the Vercel deployment,
+// then local.
 export const SITE_URL = (
 	process.env.NEXT_PUBLIC_SITE_URL ||
 	(process.env.VERCEL_URL

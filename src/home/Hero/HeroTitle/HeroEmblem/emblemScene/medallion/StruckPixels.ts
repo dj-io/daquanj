@@ -37,17 +37,12 @@ function voxelMaterial(finish: PixelFinish) {
 	return material
 }
 
-/**
- * Pixel art struck on the medallion as cubes standing proud of its
- * faces, one instanced mesh to a finish: the avatar, or the cap it
- * wears. Its rests may move, as pupils do; it draws each pixel where the
- * medallion's last pose left it.
- */
+// One instanced mesh per finish. Rests can change after construction (pupils
+// move), so `draw` reads them every frame.
 export class StruckPixels implements MedallionLayer {
 	readonly name: string
 	readonly rests: Float32Array
 	readonly group = new Group()
-	/** Per pixel: which mesh casts it, its slot there, and its colour. */
 	protected readonly meshes: InstancedMesh[]
 	protected readonly meshOf: Uint8Array
 	protected readonly slotOf: Uint16Array
@@ -62,7 +57,7 @@ export class StruckPixels implements MedallionLayer {
 			const count = cells.filter(({ ink }) => ink.finish === finish).length
 			const mesh = new InstancedMesh(this.cube, voxelMaterial(finish), count)
 			mesh.castShadow = mesh.receiveShadow = true
-			// Scattered voxels leave the bounds three measured at rest.
+			// Scattered voxels leave the bounding sphere three computed at rest.
 			mesh.frustumCulled = false
 			return mesh
 		})

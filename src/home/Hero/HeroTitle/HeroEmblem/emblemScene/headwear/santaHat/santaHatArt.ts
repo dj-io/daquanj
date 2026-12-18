@@ -1,34 +1,13 @@
 import type { PixelInk } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/PixelArt'
 
-/**
- * How a layer's pixels move: with the head, along the flop as it bends,
- * or with the pom-pom on the flop's end.
- */
 export type HatRig = 'head' | 'flop' | 'pomPom'
 
-/**
- * One layer of the hat, drawn on the punk's grid (rows top down, `.`
- * where the layer is empty) and stood off the face as a relief: its
- * edge `edge` pixels proud of the punk's own pixels, swelling to `edge +
- * swell` where it's `reach` pixels in from its silhouette, round like
- * stuffed cloth.
- */
 export type HatLayer = {
 	rig: HatRig
 	rows: string[]
 	relief: { edge: number; swell: number; reach: number }
 }
 
-/**
- * A Santa hat for the punk, worn in place of its cap and sculpted in
- * layers, back to front. The velvet crown sits on the head under a
- * thick fur brim at the brow line. Its top folds over to the right and
- * hangs down behind the head as the flop, a crease of crushed pile
- * along the fold, and ends in a fur pom-pom at ear level. The flop's
- * spine runs down its middle from the fold, in the grid's columns and
- * rows; its last point is the pom-pom's centre. Inks are the punk's
- * black lacquer outline, red velvet, its crease and white fur.
- */
 export const SANTA_HAT_ART = {
 	palette: {
 		k: { color: '#000000', finish: 'lacquer' },
@@ -106,7 +85,7 @@ export const SANTA_HAT_ART = {
 			],
 		},
 	] as HatLayer[],
-	/** Through the fold and down the flop; the last point is the pom-pom. */
+	// The last point is the pom-pom's centre.
 	flopSpine: [
 		{ column: 10.6, row: 2.2, width: 2 },
 		{ column: 12.6, row: 2.4, width: 2 },

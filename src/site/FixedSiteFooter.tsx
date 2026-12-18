@@ -7,11 +7,6 @@ import { INTRO_FADE } from '@/site/intro/introFade'
 import { useIntroOver } from '@/site/intro/useIntroOver'
 import { SiteFooter } from '@/site/SiteFooter/SiteFooter'
 
-/**
- * The footer pinned to the bottom of the viewport, sunk into a fade: the
- * page frosts behind it and a veil of the page's colour lies over it. All
- * fade in once the intro is over.
- */
 export function FixedSiteFooter() {
 	const reduceMotion = usePrefersReducedMotion()
 	const shown = useIntroOver()

@@ -1,8 +1,4 @@
-/**
- * The statement the hero turns to when a visitor asks to talk: the `#`
- * that shows it, the address it gives (set `NEXT_PUBLIC_CONTACT_EMAIL` to
- * publish one), and its words.
- */
+// Set `NEXT_PUBLIC_CONTACT_EMAIL` to publish an address.
 export const HERO_EMAIL_COPY = {
 	slug: 'contact',
 	address: process.env.NEXT_PUBLIC_CONTACT_EMAIL,

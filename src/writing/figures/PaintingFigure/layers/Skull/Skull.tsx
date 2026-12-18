@@ -7,7 +7,6 @@ import { SkullNose } from '@/writing/figures/PaintingFigure/layers/Skull/SkullNo
 import { SkullSpikes } from '@/writing/figures/PaintingFigure/layers/Skull/SkullSpikes'
 import { SkullTeeth } from '@/writing/figures/PaintingFigure/layers/Skull/SkullTeeth'
 
-/** The upper-left skull: green-eyed, spiked, skeletal. */
 export function Skull() {
 	return (
 		<>

@@ -12,25 +12,17 @@ import { useHeroHash } from '@/home/Hero/useHeroHash'
 
 type ProjectRowProps = {
 	introComplete: boolean
-	/** The project the URL's `#` picks and its link, or none. */
 	onPick: (pick?: ProjectPick) => void
 }
 
 type ProjectName = keyof typeof PROJECT_ICON_MAP
 
-// The project's name as a URL fragment: `per-scholas`.
 function projectSlug(project: Project) {
 	return project.name.toLowerCase().replaceAll(' ', '-')
 }
 
-/**
- * The hero's row of projects as links to themselves on this page, a
- * column on phones, each in its brand's colour under the pointer. Each is
- * a plain `#` link the browser follows: to the project, turning the hero
- * to it, or, once picked, to `#`, turning it back; so a pick can be
- * shared, and Back steps through them. The project's own site is linked
- * from the statement the hero turns to.
- */
+// Each project is a plain `#` link the browser follows, so a pick can be shared
+// and Back steps through picks.
 export function ProjectRow({ introComplete, onPick }: ProjectRowProps) {
 	const hash = useHeroHash()
 	const picked = PROJECTS.find((project) => projectSlug(project) === hash)
@@ -41,7 +33,7 @@ export function ProjectRow({ introComplete, onPick }: ProjectRowProps) {
 		onPick(picked && element ? { project: picked, element } : undefined)
 	}, [picked, onPick])
 
-	// Picked, its link goes back to your heading.
+	// A picked project's link returns to your heading.
 	const hrefOf = (project: Project) =>
 		project === picked ? '#' : (`#${projectSlug(project)}` as const)
 

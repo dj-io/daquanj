@@ -6,11 +6,9 @@ import { SwatchLabel } from '@/ui/SwatchButton/SwatchLabel'
 type SwatchButtonProps = {
 	label: string
 	swatch: ComponentProps<typeof SwatchFrame>['swatch']
-	/** Places the action among its siblings. */
 	className?: string
 } & Omit<ComponentProps<typeof Button>, 'className'>
 
-/** A coloured square beside a bold, uppercase text button. */
 export function SwatchButton({
 	label,
 	swatch,

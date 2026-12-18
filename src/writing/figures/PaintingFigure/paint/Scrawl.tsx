@@ -7,15 +7,14 @@ type ScrawlProps = {
 	x: number
 	y: number
 	color: string
-	/** Font size, in SVG units. */
+	// In SVG units.
 	size: number
-	/** Degrees the word leans, turning about where it's written. */
+	// Degrees, turning about where it's written.
 	tilt?: number
 	delay?: number
 	children: ReactNode
 } & Omit<SVGProps<SVGTextElement>, 'x' | 'y' | 'fill' | 'fontSize'>
 
-/** A word scrawled onto the painting in marker, fading in on its cue. */
 export function Scrawl({ x, y, color, size, tilt, delay, children, ...props }: ScrawlProps) {
 	return (
 		<Reveal

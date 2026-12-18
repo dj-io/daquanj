@@ -3,7 +3,6 @@
 import { usePaintKit } from '@/writing/figures/PaintingFigure/paint/usePaintKit'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The raw canvas: the object on the page, not a UI panel. */
 export function Canvas() {
 	const { grain } = usePaintKit()
 	return (

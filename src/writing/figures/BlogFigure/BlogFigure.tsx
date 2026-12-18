@@ -12,10 +12,8 @@ type BlogFigureProps = {
 	priority?: boolean
 }
 
-/**
- * A figure in a post, with its caption below. Compasses carry their own
- * label; paintings and images get centered credit lines.
- */
+// Compasses carry their own label; paintings and images get centred credit
+// lines.
 export function BlogFigure({ id, record, caption, priority }: BlogFigureProps) {
 	if (!record) throw new Error(`Unknown figure "${id}"`)
 

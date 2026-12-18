@@ -2,7 +2,6 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
 
-/** A numbered list in a post. */
 export function ProseNumberedList({ className, ...props }: ComponentProps<'ol'>) {
 	return (
 		<Box

@@ -8,7 +8,6 @@ type DataTableHeadProps = {
 	children: ReactNode
 }
 
-/** A column heading: small, bold, spaced capitals. */
 export function DataTableHead({ align, children }: DataTableHeadProps) {
 	return (
 		<TableHead

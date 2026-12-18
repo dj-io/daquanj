@@ -3,11 +3,10 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 
 type CircleImageProps = ComponentProps<typeof Image> & {
-	/** Hidden still holds its place, for something drawn over it a while. */
+	// Hidden, it still holds its place for something drawn over it.
 	shown?: boolean
 }
 
-/** An image cropped to a circle; `className` sizes it. */
 export function CircleImage({
 	alt,
 	className,

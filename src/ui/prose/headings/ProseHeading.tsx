@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 import { Text } from '@/ui/primitives/Text'
 
-/** A post's `##` heading; the table of contents links here. */
+// The table of contents links here.
 export function ProseHeading({ className, ...props }: ComponentProps<'h2'>) {
 	return (
 		<Text

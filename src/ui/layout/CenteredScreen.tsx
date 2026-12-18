@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Stack } from '@/ui/primitives/Stack'
 
-/** A `<main>` at least a screen tall, its content in the middle. */
 export function CenteredScreen({ children }: { children: ReactNode }) {
 	return (
 		<Stack

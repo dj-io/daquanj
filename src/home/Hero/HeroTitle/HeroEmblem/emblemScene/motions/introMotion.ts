@@ -17,31 +17,25 @@ import {
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/random/seededRandom'
 import { progressThrough } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/progressThrough'
 
-// Seeded so every visit scatters the same way: the first frame is
-// prerendered as the page's poster (`bun run posters`). Each pixel draws
-// from its own stream, mixed with its own seed, so what the avatar wears
-// never moves the rest. Change the seed, the spread or the look, and
-// render the posters again.
+// Seeded so every visit scatters the same way: the first frame is prerendered
+// as the page's poster (`bun run posters`). Each pixel has its own random
+// stream, so headwear never changes how the avatar scatters. Changing the seed,
+// spread or look means re-rendering the posters.
 const SEED = 1884
 
 const HOMECOMING_SECONDS = { first: 0.35, last: 0.8, duration: 0.85 }
 const SWIRL_RADIANS = { atStart: 0.4, perSecond: 0.6 }
 const SPIN = { start: 1.4, frequency: 9, damping: 0.5 }
 const SHRINK_SECONDS = { start: 2.4, duration: 1 }
-// On screen, in coin diameters out from the centre, inside the poster's
-// bleed; depth in eye distances, behind the page (-) to toward the eye.
+// Screen spread in coin diameters from the centre, inside the poster's bleed;
+// depth in eye distances, negative behind the page.
 const SPREAD = {
 	outInCoins: { least: 0.7, most: 1.5 },
 	strayRadians: 0.45,
 	depthInEyes: { least: -0.5, most: 0.35 },
 }
 
-/**
- * The intro: the pixels, the avatar's and what it wears, hang scattered
- * round the empty coin from the first paint, swirl home to form it,
- * which spins to rest and then shrinks into its slot. `onShrinking`
- * fires as the shrink begins.
- */
+// `onShrinking` fires as the shrink into the slot begins.
 export function introMotion(
 	medallion: Medallion,
 	layout: EmblemLayout,
@@ -51,7 +45,7 @@ export function introMotion(
 	const randoms = Array.from(medallion.seeds, (seed) =>
 		seededRandom(SEED ^ seed),
 	)
-	const scatter = spreadScatter(medallion, layout.viewport(), start, randoms)
+	const scatter = introScatter(medallion, layout.viewport(), start, randoms)
 	const { first, last, duration } = HOMECOMING_SECONDS
 	const homeStarts = Float32Array.from(randoms, (random) =>
 		random(first, last),
@@ -59,11 +53,11 @@ export function introMotion(
 	let shrinking = false
 
 	return (elapsed) => {
-		const home = (voxel: number) =>
+		const homeProgress = (voxel: number) =>
 			EASE.outCubic(progressThrough(elapsed, homeStarts[voxel], duration))
-		medallion.pose(
+		medallion.scatterPixels(
 			scatter,
-			(voxel) => 1 - home(voxel),
+			(voxel) => 1 - homeProgress(voxel),
 			SWIRL_RADIANS.atStart + SWIRL_RADIANS.perSecond * elapsed,
 		)
 
@@ -76,17 +70,16 @@ export function introMotion(
 			shrinking = true
 			onShrinking()
 		}
-		medallion.place(blend(start, layout.slot(), EASE.outQuint(shrunk)))
+		medallion.place(blendPlacement(start, layout.slot(), EASE.outQuint(shrunk)))
 		const spun = dampedSpring(Math.max(0, elapsed - SPIN.start), SPIN)
 		medallion.spin.rotation.set(0, 2 * Math.PI * spun, 0)
 		return shrunk < 1
 	}
 }
 
-// Each pixel placed on screen out round the coin, by its own `randoms`.
-// One nearer the eye is drawn bigger, so it sits nearer the middle by
-// the same ratio to land on the same spot on screen.
-function spreadScatter(
+// Pixels nearer the eye render bigger, so they're placed proportionally nearer
+// the middle to land on the same spot on screen.
+function introScatter(
 	{ rests, count, radius }: Medallion,
 	viewport: ViewSize,
 	start: Placement,
@@ -119,11 +112,15 @@ function spreadScatter(
 	return { offsets, tumbles }
 }
 
-function blend(from: Placement, to: Placement, amount: number): Placement {
-	const mix = (a: number, b: number) => a + (b - a) * amount
+function blendPlacement(
+	from: Placement,
+	to: Placement,
+	amount: number,
+): Placement {
+	const lerp = (a: number, b: number) => a + (b - a) * amount
 	return {
-		x: mix(from.x, to.x),
-		y: mix(from.y, to.y),
-		diameter: mix(from.diameter, to.diameter),
+		x: lerp(from.x, to.x),
+		y: lerp(from.y, to.y),
+		diameter: lerp(from.diameter, to.diameter),
 	}
 }

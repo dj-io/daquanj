@@ -7,7 +7,6 @@ type BrandInkProps = {
 	children: ReactNode
 }
 
-/** Text set in a brand's own colour, which follows the theme. */
 export function BrandInk({ brand, children }: BrandInkProps) {
 	return (
 		<Text

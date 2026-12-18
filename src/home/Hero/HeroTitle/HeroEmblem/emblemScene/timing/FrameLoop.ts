@@ -1,14 +1,10 @@
-/** One frame: its time, and the seconds since the last. */
 type OnFrame = (now: number, seconds: number) => void
 
-// After a stall or a hidden tab, a frame moves time on no more than this.
+// After a stall or a hidden tab, one frame advances time by at most this.
 const LONGEST_FRAME_SECONDS = 1 / 20
 
-/**
- * Calls `onFrame` every animation frame once started, but only while
- * `element` is on screen: off it, it stops asking for frames; back on,
- * it calls `onResume` and carries on.
- */
+// Only requests frames while `element` is on screen; when it returns, calls
+// `onResume` and continues.
 export class FrameLoop {
 	private readonly onFrame: OnFrame
 	private readonly visibility: IntersectionObserver
@@ -16,7 +12,6 @@ export class FrameLoop {
 	private onScreen = true
 	private request = 0
 	private lastFrameAt = 0
-	// An arrow, so it keeps `this` as the browser calls it.
 	private readonly tick = (now: number) => {
 		const elapsed = (now - this.lastFrameAt) / 1000
 		this.lastFrameAt = now
@@ -35,7 +30,6 @@ export class FrameLoop {
 		this.visibility.observe(element)
 	}
 
-	/** Runs it from now on, if it isn't already. */
 	start() {
 		this.started = true
 		if (this.request || !this.onScreen) return

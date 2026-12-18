@@ -1,4 +1,3 @@
-/** Someone who writes here. */
 export type BlogAuthor = {
 	id: string
 	name: string
@@ -7,7 +6,6 @@ export type BlogAuthor = {
 	image?: string
 }
 
-/** Everyone who writes here, by id. */
 export const BLOG_AUTHORS = {
 	'daquan-johnson': {
 		id: 'daquan-johnson',
@@ -18,5 +16,4 @@ export const BLOG_AUTHORS = {
 	},
 } as const satisfies Record<string, BlogAuthor>
 
-/** An author's id. */
 export type BlogAuthorId = keyof typeof BLOG_AUTHORS

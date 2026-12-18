@@ -11,7 +11,6 @@ type ArticleBylineProps = {
 	post: Pick<BlogPostMeta, 'date' | 'readingTime' | 'authors'>
 }
 
-/** Who wrote the post, when, and how long it takes to read. */
 export function ArticleByline({ post }: ArticleBylineProps) {
 	return (
 		<Stack direction='row' align='center' className='mt-5 gap-2.5'>

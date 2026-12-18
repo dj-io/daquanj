@@ -12,17 +12,15 @@ import { HeroEmail } from '@/home/Hero/HeroTitle/HeroHeading/HeroEmail/HeroEmail
 
 type HeroHeadingProps = {
 	visible: boolean
-	/** The project picked, whose statement it shows in place of yours. */
 	project?: Project
-	/** Whether it's turned to your email, to talk. */
-	talking: boolean
+	showingEmail: boolean
 }
 
 const SELF = 'self'
 const EMAIL = 'email'
 
-// Yours first: it sets the heading's size, and the longer statements run
-// past it above and below without moving anything.
+// Yours first: it sets the heading's size, and longer statements run past it
+// above and below without moving anything.
 const STATEMENTS = [
 	{
 		key: SELF,
@@ -35,12 +33,12 @@ const STATEMENTS = [
 	{ key: EMAIL, node: <HeroEmail /> },
 ]
 
-/**
- * The hero's heading, rising in after the avatar: your statement, the
- * picked project's, or your email.
- */
-export function HeroHeading({ visible, project, talking }: HeroHeadingProps) {
-	const active = talking ? EMAIL : (project?.name ?? SELF)
+export function HeroHeading({
+	visible,
+	project,
+	showingEmail,
+}: HeroHeadingProps) {
+	const active = showingEmail ? EMAIL : (project?.name ?? SELF)
 
 	return (
 		<RiseIn

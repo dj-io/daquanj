@@ -6,7 +6,6 @@ import { Animated } from '@/writing/figures/PaintingFigure/paint/Animated'
 import { usePaintKit } from '@/writing/figures/PaintingFigure/paint/usePaintKit'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** Scrawled labels: cramped, rotated, struck through, repeated. */
 export function ScrawledLabels() {
 	const { stick } = usePaintKit()
 	return (

@@ -3,7 +3,6 @@ import { QuietLink } from '@/ui/primitives/QuietLink'
 import { Text } from '@/ui/primitives/Text'
 import type { BlogAuthor } from '@/writing/authors/blogAuthors'
 
-/** The authors' names, comma separated, each linked if it has a page. */
 export function BylineAuthors({ authors }: { authors: BlogAuthor[] }) {
 	return (
 		<Text tone='default' weight='medium'>

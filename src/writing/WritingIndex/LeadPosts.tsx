@@ -9,7 +9,6 @@ type LeadPostsProps = {
 	tiles: BlogPostMeta[]
 }
 
-/** The newest post as a big card, then up to two more as tiles. */
 export function LeadPosts({ lead, tiles }: LeadPostsProps) {
 	return (
 		<Box className='space-y-4'>

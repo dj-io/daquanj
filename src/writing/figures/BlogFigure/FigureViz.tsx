@@ -13,7 +13,7 @@ type FigureVizProps = {
 	priority?: boolean
 }
 
-/** The drawing for a figure's kind. Throws for a kind it can't draw. */
+// Throws for a kind it can't draw.
 export function FigureViz({ id, record, priority }: FigureVizProps) {
 	switch (record.kind) {
 		case 'painting':

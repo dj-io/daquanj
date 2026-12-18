@@ -16,7 +16,7 @@ import { buildArticleMarkdown } from '@/writing/posts/read/buildArticleMarkdown'
 import { parseFrontmatter } from '@/writing/posts/read/parseFrontmatter'
 import { readingStats } from '@/writing/posts/read/readingStats'
 
-/** Reads, checks and derives everything about one post. Throws if invalid. */
+// Throws if invalid.
 export function readArticleFile(slug: string): BlogPost {
 	const raw = readJson(slug)
 	const frontmatter = parseFrontmatter(objectOrEmpty(raw.frontmatter), slug)
@@ -67,7 +67,7 @@ export function readArticleFile(slug: string): BlogPost {
 	}
 }
 
-// The post's article.json, which must name the folder it sits in.
+// article.json must name the folder it sits in.
 function readJson(slug: string) {
 	const file = path.join(BLOG_DIRECTORY, slug, 'article.json')
 	let raw: Record<string, unknown>

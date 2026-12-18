@@ -1,4 +1,3 @@
-/** A post's front matter, checked and filled in. */
 export type ArticleFrontmatter = {
 	title: string
 	description: string

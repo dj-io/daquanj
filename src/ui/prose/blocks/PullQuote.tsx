@@ -2,7 +2,6 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
 
-/** A quote set off from the prose: a serif italic beside an accent rule. */
 export function PullQuote({ className, ...props }: ComponentProps<'blockquote'>) {
 	return (
 		<Box

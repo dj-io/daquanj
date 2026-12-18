@@ -1,7 +1,7 @@
 import { getAuthor } from '@/writing/authors/getAuthor'
 import type { ArticleFrontmatter } from '@/writing/posts/model/ArticleFrontmatter'
 
-/** A post as served at /writing/<slug>/index.md, front matter first. */
+// Served at /writing/<slug>/index.md, front matter first.
 export function buildArticleMarkdown(
 	frontmatter: ArticleFrontmatter,
 	body: string,

@@ -14,12 +14,9 @@ import { pageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
 // Past 2x, extra pixels cost fill rate nobody can see.
 const MOST_PIXEL_RATIO = 2
 
-/**
- * Draws the scene on `canvas` as a window onto the page it's laid out
- * on: the camera looks through wherever the canvas is now, so moving or
- * resizing it moves nothing in the scene. Throws when the browser has
- * no WebGL.
- */
+// The camera looks through wherever the canvas currently is, so moving or
+// resizing the canvas never moves anything in the scene. Throws when WebGL is
+// unavailable.
 export class PageRenderer {
 	readonly renderer: WebGLRenderer
 	private readonly canvas: HTMLCanvasElement
@@ -36,10 +33,6 @@ export class PageRenderer {
 		this.renderer = renderer
 	}
 
-	/**
-	 * Draws `scene` through the canvas, the eye straight in front of
-	 * `focus`, as far off as `viewport` sets.
-	 */
 	render(scene: Scene, focus: Object3D, viewport: ViewSize) {
 		const frame = pageBox(this.canvas)
 		this.renderer.getSize(this.size)
@@ -51,7 +44,7 @@ export class PageRenderer {
 		this.renderer.render(scene, this.camera)
 	}
 
-	/** Compiles every shader `scene` needs, so no frame stalls on one. */
+	// Compiles every shader up front so no frame stalls on one.
 	compile(scene: Scene) {
 		return this.renderer.compileAsync(scene, this.camera)
 	}

@@ -3,7 +3,6 @@
 import { Reveal } from '@/writing/figures/PaintingFigure/paint/Reveal'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The skull's row of teeth. */
 export function SkullTeeth() {
 	return (
 		<>

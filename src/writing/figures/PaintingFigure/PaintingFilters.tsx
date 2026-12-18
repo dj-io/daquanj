@@ -2,7 +2,6 @@
 
 import { usePaintKit } from '@/writing/figures/PaintingFigure/paint/usePaintKit'
 
-/** The painting's SVG filters: paper grain, the wobble of a paint stick, thick impasto, and glow. */
 export function PaintingFilters() {
 	const { grain, stick, impasto, glow } = usePaintKit()
 	return (

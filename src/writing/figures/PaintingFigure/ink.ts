@@ -1,4 +1,4 @@
-/** The painting's pigments: raw colours, since this is artwork. */
+// Raw colours, not theme tokens: this is artwork.
 export const INK = {
 	canvas: '#EFE6D2',
 	canvasEdge: '#CDBF9E',

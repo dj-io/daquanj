@@ -5,7 +5,6 @@ import type { BlogPost } from '@/writing/posts/model/BlogPost'
 import { getAllPosts } from '@/writing/posts/query/getAllPosts'
 import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 
-/** The writing section's RSS feed. */
 export function GET() {
 	const posts = getAllPosts()
 	const latest = posts[0] ? toUtcDate(posts[0].date) : new Date()

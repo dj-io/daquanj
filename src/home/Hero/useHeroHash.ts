@@ -11,12 +11,9 @@ function currentHash() {
 	return decodeURIComponent(window.location.hash.slice(1))
 }
 
-/**
- * What the home page's hero shows, as the URL's `#` names it: a
- * project's slug (`grit`), your email (`contact`), or nothing for your
- * heading. The URL holds it, so any of them can be linked to. Empty on
- * the server, which has no `#`.
- */
+// The URL's `#` decides what the hero shows: a project slug (`grit`), `contact`
+// for your email, or nothing for your heading, so any of them can be linked to.
+// Empty on the server, which has no `#`.
 export function useHeroHash() {
 	return useSyncExternalStore(subscribe, currentHash, () => '')
 }

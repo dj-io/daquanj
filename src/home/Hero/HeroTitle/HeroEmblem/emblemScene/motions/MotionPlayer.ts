@@ -2,10 +2,8 @@ import type { Motion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motion
 
 type Playing = { motion: Motion; startedAt: number; finish: () => void }
 
-/**
- * Plays one motion at a time: `play` poses its first frame at once,
- * `step` poses it each frame after, and its promise resolves as it ends.
- */
+// `play` poses the first frame immediately and `step` poses each frame after;
+// the promise resolves when the motion ends.
 export class MotionPlayer {
 	private current: Playing | undefined
 
@@ -13,7 +11,6 @@ export class MotionPlayer {
 		return this.current !== undefined
 	}
 
-	/** Starts `motion` now; resolves once it has run its course. */
 	play(motion: Motion) {
 		return new Promise<void>((finish) => {
 			this.current = { motion, startedAt: performance.now(), finish }
@@ -21,10 +18,7 @@ export class MotionPlayer {
 		})
 	}
 
-	/**
-	 * Poses the motion playing at `now`, ending it once it's done. Returns
-	 * whether one played.
-	 */
+	// Returns whether a motion played.
 	step(now: number) {
 		const { current } = this
 		if (!current) return false

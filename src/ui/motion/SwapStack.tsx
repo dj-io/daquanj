@@ -2,19 +2,14 @@ import type { ReactNode } from 'react'
 import { cn } from '@/ui/cn'
 
 type SwapStackProps = {
-	/** The key of the item shown. */
 	active: string
-	/** The first sets the size; the rest may run past it, above and below. */
+	// The first sets the size; the rest may run past it above and below.
 	items: { key: string; node: ReactNode }[]
 }
 
-/**
- * Items laid in one place, one shown at a time, swapping at once. The
- * first item sets its size, shown or not, and the rest are centred on it,
- * running past it evenly above and below if they're longer, so swapping
- * never moves anything around it. Hidden items are inert: no clicks, no
- * focus, nothing read out.
- */
+// The first item sets the size, shown or not, and longer items are centred on
+// it, so swapping never moves anything around it. Hidden items are inert: no
+// clicks, no focus, nothing read out.
 export function SwapStack({ active, items }: SwapStackProps) {
 	return (
 		<span className='relative block'>

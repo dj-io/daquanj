@@ -3,7 +3,6 @@
 import { Stroke } from '@/writing/figures/PaintingFigure/paint/Stroke'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The line of the skull's jaw. */
 export function SkullJaw() {
 	return (
 		<Stroke as='line'

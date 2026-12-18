@@ -3,12 +3,10 @@ import { Text } from '@/ui/primitives/Text'
 
 type SortButtonProps = {
 	label: string
-	/** How the table is sorted by this column, if it is. */
 	direction?: 'asc' | 'desc'
 	onSort: () => void
 }
 
-/** A column heading that sorts the table, with an arrow for its order. */
 export function SortButton({ label, direction, onSort }: SortButtonProps) {
 	const arrow = direction === 'asc' ? '↑' : direction === 'desc' ? '↓' : '↕'
 

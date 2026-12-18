@@ -5,13 +5,11 @@ import { Text } from '@/ui/primitives/Text'
 type StatGridCellProps = {
 	label?: string
 	value?: string
-	/** The change, under the value. */
 	delta?: string
 	first: boolean
 	last: boolean
 }
 
-/** A stat's label, value and change, ruled off from its neighbours. */
 export function StatGridCell({ label, value, delta, first, last }: StatGridCellProps) {
 	return (
 		<Box

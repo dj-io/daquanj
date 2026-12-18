@@ -1,27 +1,23 @@
 import type { Vector2 } from 'three'
 
-/** A place on the curve: where, which way it runs, how sharply it bends. */
 export type CurvePoint = {
 	x: number
 	y: number
 	angle: number
-	/** Radians it turns per pixel along it, anticlockwise positive. */
+	// Radians turned per pixel of length, anticlockwise positive.
 	bend: number
 }
 
-// Pixels between samples along it: fine enough that a pixel's place on
-// it is read to a tenth of a pixel.
+// Sample spacing in pixels: fine enough to place pixels to a tenth of a pixel.
 const SPACING = 0.1
-// Per sample: x, y, angle, bend.
+// Values per sample: x, y, angle, bend.
 const STRIDE = 4
 
 const heading = { angle: 0, bend: 0 }
 
-// Into `heading`: the direction `along` the curve, turning evenly from
-// one link's middle to the next's, and how fast it turns there. It scans
-// from the first link every time: a flop has too few links for a cursor
-// carried from one read to the next to pay for itself (measured, at 8).
-function steer(angles: number[], middles: number[], along: number) {
+// Scans from the first link on every read: with about 8 links, carrying a
+// cursor between reads measured slower.
+function headingAt(angles: number[], middles: number[], along: number) {
 	heading.bend = 0
 	if (along <= middles[0]) {
 		heading.angle = angles[0]
@@ -39,9 +35,7 @@ function steer(angles: number[], middles: number[], along: number) {
 	return heading
 }
 
-// The `offset`th value of the sample starting at `from`, `share` of the
-// way on to the next sample's.
-function readBetween(
+function interpolateSample(
 	samples: Float32Array,
 	from: number,
 	offset: number,
@@ -51,19 +45,15 @@ function readBetween(
 	return here + (samples[from + STRIDE + offset] - here) * share
 }
 
-/**
- * A smooth curve through a chain of points, as a rod would lie through
- * them: its direction turns steadily from one link's middle to the
- * next's, so its bend is continuous, and it's as long as the chain.
- * Read anywhere along it, by length from its start, with `at`.
- */
+// A smooth curve through the chain's points, as a bent rod would lie: its
+// direction changes linearly between link midpoints, so curvature is
+// continuous, and its length equals the chain's.
 export class SpineCurve {
 	length = 0
 	private samples = new Float32Array(0)
 	private readonly angles: number[] = []
 	private readonly middles: number[] = []
 
-	/** Lays the curve through `points`, first to last. */
 	fit(points: Vector2[]) {
 		const { angles, middles } = this
 		angles.length = middles.length = 0
@@ -88,19 +78,18 @@ export class SpineCurve {
 		let { x, y } = points[0]
 		for (let sample = 0; sample < count; sample++) {
 			const at = sample * STRIDE
-			const { angle, bend } = steer(angles, middles, sample * spacing)
+			const { angle, bend } = headingAt(angles, middles, sample * spacing)
 			this.samples[at] = x
 			this.samples[at + 1] = y
 			this.samples[at + 2] = angle
 			this.samples[at + 3] = bend
-			const ahead = steer(angles, middles, (sample + 0.5) * spacing).angle
+			const ahead = headingAt(angles, middles, (sample + 0.5) * spacing).angle
 			x += Math.cos(ahead) * spacing
 			y += Math.sin(ahead) * spacing
 		}
 	}
 
-	/** Where it is `along` pixels from its start, held to its ends. */
-	at(along: number, out: CurvePoint) {
+	pointAt(along: number, out: CurvePoint) {
 		const { samples } = this
 		const last = samples.length / STRIDE - 1
 		const held = Math.min(Math.max(along, 0), this.length)
@@ -108,15 +97,14 @@ export class SpineCurve {
 		const index = Math.min(Math.floor(place), last - 1)
 		const share = place - index
 		const from = index * STRIDE
-		out.x = readBetween(samples, from, 0, share)
-		out.y = readBetween(samples, from, 1, share)
-		out.angle = readBetween(samples, from, 2, share)
-		out.bend = readBetween(samples, from, 3, share)
+		out.x = interpolateSample(samples, from, 0, share)
+		out.y = interpolateSample(samples, from, 1, share)
+		out.angle = interpolateSample(samples, from, 2, share)
+		out.bend = interpolateSample(samples, from, 3, share)
 		return out
 	}
 
-	/** How far along it lies the place nearest (`x`, `y`). */
-	nearest(x: number, y: number) {
+	nearestArcLength(x: number, y: number) {
 		const count = this.samples.length / STRIDE
 		let closest = Infinity
 		let along = 0

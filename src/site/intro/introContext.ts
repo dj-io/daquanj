@@ -5,5 +5,4 @@ export type IntroState = {
 	completeIntro: () => void
 }
 
-/** Whether the home page's intro animation has finished. */
 export const introContext = createContext<IntroState | undefined>(undefined)

@@ -6,7 +6,6 @@ import { InnerFrame } from '@/writing/figures/PaintingFigure/layers/BoxAndPyrami
 import { PezBox } from '@/writing/figures/PaintingFigure/layers/BoxAndPyramid/PezBox'
 import { Pyramid } from '@/writing/figures/PaintingFigure/layers/BoxAndPyramid/Pyramid'
 
-/** The right side: a box seen side-on, a pyramid, a PEZ, yellow frames. */
 export function BoxAndPyramid() {
 	return (
 		<>

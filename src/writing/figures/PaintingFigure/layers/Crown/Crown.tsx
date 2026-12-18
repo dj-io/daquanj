@@ -9,7 +9,6 @@ import { CrownHighlights } from '@/writing/figures/PaintingFigure/layers/Crown/C
 import { CrownJewel } from '@/writing/figures/PaintingFigure/layers/Crown/CrownJewel'
 import { CrownPoints } from '@/writing/figures/PaintingFigure/layers/Crown/CrownPoints'
 
-/** The crown: three points in cyan and gold, the painting's sovereign mark. */
 export function Crown() {
 	const { glow } = usePaintKit()
 	return (

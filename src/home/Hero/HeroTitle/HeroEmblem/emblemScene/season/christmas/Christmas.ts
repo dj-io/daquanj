@@ -12,9 +12,7 @@ import {
 
 const cellOf = (x: number, y: number) => `${Math.round(x)},${Math.round(y)}`
 
-// A pixel standing on a face, from the face out to its `front`, on the
-// front face (`side` 1) or the back (-1).
-function faceSolid(
+function pixelSolid(
 	x: number,
 	y: number,
 	side: number,
@@ -27,10 +25,9 @@ function faceSolid(
 	return { x, y, near, far, steady }
 }
 
-// What snow can land on: the avatar's pixels the hat leaves showing and
-// the hat's own, on both faces. Only what sits still on the head holds
-// snow; the flop and pom-pom swing, so snow only can't fall through them.
-function solidsUnder({ avatar }: Medallion, hat: SantaHat): SnowSolid[] {
+// Only pixels fixed to the head hold snow; the swinging flop and pom-pom only
+// stop it falling through.
+function snowSolids({ avatar }: Medallion, hat: SantaHat): SnowSolid[] {
 	const { rests } = avatar
 	const covered = new Set(hat.voxels.map(({ x, y }) => cellOf(x, y)))
 	const punk = Array.from({ length: rests.length / 3 }, (_, voxel) => ({
@@ -39,20 +36,13 @@ function solidsUnder({ avatar }: Medallion, hat: SantaHat): SnowSolid[] {
 		side: Math.sign(rests[voxel * 3 + 2]),
 	}))
 		.filter(({ x, y }) => !covered.has(cellOf(x, y)))
-		.map(({ x, y, side }) => faceSolid(x, y, side, COIN_GRID.front, true))
+		.map(({ x, y, side }) => pixelSolid(x, y, side, COIN_GRID.front, true))
 	const worn = hat.voxels.flatMap(({ x, y, front, rig }) =>
-		[1, -1].map((side) => faceSolid(x, y, side, front, rig === 'head')),
+		[1, -1].map((side) => pixelSolid(x, y, side, front, rig === 'head')),
 	)
 	return [...punk, ...worn]
 }
 
-/**
- * Christmas round the medallion: the punk's Santa hat, for the medallion
- * to wear in place of its cap, so the avatar forms wearing it; snow from
- * the moment the intro starts (`start`); and once it's at rest, snow
- * settling on it for the rest of the visit and its breath showing in the
- * cold (`settle`).
- */
 export class Christmas {
 	readonly hat: SantaHat
 	private readonly snow: Snowfall
@@ -67,25 +57,22 @@ export class Christmas {
 		this.snow = new Snowfall(
 			scene,
 			medallion,
-			snowLedges(solidsUnder(medallion, this.hat), radius, center),
+			snowLedges(snowSolids(medallion, this.hat), radius, center),
 		)
 	}
 
-	/** Starts the snow falling. */
-	start() {
+	startSnow() {
 		this.started = true
 	}
 
-	/** At rest: snow settles where it lands, and the breath shows. */
-	settle() {
+	settleSnow() {
 		this.started = this.settled = true
-		this.snow.settle()
+		this.snow.enableSettling()
 	}
 
-	/** Air from the pointer, blowing the snow and the hat's flop about. */
-	blow(gust: Gust) {
-		this.snow.blow(gust)
-		this.hat.blow(gust)
+	applyWind(gust: Gust) {
+		this.snow.applyWind(gust)
+		this.hat.applyWind(gust)
 	}
 
 	step(seconds: number) {
@@ -95,7 +82,6 @@ export class Christmas {
 		if (this.settled) this.breath.step(seconds)
 	}
 
-	/** Its snow and breath; the hat goes with the medallion wearing it. */
 	dispose() {
 		this.snow.dispose()
 		this.breath.dispose()

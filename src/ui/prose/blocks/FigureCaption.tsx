@@ -4,11 +4,9 @@ import { Box } from '@/ui/primitives/Box'
 
 type FigureCaptionProps = {
 	children: ReactNode
-	/** Center it, as a credit line under artwork. */
 	centered?: boolean
 }
 
-/** A figure's caption in small muted type. */
 export function FigureCaption({ children, centered = false }: FigureCaptionProps) {
 	return (
 		<Box

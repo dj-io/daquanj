@@ -9,10 +9,7 @@ import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season
 import { INTRO_STAGE } from '@/home/Hero/HeroTitle/HeroEmblem/introStage'
 import { pageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
 
-/**
- * One poster's frame: the whole canvas as a PNG, the square to crop from
- * it, in the canvas's own pixels, and the size to save it at.
- */
+// `crop` is in the canvas's own pixels; `size` is what to save it at.
 export type PosterFrame = {
 	png: string
 	crop: { left: number; top: number; width: number; height: number }
@@ -21,25 +18,20 @@ export type PosterFrame = {
 
 declare global {
 	interface Window {
-		/** Every poster's frame, by season, once they're all rendered. */
 		emblemPosters?: Record<string, PosterFrame>
 	}
 }
 
-// What the avatar wears for each poster: every season, and the days
-// between. Keyed as `EMBLEM_POSTERS` is, so a season without a poster
-// fails to compile.
+// Keyed like `EMBLEM_POSTERS`, so a season without a poster fails to compile.
 const DRESSES: Record<Season | 'everyday', Season | undefined> = {
 	everyday: undefined,
 	christmas: 'christmas',
 }
-// The poster spreads this many times the stage's width round it, as
-// `ScenePoster` lays it out.
+// Matches how `ScenePoster` lays the poster out: 3.2 times the stage's width.
 const BLEED = 3.2
 
-// The intro's first frame, dressed for `season`, on a stage in the
-// middle of the window. The scene draws it as the intro starts and the
-// browser clears it once it's shown, so it's read back at once.
+// The browser clears the canvas once it's shown, so the frame is read back
+// immediately.
 async function captureFrame(
 	canvas: HTMLCanvasElement,
 	season: Season | undefined,
@@ -56,7 +48,7 @@ async function captureFrame(
 		slot: () => stage,
 	}
 	const scene = await createEmblemScene(canvas, layout, season)
-	void scene.intro(() => undefined)
+	void scene.playIntro(() => undefined)
 	const png = canvas.toDataURL('image/png')
 	scene.dispose()
 	const frame = pageBox(canvas)
@@ -83,10 +75,6 @@ async function capturePosters(canvas: HTMLCanvasElement) {
 	return frames
 }
 
-/**
- * A window-filling canvas that renders the intro's first frame for every
- * season, one after another, and leaves them on `window.emblemPosters`.
- */
 export function PosterCapture() {
 	const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null)
 

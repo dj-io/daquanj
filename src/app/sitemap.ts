@@ -4,7 +4,6 @@ import { toUtcDate } from '@/writing/dates/toUtcDate'
 import { getAllPosts } from '@/writing/posts/query/getAllPosts'
 import { BLOG_TOPICS } from '@/writing/topics/blogTopics'
 
-/** sitemap.xml: home, the writing index, each post, and each topic with posts. */
 export default function sitemap(): MetadataRoute.Sitemap {
 	const posts = getAllPosts()
 	const latest = posts[0] ? toUtcDate(posts[0].date) : new Date()

@@ -5,22 +5,14 @@ import { IconHandle } from '@/ui/IconLink/IconHandle'
 import { iconLinkClass } from '@/ui/IconLink/iconLinkClass'
 
 type IconAnchorProps = {
-	/** A place on this page: `#jac`. */
 	href: `#${string}`
 	handle: string
-	/** Whether it's the place the page is showing. */
 	current: boolean
-	/** The colour it takes under the pointer. */
 	brand: BrandColors
 	size?: Parameters<typeof iconLinkClass>[0]
 	icon?: ComponentType<{ className?: string }>
 } & Omit<ComponentProps<'a'>, 'href'>
 
-/**
- * A link to a place on this page, drawn like an icon link: lit while it's
- * current, and in its brand's colour under the pointer. Being a link, the
- * browser shows where it goes.
- */
 export function IconAnchor({
 	href,
 	handle,

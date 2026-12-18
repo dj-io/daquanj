@@ -20,14 +20,16 @@ function initPostHog() {
 	})
 }
 
-/** Starts PostHog outside local development and tracks page views. */
+// Starts PostHog only outside local development.
 export function PostHogProvider({ children }: { children: ReactNode }) {
 	useEffect(initPostHog, [])
 
 	return (
 		<PHProvider client={posthog}>
-			{/* Suspense keeps useSearchParams in the page view from
-			    de-opting the whole app into client rendering. */}
+			{/*
+				Suspense keeps useSearchParams in the page view from de-opting
+				the whole app into client rendering.
+			*/}
 			<Suspense fallback={null}>
 				<PostHogPageView />
 			</Suspense>

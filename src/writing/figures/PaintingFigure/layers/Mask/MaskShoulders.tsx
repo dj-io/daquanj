@@ -4,7 +4,6 @@ import { Reveal } from '@/writing/figures/PaintingFigure/paint/Reveal'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 import { usePaintKit } from '@/writing/figures/PaintingFigure/paint/usePaintKit'
 
-/** The wash of the shoulders under the mask. */
 export function MaskShoulders() {
 	const { impasto } = usePaintKit()
 	return (

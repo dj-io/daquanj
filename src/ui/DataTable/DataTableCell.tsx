@@ -9,14 +9,11 @@ const HIGHLIGHT_STYLES =
 
 type DataTableCellProps = {
 	align: keyof typeof ALIGN_STYLES
-	/** Monospace, figures lined up: for numbers and code. */
 	mono?: boolean
-	/** Part of a featured row. */
 	highlight?: boolean
 	children: ReactNode
 }
 
-/** A data table's cell. */
 export function DataTableCell({
 	align,
 	mono = false,

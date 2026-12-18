@@ -20,7 +20,7 @@ const HOME_LINK: NavLink = {
 	internal: true,
 }
 
-/** The footer's links; on writing pages, Writing becomes a way home. */
+// On writing pages, Writing becomes a link home.
 function useFooterLinks(): NavLink[] {
 	const pathname = usePathname()
 	if (!pathname.startsWith(WRITING_PATH)) return SOCIAL_LINKS
@@ -29,10 +29,6 @@ function useFooterLinks(): NavLink[] {
 	)
 }
 
-/**
- * The site's footer: social links, then the copyright on its own line,
- * until wide screens set them all in one edge-to-edge row.
- */
 export function SiteFooter() {
 	const links = useFooterLinks()
 

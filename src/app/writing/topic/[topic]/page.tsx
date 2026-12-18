@@ -7,12 +7,10 @@ import { WritingIndex } from '@/writing/WritingIndex/WritingIndex'
 
 type TopicParams = { params: Promise<{ topic: string }> }
 
-/** One page per topic. */
 export function generateStaticParams() {
 	return Object.keys(BLOG_TOPICS).map((topic) => ({ topic }))
 }
 
-/** A topic page's title, description and canonical URL. */
 export async function generateMetadata({ params }: TopicParams): Promise<Metadata> {
 	const topic = getTopic((await params).topic)
 	if (!topic) return {}
@@ -26,7 +24,6 @@ export async function generateMetadata({ params }: TopicParams): Promise<Metadat
 	}
 }
 
-/** The writing index, filtered to one topic. */
 export default async function Page({ params }: TopicParams) {
 	const topic = getTopic((await params).topic)
 	if (!topic) notFound()

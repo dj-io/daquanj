@@ -3,7 +3,6 @@
 import { Eye } from '@/writing/figures/PaintingFigure/paint/Eye'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The skull's green eyes. */
 export function SkullEyes() {
 	return (
 		<>

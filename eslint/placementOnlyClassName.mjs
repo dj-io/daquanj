@@ -1,11 +1,10 @@
-// Outside ui/, `className` may only place an element in its parent:
-// margin, gap, size, flex or grid placement, position and visibility.
-// How an element looks (colour, border, radius, type, padding, motion,
-// hover or theme states) belongs to a named ui/ element and its variants.
+// Outside ui/, `className` may only place an element in its parent (margin,
+// gap, size, flex or grid placement, position, visibility). Anything that
+// styles it belongs to a named ui/ element and its variants.
 
 const BREAKPOINTS = new Set(['sm', 'md', 'lg', 'xl', '2xl'])
 
-// Inside an <svg>, elements are artwork: their classes draw, not style UI.
+// Inside an <svg>, elements are artwork: their classes draw.
 const ARTWORK = new Set([
 	'g', 'path', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'rect',
 	'text', 'tspan', 'textPath', 'defs', 'filter', 'mask', 'clipPath', 'use',
@@ -31,8 +30,7 @@ function isPlacement(token) {
 	return PLACEMENT.some((pattern) => pattern.test(utility))
 }
 
-// Every string a className expression could produce: literals, template
-// parts, and the arguments of cn(...) and conditionals.
+// Literals, template parts, and the arguments of cn(...) and conditionals.
 function strings(node) {
 	if (!node) return []
 	switch (node.type) {

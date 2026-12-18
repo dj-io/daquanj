@@ -2,10 +2,7 @@ import type { BlogHeading } from '@/writing/headings/BlogHeading'
 import { slugifyHeading } from '@/writing/headings/slugifyHeading'
 import { matchFigureLine } from '@/writing/figures/placeholders/matchFigureLine'
 
-/**
- * A post's table of contents: its `##`/`###` headings, or, for a post with
- * no `##`, its pull quotes.
- */
+// Posts with no `##` headings list their pull quotes instead.
 export function extractHeadings(content: string): BlogHeading[] {
 	const headings = extractMarkdownHeadings(content)
 	if (headings.some((heading) => heading.level === 2)) return headings

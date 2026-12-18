@@ -11,13 +11,9 @@ type ArticlePagerProps = {
 	newer?: AdjacentPost
 }
 
-// How long 'Copied' shows after copying the link, in ms.
 const COPIED_MS = 1600
 
-/**
- * Shares the page through the system share sheet, or copies its link where
- * there's none. `copied` is true briefly after a copy.
- */
+// Uses the system share sheet where there is one, otherwise copies the link.
 function useShareLink() {
 	const [copied, setCopied] = useState(false)
 
@@ -39,7 +35,6 @@ function useShareLink() {
 	return { copied, share }
 }
 
-/** A floating pill at the bottom: previous post, share, next post. */
 export function ArticlePager({ older, newer }: ArticlePagerProps) {
 	const { copied, share } = useShareLink()
 

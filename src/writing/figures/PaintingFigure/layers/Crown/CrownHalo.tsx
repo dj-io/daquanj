@@ -4,7 +4,6 @@ import { Animated } from '@/writing/figures/PaintingFigure/paint/Animated'
 import { Reveal } from '@/writing/figures/PaintingFigure/paint/Reveal'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** The cyan glow behind the crown. */
 export function CrownHalo() {
 	return (
 		<>

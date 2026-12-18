@@ -15,35 +15,25 @@ import type { SeededRandom } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/
 import { furTuft } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/headwear/santaHat/furTuft'
 import type { HatVoxel } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/headwear/santaHat/hatVoxels'
 
-/** What the hat is made of: velvet, fur trim, the punk's lacquer outline. */
 export type HatFinish = 'velvet' | 'fur' | 'lacquer'
 
-/**
- * A pixel's own shape: how its clump is turned, how far it reaches
- * across, and how deep its column stands; and that, as one matrix.
- */
 type Shape = { turn: Matrix4; across: number; depth: number; whole: Matrix4 }
 
-// Per finish: how far each pixel overlaps its neighbours, so cloth reads
-// as one piece; how far its shade strays from its ink, as real cloth's
-// does from crushing and wear; and its pile or fibre, as grain repeating
-// a pixel and how deep it reads.
+// Per finish: how far each pixel overlaps its neighbours so the cloth reads as
+// one piece, random shade variation, and bump grain as [repeat, depth].
 const CASTS = {
 	velvet: { overlap: 1.04, shade: 0.045, grain: [2, 0.6] },
 	fur: { overlap: 1.3, shade: 0.03, grain: [3, 1.1] },
 	lacquer: { overlap: 1, shade: 0, grain: undefined },
 }
-// How round a cube's edges are, and in how many segments: as few as
-// still read round at the size it's drawn, since every pixel is drawn
-// twice, once for each face, and again for its shadow. The velvet's soft
-// bevel needs three; the lacquer's hairline one two, as the punk's own
-// pixels have. Fur is a lumpy tuft of its own.
+// As few segments as still read as rounded: every pixel is drawn twice (front
+// and back face) and again for its shadow.
 const ROUNDING = {
 	velvet: { bevel: 0.22, segments: 3 },
 	lacquer: { bevel: 0.04, segments: 2 },
 }
-// Each clump of fur turned, tipped, sized and standing out a little
-// differently, so the trim reads as one fluffy mass, not a row of balls.
+// Random turn, tip, size and height per fur tuft, so the trim reads as one
+// fluffy mass rather than a row of balls.
 const TUFT = { turn: 0.7, tip: 0.16, least: 0.94, most: 1.12, stand: 0.25 }
 
 const sized = new Matrix4()
@@ -65,8 +55,6 @@ function castMaterial(finish: HatFinish) {
 	return material
 }
 
-// A pixel's own shape: a column from the face to its front, a touch
-// over a pixel across, and for fur, a clump turned and sized its own way.
 function shapeOf(
 	finish: HatFinish,
 	{ front }: HatVoxel,
@@ -90,21 +78,17 @@ function shapeOf(
 	return { turn, across, depth, whole }
 }
 
-// Into `flying`: the shape `out` of the way to a plain pixel, as a
-// scattered pixel is, from its column at home.
+// Blends a pixel's own shape toward a plain cube as it scatters, so it flies
+// like the avatar's pixels and grows back into the hat as it lands.
 function scatteredShape({ turn, across, depth }: Shape, out: number) {
 	const wide = across + (1 - across) * out
 	const deep = depth + (1 - depth) * out
 	return flying.copy(turn).multiply(sized.makeScale(wide, wide, deep))
 }
 
-/**
- * The hat's pixels of one finish, cast as one instanced mesh, each
- * twice: on the front face and the back. Each pixel keeps its own shape
- * and shade; `place` stands it where it is now.
- */
+// One instanced mesh per finish. Every pixel has two instances: front face and
+// back.
 export class HatCast {
-	/** Which of the hat's pixels it casts, by their index. */
 	readonly voxels: number[]
 	private readonly geometry: BufferGeometry
 	private readonly material: MeshPhysicalMaterial
@@ -134,24 +118,16 @@ export class HatCast {
 		this.mesh.frustumCulled = false
 	}
 
-	/** Puts it on `parent`. */
 	addTo(parent: Object3D) {
 		parent.add(this.mesh)
 	}
 
-	/**
-	 * Stands its `slot`th pixel at `matrix` on the front face (`side` 1)
-	 * or the back (-1): in its own shape at home, and the further out it's
-	 * scattered (`out`), the more a plain pixel, like the punk's, so it
-	 * flies in as one and stands up into the hat as it lands.
-	 */
 	place(slot: number, side: number, matrix: Matrix4, out = 0) {
 		const shape = this.shapes[slot]
 		matrix.multiply(out ? scatteredShape(shape, out) : shape.whole)
 		this.mesh.setMatrixAt(slot * 2 + (side > 0 ? 0 : 1), matrix)
 	}
 
-	/** Sends every pixel placed since the last frame to the GPU. */
 	commit() {
 		this.mesh.instanceMatrix.needsUpdate = true
 	}

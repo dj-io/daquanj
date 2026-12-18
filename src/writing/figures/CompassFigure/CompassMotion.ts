@@ -1,14 +1,14 @@
 import { COMPASS_GEOMETRY } from '@/writing/figures/CompassFigure/compassGeometry'
 
-/** Where the compass is: its legs' opening (radians) and drop (SVG units). */
+// Opening in radians, drop in SVG units.
 export type CompassPose = { opening: number; y: number }
 
-// The fall and the spring that opens the legs, in SVG units and seconds.
+// SVG units and seconds.
 const MOTION = {
 	startY: -14,
 	gravity: 520,
 	bounce: 0.32,
-	/** Below this speed a bounce counts as landed. */
+	// Below this speed a bounce counts as landed.
 	settleSpeed: 22,
 	maxDropSeconds: 0.55,
 	openStiffness: 78,
@@ -16,10 +16,6 @@ const MOTION = {
 	openSeconds: 0.9,
 }
 
-/**
- * The compass's entrance: it drops and bounces to rest, then its legs
- * spring open. Advance it with `step`; read where it is with `pose`.
- */
 export class CompassMotion {
 	private phase: 'drop' | 'open' | 'done' = 'drop'
 	private phaseTime = 0
@@ -28,17 +24,14 @@ export class CompassMotion {
 	private y = MOTION.startY
 	private yVelocity = 0
 
-	/** Where the compass is now. */
 	get pose(): CompassPose {
 		return { opening: this.opening, y: this.y }
 	}
 
-	/** Whether it has come to rest open. */
 	get done() {
 		return this.phase === 'done'
 	}
 
-	/** Moves it on by `seconds`. */
 	step(seconds: number) {
 		this.phaseTime += seconds
 		if (this.phase === 'drop') this.fall(seconds)

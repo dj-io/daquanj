@@ -5,7 +5,6 @@ import { captureEvent } from '@/analytics/captureEvent'
 import { SwatchButton } from '@/ui/SwatchButton/SwatchButton'
 import { THEME_COPY } from '@/site/Header/Theme/themeCopy'
 
-/** Flips between light and dark, and records the switch. */
 function useThemeToggle() {
 	const { setTheme, resolvedTheme } = useTheme()
 
@@ -16,7 +15,6 @@ function useThemeToggle() {
 	}
 }
 
-/** The header's theme action: a light and dark toggle. */
 export function Theme({ className }: { className?: string }) {
 	const toggleTheme = useThemeToggle()
 

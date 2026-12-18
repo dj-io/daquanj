@@ -1,4 +1,3 @@
-/** A media card's proportions and type, large (a lead) or medium (a tile). */
 export const MEDIA_CARD_SIZES = {
 	lg: {
 		cover: 'aspect-[16/9] sm:aspect-[2/1]',
@@ -14,5 +13,4 @@ export const MEDIA_CARD_SIZES = {
 	},
 }
 
-/** A media card's size. */
 export type MediaCardSize = keyof typeof MEDIA_CARD_SIZES

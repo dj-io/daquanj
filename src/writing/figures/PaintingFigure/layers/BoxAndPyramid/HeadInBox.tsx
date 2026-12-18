@@ -3,7 +3,6 @@
 import { Stroke } from '@/writing/figures/PaintingFigure/paint/Stroke'
 import { INK } from '@/writing/figures/PaintingFigure/ink'
 
-/** A head seen side-on, in a box: the box, the profile, the nose. */
 export function HeadInBox() {
 	return (
 		<>

@@ -1,10 +1,7 @@
 const channel = new EventTarget()
 const INTEREST = 'interest'
 
-/**
- * Visitors showing interest in getting in touch: pointing at, or focusing,
- * the invitation to talk. `subscribe` returns the unsubscribe.
- */
+// `subscribe` returns the unsubscribe function.
 export const letsTalkInterest = {
 	show: () => {
 		channel.dispatchEvent(new Event(INTEREST))

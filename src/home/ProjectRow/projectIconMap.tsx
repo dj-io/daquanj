@@ -2,7 +2,6 @@ import Image from 'next/image'
 import { IconImage } from '@/ui/media/IconImage'
 import { TintedMark } from '@/ui/media/TintedMark'
 
-/** Project icons beside their links, by project name. */
 export const PROJECT_ICON_MAP = {
 	'Grit': () => (
 		<Image
@@ -28,7 +27,7 @@ export const PROJECT_ICON_MAP = {
 			height={16}
 		/>
 	),
-	// The mark is drawn in black: tinted, it takes the theme's colour.
+	// The mark is drawn in black; tinted, it takes the theme's colour.
 	'JAC': () => (
 		<TintedMark
 			src='/images/jac-mark-top-down.png'

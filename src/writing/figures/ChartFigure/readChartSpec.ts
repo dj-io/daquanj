@@ -17,10 +17,8 @@ type Overlay = {
 	points?: { x: number; y: number }[]
 }
 
-/** A chart spec, read and with its series laid out for recharts. */
 export type ChartModel = ReturnType<typeof readChartSpec>
 
-/** Reads a chart figure's spec into what its plot draws. */
 export function readChartSpec(spec: Record<string, unknown>) {
 	const data = Array.isArray(spec.data)
 		? (spec.data as Record<string, unknown>[])
@@ -86,10 +84,8 @@ function isNumeric(value: unknown) {
 	)
 }
 
-/**
- * Long rows (one per x and series) into wide rows (one per x, a column per
- * series). Without a series field the rows are already wide.
- */
+// Long rows (one per x and series) into wide rows (one per x, a column per
+// series). Without a series field the rows are already wide.
 function pivotSeries(
 	data: Record<string, unknown>[],
 	xField: string,

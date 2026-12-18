@@ -18,25 +18,20 @@ type Puff = {
 	age: number
 }
 
-// In the punk's pixels and seconds. How often a breath comes; how many
-// wisps it has and how they leave the mouth; warm air's lift against the
-// cold air's drag; how long one lasts, and how it spreads and fades.
+// Art pixels and seconds: how often a breath comes, its wisps and how they
+// leave the mouth, warm air's lift against the cold air's drag, and how long a
+// wisp lasts, spreads and fades.
 const EVERY = { least: 3.2, most: 5.5 }
 const BREATH = { wisps: 7, forward: 9, up: 2, spread: 3 }
 const AIR = { lift: 6, drag: 1.6 }
 const LIFE = { seconds: 1.8, sizeFrom: 0.5, sizeTo: 1.8, opacity: 0.55 }
-// The mouth, on the art's grid: between its two lip pixels, at the front.
+// Between the two lip pixels, at the front.
 const MOUTH = { column: 11.5, row: 14.4, z: COIN_GRID.front }
 
 const pose = new Object3D()
 const facing = new Vector3()
 const origin = new Vector3()
 
-/**
- * The punk's breath in the cold: every few seconds, while it faces the
- * page, a puff of wisps leaves its mouth, carried out by the breath and
- * up by its warmth as the cold air slows it, spreading as it thins away.
- */
 export class ColdBreath {
 	private readonly scene: Scene
 	private readonly medallion: Medallion
@@ -60,18 +55,18 @@ export class ColdBreath {
 		this.nextIn -= seconds
 		if (this.nextIn <= 0) {
 			this.nextIn = randomBetween(EVERY.least, EVERY.most)
-			if (this.facingPage()) this.breathe()
+			if (this.isFacingViewer()) this.breathe()
 		}
 		for (const puff of [...this.puffs]) this.drift(puff, seconds)
 	}
 
 	dispose() {
-		for (const puff of this.puffs) this.end(puff)
+		for (const puff of this.puffs) this.removePuff(puff)
 		this.geometry.dispose()
 	}
 
-	// Its front toward the eye: a breath behind the coin would be unseen.
-	private facingPage() {
+	// A breath behind the coin would be hidden.
+	private isFacingViewer() {
 		const spin = this.medallion.spin
 		spin.localToWorld(facing.set(0, 0, 1))
 		spin.localToWorld(origin.set(0, 0, 0))
@@ -116,7 +111,7 @@ export class ColdBreath {
 	private drift(puff: Puff, seconds: number) {
 		puff.age += seconds
 		const life = puff.age / LIFE.seconds
-		if (life >= 1) return this.end(puff)
+		if (life >= 1) return this.removePuff(puff)
 		const scale = this.medallion.scale.x
 		const slowing = Math.exp(-AIR.drag * seconds)
 		puff.positions.forEach((position, index) => {
@@ -134,7 +129,7 @@ export class ColdBreath {
 		puff.material.opacity = LIFE.opacity * (1 - life) ** 2
 	}
 
-	private end(puff: Puff) {
+	private removePuff(puff: Puff) {
 		puff.mesh.removeFromParent()
 		puff.material.dispose()
 		this.puffs.splice(this.puffs.indexOf(puff), 1)

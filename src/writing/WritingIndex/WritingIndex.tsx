@@ -7,11 +7,10 @@ import { LeadPosts } from '@/writing/WritingIndex/LeadPosts'
 
 type WritingIndexProps = {
 	posts: BlogPostMeta[]
-	/** Opens the archive filtered to this topic. */
+	// Opens the archive filtered to this topic.
 	topic?: BlogTopicSlug
 }
 
-/** The writing index: the newest three as cards, the rest in the archive. */
 export function WritingIndex({ posts, topic }: WritingIndexProps) {
 	const [lead, ...remaining] = posts
 

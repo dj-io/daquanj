@@ -7,7 +7,6 @@ type DisclosureProps = {
 	children: ReactNode
 }
 
-/** A muted panel that opens from its summary line, a caret turning to show it. */
 export function Disclosure({ summary, children }: DisclosureProps) {
 	return (
 		<Box as='details' className='group rounded-lg bg-muted/80 open:bg-muted'>

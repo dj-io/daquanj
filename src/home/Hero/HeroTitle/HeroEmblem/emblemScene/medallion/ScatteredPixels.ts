@@ -1,39 +1,25 @@
 import type { Vector3 } from 'three'
 
-/** Where a pose leaves one pixel, against where it would rest. */
+// `out` runs from 0 (at rest) to 1 (fully scattered). Offsets are in art
+// pixels, angles in radians.
 export type PixelScatter = {
-	/** How far out along its scatter it is: 0 home, 1 all the way. */
 	out: number
-	/** How far it's flung from its rest, in pixels of the art. */
 	flung: Vector3
-	/** How far it's tumbled about each axis, in radians. */
 	tumbled: Vector3
-	/** How far it's swirled round the medallion's centre, in radians. */
 	swirled: number
 }
 
-// Per pixel: flung x, y and z, tumbled x, y and z, swirled, and how far
-// out it is.
+// Values per pixel: flung x, y, z, tumbled x, y, z, swirl, and out.
 const STRIDE = 8
 
-/**
- * Where the medallion's last pose left each of its pixels, the avatar's
- * and its headwear's: each layer knows where its own rest, so it reads
- * here how far each is out and draws it there.
- */
 export class ScatteredPixels {
 	private posed = new Float32Array(0)
 
-	/** Room for `count` pixels, every one at rest. */
-	hold(count: number) {
+	resize(count: number) {
 		this.posed = new Float32Array(count * STRIDE)
 	}
 
-	/**
-	 * Records the `index`th pixel `amount` of the way out along its
-	 * scatter: `offsets` and `tumbles` from `at`, swirled `swirl` at full.
-	 */
-	record(
+	write(
 		index: number,
 		offsets: Float32Array,
 		tumbles: Float32Array,
@@ -50,7 +36,6 @@ export class ScatteredPixels {
 		this.posed[from + 7] = amount
 	}
 
-	/** Into `out`: where the last pose left the `index`th pixel. */
 	read(index: number, out: PixelScatter) {
 		const from = index * STRIDE
 		const { posed } = this

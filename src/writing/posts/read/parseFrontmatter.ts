@@ -2,7 +2,7 @@ import { BLOG_AUTHORS, type BlogAuthorId } from '@/writing/authors/blogAuthors'
 import { DEFAULT_AUTHOR_IDS } from '@/writing/authors/defaultAuthorIds'
 import type { ArticleFrontmatter } from '@/writing/posts/model/ArticleFrontmatter'
 
-/** Checks a post's front matter and fills in defaults. Throws if invalid. */
+// Fills in defaults; throws if invalid.
 export function parseFrontmatter(
 	data: Record<string, unknown>,
 	slug: string,

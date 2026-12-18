@@ -14,7 +14,6 @@ type TopicDropdownProps = {
 	onChange: (topic: TopicFilter) => void
 }
 
-/** A pill that opens the topic filters; the active one is ticked. */
 export function TopicDropdown({ active, onChange }: TopicDropdownProps) {
 	const current =
 		TOPIC_FILTERS.find((topic) => topic.slug === active) ?? TOPIC_FILTERS[0]

@@ -5,13 +5,11 @@ import { Text } from '@/ui/primitives/Text'
 const sizeStyles = { sm: 'size-5 ring-1', md: 'size-7 ring-2' }
 
 type AvatarProps = {
-	/** A photo; without one, the initial shows on a coloured disc. */
 	image?: string
 	initial: string
 	size?: keyof typeof sizeStyles
 }
 
-/** A person's photo or initial in a circle, ringed to sit over others. */
 export function Avatar({ image, initial, size = 'md' }: AvatarProps) {
 	const sizing = cn(sizeStyles[size], 'ring-background')
 	if (image) {
