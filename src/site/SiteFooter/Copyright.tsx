@@ -11,7 +11,6 @@ export function Copyright() {
 
 	return (
 		<Text caps tone='link'>
-
 			Da&apos;Quan Johnson · {yoe} YOE &copy; {year}
 		</Text>
 	)
