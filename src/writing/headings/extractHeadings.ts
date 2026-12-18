@@ -1,6 +1,12 @@
+import GithubSlugger, { slug } from 'github-slugger'
+import { toString } from 'mdast-util-to-string'
+import remarkGfm from 'remark-gfm'
+import remarkParse from 'remark-parse'
+import { unified } from 'unified'
 import type { BlogHeading } from '@/writing/headings/BlogHeading'
-import { slugifyHeading } from '@/writing/headings/slugifyHeading'
 import { matchFigureLine } from '@/writing/figures/placeholders/matchFigureLine'
+
+const markdown = unified().use(remarkParse).use(remarkGfm)
 
 export function extractHeadings(content: string): BlogHeading[] {
 	const headings = extractMarkdownHeadings(content)
@@ -8,17 +14,16 @@ export function extractHeadings(content: string): BlogHeading[] {
 	return extractQuoteHeadings(content)
 }
 
+// Slugs every heading in page order, as rehype-slug does, so repeated headings
+// get the page's `-1` ids.
 function extractMarkdownHeadings(content: string): BlogHeading[] {
-	return content.split('\n').flatMap((line) => {
-		if (line.startsWith('> [Figure:') || line.startsWith('<BlogFigure')) {
-			return []
-		}
-		const match = /^(#{2,3})\s+(.+)$/.exec(line)
-		if (!match) return []
-
-		const text = stripEmphasis(match[2])
-		const level = match[1].length as 2 | 3
-		return [{ id: slugifyHeading(text), text, level }]
+	const slugger = new GithubSlugger()
+	return markdown.parse(content).children.flatMap((node) => {
+		if (node.type !== 'heading') return []
+		const text = toString(node)
+		const id = slugger.slug(text)
+		if (node.depth !== 2 && node.depth !== 3) return []
+		return [{ id, text, level: node.depth }]
 	})
 }
 
@@ -28,14 +33,14 @@ function extractQuoteHeadings(content: string): BlogHeading[] {
 		const quote = /^>\s+(.+)$/.exec(line)
 		if (!quote) return []
 
-		const text = stripEmphasis(quote[1])
+		const text = renderedText(quote[1])
 		if (!text) return []
-		return [{ id: slugifyHeading(text), text: headingLabel(text), level: 2 as const }]
+		return [{ id: slug(text), text: headingLabel(text), level: 2 as const }]
 	})
 }
 
-function stripEmphasis(text: string) {
-	return text.replace(/[*_`]/g, '').trim()
+function renderedText(source: string) {
+	return toString(markdown.parse(source)).trim()
 }
 
 function headingLabel(text: string) {

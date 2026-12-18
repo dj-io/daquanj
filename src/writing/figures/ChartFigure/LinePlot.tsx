@@ -18,7 +18,7 @@ import type { ChartModel } from '@/writing/figures/ChartFigure/readChartSpec'
 
 const TICK = { fill: CHART_PALETTE.muted, fontSize: 12 }
 
-export function linePlot(model: ChartModel) {
+export function LinePlot({ model }: { model: ChartModel }) {
 	const labels = axisLabels(model)
 
 	return (

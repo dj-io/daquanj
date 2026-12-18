@@ -2,6 +2,7 @@ import type { ComponentProps, ElementType } from 'react'
 import { cn } from '@/ui/cn'
 
 const sizeStyles = {
+	'3xs': 'text-[0.65rem]',
 	'2xs': 'text-[11px]',
 	xs: 'text-xs',
 	sm: 'text-sm',
@@ -12,6 +13,9 @@ const sizeStyles = {
 	'3xl': 'text-3xl',
 	caption: 'text-[13px]',
 	prose: 'text-[1.05rem]',
+	subtitle: 'text-[1.15rem]',
+	display: 'text-3xl md:text-[2.5rem]',
+	title: 'text-[2.35rem] sm:text-5xl',
 }
 const toneStyles = {
 	default: 'text-foreground',
@@ -36,6 +40,7 @@ const leadingStyles = {
 	relaxed: 'leading-relaxed',
 	lead: 'leading-7',
 	prose: 'leading-[1.7]',
+	title: 'leading-[1.12]',
 }
 const weightStyles = {
 	normal: 'font-normal',
@@ -84,6 +89,7 @@ export function Text<E extends ElementType = 'span'>({
 		<Element
 			className={cn(
 				size && sizeStyles[size],
+				leading && leadingStyles[leading],
 				toneStyles[tone],
 				weight && weightStyles[weight],
 				align && alignStyles[align],
@@ -96,8 +102,6 @@ export function Text<E extends ElementType = 'span'>({
 				tabular && 'tabular-nums',
 				nowrap && 'whitespace-nowrap',
 				className,
-				// tailwind-merge drops a leading class that comes before a font size.
-				leading && leadingStyles[leading],
 			)}
 			{...props}
 		/>

@@ -7,9 +7,10 @@ export function LinkListTitle({ children }: { children: ReactNode }) {
 			as='h2'
 			tone='default'
 			weight='semibold'
+			size='subtitle'
 			leading='snug'
 			tight
-			className='mt-2 text-[1.15rem]'
+			className='mt-2'
 		>
 			{children}
 		</Text>

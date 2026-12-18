@@ -13,22 +13,29 @@ type ArticlePagerProps = {
 
 const COPIED_MS = 1600
 
+function wasDismissed(error: unknown) {
+	return error instanceof DOMException && error.name === 'AbortError'
+}
+
+async function handledByShareSheet(url: string) {
+	if (!navigator.share) return false
+	try {
+		await navigator.share({ title: document.title, url })
+		return true
+	} catch (error) {
+		return wasDismissed(error)
+	}
+}
+
 function useShareLink() {
 	const [copied, setCopied] = useState(false)
 
 	const share = async () => {
 		const url = window.location.href
-		try {
-			if (navigator.share) {
-				await navigator.share({ title: document.title, url })
-				return
-			}
-			await navigator.clipboard.writeText(url)
-			setCopied(true)
-			window.setTimeout(() => setCopied(false), COPIED_MS)
-		} catch {
-			// The visitor closed the share sheet.
-		}
+		if (await handledByShareSheet(url)) return
+		await navigator.clipboard.writeText(url)
+		setCopied(true)
+		window.setTimeout(() => setCopied(false), COPIED_MS)
 	}
 
 	return { copied, share }

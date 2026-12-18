@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react'
+import { slug } from 'github-slugger'
 import { PullQuote } from '@/ui/prose/blocks/PullQuote'
-import { slugifyHeading } from '@/writing/headings/slugifyHeading'
 
 function textOf(node: ReactNode): string {
 	if (node == null || typeof node === 'boolean') return ''
@@ -16,7 +16,7 @@ export function ProseQuote({ children, ...props }: ComponentProps<'blockquote'>)
 	const text = textOf(children).replace(/\s+/g, ' ').trim()
 
 	return (
-		<PullQuote id={text ? slugifyHeading(text) : undefined} {...props}>
+		<PullQuote id={text ? slug(text) : undefined} {...props}>
 			{children}
 		</PullQuote>
 	)

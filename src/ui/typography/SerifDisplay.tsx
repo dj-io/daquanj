@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { cn } from '@/ui/cn'
 import { Text } from '@/ui/primitives/Text'
 
 export function SerifDisplay({ children }: { children: ReactNode }) {
@@ -9,11 +8,9 @@ export function SerifDisplay({ children }: { children: ReactNode }) {
 			serif
 			italic
 			tone='grit'
+			size='display'
 			leading='snug'
-			className={cn(
-				'mx-auto w-full max-w-[23em] text-3xl md:text-[2.5rem]',
-				'text-balance whitespace-pre-line',
-			)}
+			className='mx-auto w-full max-w-[23em] text-balance whitespace-pre-line'
 		>
 			{children}
 		</Text>

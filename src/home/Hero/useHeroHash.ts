@@ -1,16 +1,8 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-
-function subscribe(onChange: () => void) {
-	window.addEventListener('hashchange', onChange)
-	return () => window.removeEventListener('hashchange', onChange)
-}
-
-function currentHash() {
-	return decodeURIComponent(window.location.hash.slice(1))
-}
+import { heroHash } from '@/home/Hero/heroHash'
 
 export function useHeroHash() {
-	return useSyncExternalStore(subscribe, currentHash, () => '')
+	return useSyncExternalStore(heroHash.subscribe, heroHash.read, () => '')
 }
