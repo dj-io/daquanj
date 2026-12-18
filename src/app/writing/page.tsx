@@ -1,6 +1,6 @@
-import { getAllPosts } from '@/writing/posts/query/getAllPosts'
+import { writingCatalog } from '@/writing/catalog/writingCatalog'
 import { WritingIndex } from '@/writing/WritingIndex/WritingIndex'
 
 export default function Page() {
-	return <WritingIndex posts={getAllPosts()} />
+	return <WritingIndex posts={writingCatalog.essays()} />
 }

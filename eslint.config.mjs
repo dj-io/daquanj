@@ -116,11 +116,4 @@ eslintConfig.push({
 	rules: { 'react-hooks/immutability': 'off' },
 })
 
-eslintConfig.push({
-	// The painting's paint kit is its artwork's own primitive layer: its
-	// elements are SVG shapes, and their classes start CSS paint effects.
-	files: ['src/writing/figures/PaintingFigure/paint/**'],
-	rules: { 'local/placement-only-classname': 'off' },
-})
-
 export default eslintConfig

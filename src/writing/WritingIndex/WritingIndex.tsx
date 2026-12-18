@@ -1,12 +1,12 @@
 import { Box } from '@/ui/primitives/Box'
 import { EmptyNote } from '@/ui/primitives/EmptyNote'
-import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
+import type { EssayEntry } from '@/writing/catalog/writingCatalog'
 import type { BlogTopicSlug } from '@/writing/topics/blogTopics'
 import { Archive } from '@/writing/WritingIndex/Archive/Archive'
 import { LeadPosts } from '@/writing/WritingIndex/LeadPosts'
 
 type WritingIndexProps = {
-	posts: BlogPostMeta[]
+	posts: EssayEntry[]
 	topic?: BlogTopicSlug
 }
 

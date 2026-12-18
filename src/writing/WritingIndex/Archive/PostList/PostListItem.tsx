@@ -1,12 +1,12 @@
 import { LinkListItem } from '@/ui/LinkList/LinkListItem'
 import { LinkListTitle } from '@/ui/LinkList/LinkListTitle'
-import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
+import type { EssayEntry } from '@/writing/catalog/writingCatalog'
 import { PostAuthorLine } from '@/writing/WritingIndex/PostMeta/PostAuthorLine'
 import { PostDateTopic } from '@/writing/WritingIndex/PostMeta/PostDateTopic'
 
-export function PostListItem({ post }: { post: BlogPostMeta }) {
+export function PostListItem({ post }: { post: EssayEntry }) {
 	return (
-		<LinkListItem href={`/writing/${post.slug}`}>
+		<LinkListItem href={post.href}>
 			<PostDateTopic post={post} size='caption' />
 			<LinkListTitle>{post.title}</LinkListTitle>
 			<PostAuthorLine

@@ -3,7 +3,7 @@
 import { Box } from '@/ui/primitives/Box'
 import { Stack } from '@/ui/primitives/Stack'
 import { SearchField } from '@/ui/form/SearchField'
-import type { BlogPostMeta } from '@/writing/posts/model/BlogPostMeta'
+import type { EssayEntry } from '@/writing/catalog/writingCatalog'
 import { type BlogTopicSlug, BLOG_TOPICS } from '@/writing/topics/blogTopics'
 import { PostList } from '@/writing/WritingIndex/Archive/PostList/PostList'
 import { TopicDropdown } from '@/writing/WritingIndex/Archive/TopicDropdown/TopicDropdown'
@@ -11,18 +11,18 @@ import { useMemo, useState } from 'react'
 import type { TopicFilter } from '@/writing/WritingIndex/Archive/TopicDropdown/topicFilters'
 
 type ArchiveProps = {
-	posts: BlogPostMeta[]
+	posts: EssayEntry[]
 	topic?: BlogTopicSlug
 }
 
-function matchesQuery(post: BlogPostMeta, needle: string) {
+function matchesQuery(post: EssayEntry, needle: string) {
 	const topic = BLOG_TOPICS[post.topic].label
 	return `${post.title} ${post.description} ${topic}`
 		.toLowerCase()
 		.includes(needle)
 }
 
-function useArchiveFilter(posts: BlogPostMeta[], topic?: BlogTopicSlug) {
+function useArchiveFilter(posts: EssayEntry[], topic?: BlogTopicSlug) {
 	const [query, setQuery] = useState('')
 	const [activeTopic, setActiveTopic] = useState<TopicFilter>(topic ?? 'all')
 	const needle = query.trim().toLowerCase()
