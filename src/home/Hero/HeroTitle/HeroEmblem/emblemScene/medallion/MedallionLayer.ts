@@ -6,5 +6,6 @@ export type MedallionLayer = {
 	readonly rests: Float32Array
 	readonly group: Object3D
 	draw: (posed: ScatteredPixels, from: number) => void
+	drawMoving: (posed: ScatteredPixels, from: number) => void
 	dispose: () => void
 }
