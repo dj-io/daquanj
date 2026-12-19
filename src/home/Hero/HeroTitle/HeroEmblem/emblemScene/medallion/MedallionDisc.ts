@@ -2,6 +2,7 @@ import {
 	CylinderGeometry,
 	Group,
 	Mesh,
+	MeshDepthMaterial,
 	MeshPhysicalMaterial,
 	TorusGeometry,
 } from 'three'
@@ -50,11 +51,16 @@ export class MedallionDisc extends Group {
 			ring.position.z = side * COIN_GRID.face
 			parts.push(ring)
 		}
+		// three.js casts every shadow with one shared depth material; moving it
+		// between plain meshes and instanced voxels rebuilds its shader key each
+		// frame.
+		const depth = new MeshDepthMaterial()
 		for (const part of parts) {
 			part.castShadow = part.receiveShadow = true
+			part.customDepthMaterial = depth
 			this.add(part)
 		}
-		this.resources = [body, lip, face, rim, grain]
+		this.resources = [body, lip, face, rim, grain, depth]
 	}
 
 	dispose() {

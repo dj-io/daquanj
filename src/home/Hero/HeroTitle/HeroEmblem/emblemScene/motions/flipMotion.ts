@@ -39,6 +39,7 @@ export function flipMotion(
 		const slot = layout.slot()
 		const lift = hops.reduce((sum, hop) => sum + hopHeight(hop, elapsed), 0)
 		medallion.place({ ...slot, y: slot.y - lift * slot.diameter })
+		medallion.restPixels()
 		const running = elapsed < seconds
 		const turned = running ? dampedSpring(elapsed, turnSpring) : 1
 		medallion.spin.rotation.set(

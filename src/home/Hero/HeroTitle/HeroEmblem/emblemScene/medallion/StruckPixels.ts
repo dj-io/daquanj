@@ -45,10 +45,12 @@ export class StruckPixels implements MedallionLayer {
 	protected readonly meshOf: Uint8Array
 	protected readonly slotOf: Uint16Array
 	protected readonly restingColors: Color[]
+	private readonly moving: number[]
 	private readonly cube = new RoundedBoxGeometry(1, 1, 1, 2, BEVEL)
 
-	constructor(name: string, cells: ArtCell[]) {
+	constructor(name: string, cells: ArtCell[], moving: number[] = []) {
 		this.name = name
+		this.moving = moving
 		this.rests = new Float32Array(cells.flatMap(({ x, y, z }) => [x, y, z]))
 		const finishes = [...new Set(cells.map(({ ink }) => ink.finish))]
 		this.meshes = finishes.map((finish) => {
@@ -77,24 +79,18 @@ export class StruckPixels implements MedallionLayer {
 	}
 
 	draw(posed: ScatteredPixels, from: number) {
-		const { rests, meshes, meshOf, slotOf } = this
-		for (let voxel = 0; voxel < rests.length / 3; voxel++) {
-			const at = voxel * 3
-			const { flung, tumbled, swirled } = posed.read(from + voxel, scattered)
-			const x = rests[at] + flung.x
-			const y = rests[at + 1] + flung.y
-			const cos = Math.cos(swirled)
-			const sin = Math.sin(swirled)
-			voxelPose.position.set(
-				x * cos - y * sin,
-				x * sin + y * cos,
-				rests[at + 2] + flung.z,
-			)
-			voxelPose.rotation.setFromVector3(tumbled)
-			voxelPose.updateMatrix()
-			meshes[meshOf[voxel]].setMatrixAt(slotOf[voxel], voxelPose.matrix)
+		const voxels = this.rests.length / 3
+		for (let voxel = 0; voxel < voxels; voxel++) {
+			this.drawVoxel(posed, from, voxel)
 		}
-		for (const mesh of meshes) mesh.instanceMatrix.needsUpdate = true
+		for (const mesh of this.meshes) mesh.instanceMatrix.needsUpdate = true
+	}
+
+	drawMoving(posed: ScatteredPixels, from: number) {
+		for (const voxel of this.moving) {
+			this.drawVoxel(posed, from, voxel)
+			this.meshes[this.meshOf[voxel]].instanceMatrix.needsUpdate = true
+		}
 	}
 
 	dispose() {
@@ -105,5 +101,24 @@ export class StruckPixels implements MedallionLayer {
 			physical.bumpMap?.dispose()
 			physical.dispose()
 		}
+	}
+
+	private drawVoxel(posed: ScatteredPixels, from: number, voxel: number) {
+		const { rests } = this
+		const at = voxel * 3
+		const { flung, tumbled, swirled } = posed.read(from + voxel, scattered)
+		const x = rests[at] + flung.x
+		const y = rests[at + 1] + flung.y
+		const cos = Math.cos(swirled)
+		const sin = Math.sin(swirled)
+		voxelPose.position.set(
+			x * cos - y * sin,
+			x * sin + y * cos,
+			rests[at + 2] + flung.z,
+		)
+		voxelPose.rotation.setFromVector3(tumbled)
+		voxelPose.updateMatrix()
+		const mesh = this.meshes[this.meshOf[voxel]]
+		mesh.setMatrixAt(this.slotOf[voxel], voxelPose.matrix)
 	}
 }
