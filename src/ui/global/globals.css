@@ -98,9 +98,15 @@
   --font-primary: oklch(0.141 0.005 285.823);
   --font-family-base: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --font-crimson: "Crimson Text", serif;
+  --figure-ink: #1c1c1c;
+  --figure-blue: #5683d2;
+  --figure-orange: #e2582f;
 }
 
 .dark {
+  --figure-ink: #ececec;
+  --figure-blue: #84a6e6;
+  --figure-orange: #f08060;
   --background: #1b1b1b;
   --background-secondary: oklch(0.2315 0 0);
   --foreground: oklch(0.985 0 0);

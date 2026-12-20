@@ -1,9 +1,9 @@
 export const ARTICLE_COPY = {
-	tableOfContents: 'Table of Contents',
+	tableOfContents: 'On this page',
 	readingTime: (minutes: number) => `${minutes} min read`,
 	pager: {
 		label: 'Article',
-		older: 'Prev',
+		older: 'Previous',
 		newer: 'Next',
 		share: 'Share',
 		copied: 'Copied',

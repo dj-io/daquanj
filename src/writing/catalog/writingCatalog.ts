@@ -6,6 +6,7 @@ import { getAuthor } from '@/writing/authors/getAuthor'
 import { essayFile } from '@/writing/catalog/essayFile'
 import {
 	type EssayCover,
+	type EssayHeadings,
 	WRITING_NAV,
 	type WritingNavEssay,
 } from '@/writing/catalog/writingNav'
@@ -24,6 +25,7 @@ export type EssayEntry = {
 	date: string
 	authors: string[]
 	cover?: EssayCover
+	headings: EssayHeadings
 	wordCount: number
 	readingTime: number
 }
@@ -155,6 +157,7 @@ class WritingCatalog {
 			date: essay.date,
 			authors: authorsOf(essay),
 			cover: essay.cover,
+			headings: essay.headings ?? 'plain',
 			wordCount: document.wordCount,
 			readingTime: Math.max(
 				1,
