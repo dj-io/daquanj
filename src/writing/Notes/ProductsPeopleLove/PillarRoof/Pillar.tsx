@@ -3,11 +3,6 @@ import { FigureBracket } from '@/ui/figure/FigureBracket'
 import { FIGURE_INK } from '@/ui/figure/figureInk'
 import { FigureLabel } from '@/ui/figure/FigureLabel'
 
-const BARS = 7
-const BAR = { width: 6, gap: 4 }
-const BRACKET_GAP = 14
-const LABEL_GAP = 32
-
 type PillarProps = {
 	label: string
 	center: number
@@ -15,6 +10,12 @@ type PillarProps = {
 	groundY: number
 	weak: boolean
 }
+
+const BARS = 7
+const BAR = { width: 6, gap: 4 }
+const BRACKET_GAP = 14
+const LABEL_GAP = 32
+const WEAK_FILL_OPACITY = 0.85
 
 export function Pillar({ label, center, top, groundY, weak }: PillarProps) {
 	const width = BARS * BAR.width + (BARS - 1) * BAR.gap
@@ -30,7 +31,7 @@ export function Pillar({ label, center, top, groundY, weak }: PillarProps) {
 					initial={false}
 					animate={{ y: top, height: groundY - top }}
 					fill={color}
-					fillOpacity={weak ? 0.85 : opacity}
+					fillOpacity={weak ? WEAK_FILL_OPACITY : opacity}
 				/>
 			))}
 			<FigureBracket

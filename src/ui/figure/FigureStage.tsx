@@ -5,9 +5,9 @@ import type { ReactNode, Ref } from 'react'
 import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 import { Stack } from '@/ui/primitives/Stack'
 
-const EASED_SECONDS = 0.7
-
 type FigureStageProps = { children: ReactNode; ref?: Ref<HTMLDivElement> }
+
+const EASED_SECONDS = 0.7
 
 export function FigureStage({ children, ref }: FigureStageProps) {
 	const reduceMotion = usePrefersReducedMotion()

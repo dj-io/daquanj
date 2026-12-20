@@ -1,6 +1,6 @@
-import type { Pillar } from '@/writing/Notes/ProductsPeopleLove/fourPillars'
+import type { PillarName } from '@/writing/Notes/ProductsPeopleLove/fourPillars'
 
-type PillarRoofStep = { weak?: Pillar; caption: string }
+type PillarRoofStep = { weak?: PillarName; caption: string }
 
 export const PILLAR_ROOF_STEPS: { label: string; steps: PillarRoofStep[] } = {
 	label:

@@ -25,7 +25,7 @@ export function PostPagerLink({
 			href={href}
 			className={cn('group flex flex-col gap-3', SIDES[side])}
 		>
-			<Text size='sm' tone='muted' mono caps className='tracking-[0.08em]'>
+			<Text size='sm' tone='muted' mono caps spaced>
 				{kicker}
 			</Text>
 			<Text

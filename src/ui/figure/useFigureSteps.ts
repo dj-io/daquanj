@@ -1,22 +1,20 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useInView } from '@/ui/figure/useInView'
-import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
-
-const MS_PER_STEP = 2800
+import { useFigureAnimates } from '@/ui/figure/useFigureAnimates'
 
 type Playback = 'onceInView' | 'playing' | 'paused'
 
+export type FigureSteps = ReturnType<typeof useFigureSteps>
+
+const MS_PER_STEP = 2800
+
 export function useFigureSteps(count: number) {
-	const [stage, stageRef] = useState<HTMLDivElement | null>(null)
-	const inView = useInView(stage)
-	const reduceMotion = usePrefersReducedMotion()
+	const { stageRef, animates } = useFigureAnimates()
 	const [step, setStep] = useState(0)
 	const [playback, setPlayback] = useState<Playback>('onceInView')
 	const playing =
-		playback === 'playing' ||
-		(playback === 'onceInView' && inView && !reduceMotion)
+		playback === 'playing' || (playback === 'onceInView' && animates)
 
 	useEffect(() => {
 		if (!playing) return

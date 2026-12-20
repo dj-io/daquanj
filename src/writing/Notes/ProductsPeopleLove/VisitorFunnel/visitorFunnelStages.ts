@@ -1,12 +1,12 @@
-import type { Pillar } from '@/writing/Notes/ProductsPeopleLove/fourPillars'
+import type { PillarName } from '@/writing/Notes/ProductsPeopleLove/fourPillars'
 
-type FunnelStage = { pillar: Pillar; reached: string; lost?: string }
+type VisitorFunnelStage = { pillar: PillarName; reached: string; lost?: string }
 
 export const VISITOR_FUNNEL_STAGES: {
 	label: string
 	people: number
 	startPercent: number
-	stages: FunnelStage[]
+	stages: VisitorFunnelStage[]
 } = {
 	label:
 		'People flow left to right through Marketing, Branding, Product and ' +

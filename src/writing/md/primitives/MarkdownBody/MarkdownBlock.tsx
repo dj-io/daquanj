@@ -14,17 +14,17 @@ import { MarkdownInline } from '@/writing/md/primitives/MarkdownBody/MarkdownInl
 
 export type EssayFigures = Readonly<Record<string, ReactNode>>
 
+type MarkdownBlockProps = {
+	block: EssayBlock
+	figures: EssayFigures
+	headings: EssayHeadings
+}
+
 function figureNamed(figures: EssayFigures, name: string) {
 	if (!(name in figures)) {
 		throw new Error(`The essay doesn't pass a figure named "${name}".`)
 	}
 	return figures[name]
-}
-
-type MarkdownBlockProps = {
-	block: EssayBlock
-	figures: EssayFigures
-	headings: EssayHeadings
 }
 
 export function MarkdownBlock({

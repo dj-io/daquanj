@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
+import { Text } from '@/ui/primitives/Text'
 
 type TableOfContentsItemProps = {
 	href: string
@@ -33,9 +34,9 @@ export function TableOfContentsItem({
 				)}
 			>
 				{number !== undefined && (
-					<Box as='span' className='mr-1.5 tabular-nums'>
+					<Text tabular className='mr-1.5'>
 						{number}
-					</Box>
+					</Text>
 				)}
 				{children}
 			</Box>

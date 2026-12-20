@@ -5,8 +5,7 @@ import { FigureDrawing } from '@/ui/figure/FigureDrawing'
 import { FigureSlider } from '@/ui/figure/FigureSlider'
 import { FigureSliders } from '@/ui/figure/FigureSliders'
 import { FigureStage } from '@/ui/figure/FigureStage'
-import { useInView } from '@/ui/figure/useInView'
-import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
+import { useFigureAnimates } from '@/ui/figure/useFigureAnimates'
 import { FunnelBand } from '@/writing/Notes/ProductsPeopleLove/VisitorFunnel/FunnelBand'
 import { FunnelShape } from '@/writing/Notes/ProductsPeopleLove/VisitorFunnel/FunnelShape'
 import { FunnelStage } from '@/writing/Notes/ProductsPeopleLove/VisitorFunnel/FunnelStage'
@@ -46,14 +45,15 @@ function useVisitorFlow(
 export function VisitorFunnel() {
 	const { label, people, startPercent, stages } = VISITOR_FUNNEL_STAGES
 	const [percents, setPercents] = useState(stages.map(() => startPercent))
-	const [stageElement, stageRef] = useState<HTMLDivElement | null>(null)
-	const inView = useInView(stageElement)
-	const reduceMotion = usePrefersReducedMotion()
-	const running = inView && !reduceMotion
+	const { stageRef, animates } = useFigureAnimates()
 	const shares = percents.map((percent) => percent / 100)
 	const shape = new FunnelShape(shares)
-	const visitors = useVisitorFlow(shape, shares, running)
+	const visitors = useVisitorFlow(shape, shares, animates)
 	const countAt = (index: number) => Math.round(people * shape.reached[index])
+	const lossAt = (index: number, label?: string) =>
+		label === undefined
+			? undefined
+			: { label, count: countAt(index - 1) - countAt(index) }
 	const setPercent = (index: number, percent: number) =>
 		setPercents(percents.with(index, percent))
 
@@ -69,14 +69,7 @@ export function VisitorFunnel() {
 						pillar={pillar}
 						count={countAt(index)}
 						reached={reached}
-						lost={
-							lost === undefined
-								? undefined
-								: {
-										count: countAt(index - 1) - countAt(index),
-										label: lost,
-									}
-						}
+						lost={lossAt(index, lost)}
 					/>
 				))}
 				<Visitors visitors={visitors} fallFrom={shape.bottom} />

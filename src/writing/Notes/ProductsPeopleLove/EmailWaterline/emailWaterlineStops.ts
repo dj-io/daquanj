@@ -1,11 +1,11 @@
-export type Layer = 'product' | 'engine'
+export type WaterlineLayer = 'product' | 'engine'
 
-type EmailStop = { label: string; layer: Layer; x: number; caption: string }
+type WaterlineStop = { label: string; layer: WaterlineLayer; x: number; caption: string }
 
 export const EMAIL_WATERLINE_STOPS: {
 	label: string
-	layers: Record<Layer, string>
-	stops: EmailStop[]
+	layers: Record<WaterlineLayer, string>
+	stops: WaterlineStop[]
 } = {
 	label:
 		'One email sent with Resend. Above the waterline, the product: a React ' +

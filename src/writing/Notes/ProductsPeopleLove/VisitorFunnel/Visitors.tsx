@@ -1,10 +1,10 @@
 import { FIGURE_INK } from '@/ui/figure/figureInk'
 import type { Visitor } from '@/writing/Notes/ProductsPeopleLove/VisitorFunnel/VisitorFlow'
 
+type VisitorsProps = { visitors: Visitor[]; fallFrom: number }
+
 const RADIUS = 2.5
 const FADE_DISTANCE = 110
-
-type VisitorsProps = { visitors: Visitor[]; fallFrom: number }
 
 export function Visitors({ visitors, fallFrom }: VisitorsProps) {
 	return (

@@ -3,6 +3,12 @@ import { Box } from '@/ui/primitives/Box'
 import { Stack } from '@/ui/primitives/Stack'
 import { Text } from '@/ui/primitives/Text'
 
+type FigureSliderProps = {
+	label: string
+	percent: number
+	onChange: (percent: number) => void
+}
+
 const TRACK = cn(
 	'h-4 w-full cursor-pointer appearance-none bg-transparent',
 	'[&::-webkit-slider-runnable-track]:h-px',
@@ -18,17 +24,11 @@ const TRACK = cn(
 	'focus-visible:outline-foreground',
 )
 
-type FigureSliderProps = {
-	label: string
-	percent: number
-	onChange: (percent: number) => void
-}
-
 export function FigureSlider({ label, percent, onChange }: FigureSliderProps) {
 	return (
 		<Stack as='label' gap='xs'>
 			<Stack direction='row' justify='between'>
-				<Text size='xs' tone='default' mono caps className='tracking-[0.1em]'>
+				<Text size='xs' tone='default' mono caps spaced>
 					{label}
 				</Text>
 				<Text size='xs' tone='muted' mono>

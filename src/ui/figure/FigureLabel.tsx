@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
-import { cn } from '@/ui/cn'
-import { FIGURE_INK, type FigureInk } from '@/ui/figure/figureInk'
+import { figureFill } from '@/ui/figure/figureFill'
+import type { FigureInk } from '@/ui/figure/figureInk'
+import { Text } from '@/ui/primitives/Text'
 
 type FigureLabelProps = {
 	x: number
@@ -19,18 +20,18 @@ export function FigureLabel({
 	anchor = 'middle',
 	caps = false,
 }: FigureLabelProps) {
-	const { color, opacity } = FIGURE_INK[ink]
 	return (
-		<text
+		<Text
+			as='text'
 			x={x}
 			y={y}
 			textAnchor={anchor}
 			dominantBaseline='middle'
-			fill={color}
-			fillOpacity={opacity}
-			className={cn(caps && 'uppercase tracking-[0.1em]')}
+			{...figureFill(ink)}
+			caps={caps}
+			spaced={caps}
 		>
 			{children}
-		</text>
+		</Text>
 	)
 }

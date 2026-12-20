@@ -10,8 +10,8 @@ export function FigureStepHeader({ step, count }: FigureStepHeaderProps) {
 			size='xs'
 			tone='muted'
 			mono
+			spaced
 			align='center'
-			className='tracking-[0.1em]'
 		>
 			{FIGURE_CONTROLS_COPY.stepOf(step + 1, count)}
 		</Text>

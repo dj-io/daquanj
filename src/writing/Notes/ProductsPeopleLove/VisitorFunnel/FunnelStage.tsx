@@ -1,12 +1,6 @@
 import { FigureBracket } from '@/ui/figure/FigureBracket'
 import { FigureLabel } from '@/ui/figure/FigureLabel'
 
-const NAME_Y = 14
-const BRACKET_Y = 30
-const BRACKET_INSET = 6
-const COUNT_Y = 206
-const LOSS_Y = 236
-
 type FunnelStageProps = {
 	start: number
 	width: number
@@ -15,6 +9,12 @@ type FunnelStageProps = {
 	reached: string
 	lost?: { count: number; label: string }
 }
+
+const NAME_Y = 14
+const BRACKET_Y = 30
+const BRACKET_INSET = 6
+const COUNT_Y = 206
+const LOSS_Y = 236
 
 export function FunnelStage({
 	start,

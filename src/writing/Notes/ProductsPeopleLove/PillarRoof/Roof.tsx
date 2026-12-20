@@ -1,10 +1,10 @@
 import { motion } from 'motion/react'
-import { FIGURE_INK } from '@/ui/figure/figureInk'
+import { figureStroke } from '@/ui/figure/figureStroke'
+
+type Point = { x: number; y: number }
 
 const EAVE = 72
 const THICKNESS = 5
-
-type Point = { x: number; y: number }
 
 function withEaves(tops: Point[]): Point[] {
 	const first = tops[0]
@@ -32,14 +32,12 @@ function catmullRomPath(points: Point[]) {
 
 export function Roof({ tops }: { tops: Point[] }) {
 	const resting = tops.map(({ x, y }) => ({ x, y: y - THICKNESS / 2 }))
-	const { color, opacity } = FIGURE_INK.solid
 	return (
 		<motion.path
 			initial={false}
 			animate={{ d: catmullRomPath(withEaves(resting)) }}
 			fill='none'
-			stroke={color}
-			strokeOpacity={opacity}
+			{...figureStroke('solid')}
 			strokeWidth={THICKNESS}
 		/>
 	)

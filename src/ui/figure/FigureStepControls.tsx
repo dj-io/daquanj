@@ -3,14 +3,14 @@ import { FigureButton } from '@/ui/figure/FigureButton'
 import { FIGURE_CONTROLS_COPY } from '@/ui/figure/figureControlsCopy'
 import { Stack } from '@/ui/primitives/Stack'
 
-const ICON_SIZE = 14
-
 type FigureStepControlsProps = {
 	playing: boolean
 	back: () => void
 	next: () => void
 	togglePlaying: () => void
 }
+
+const ICON_SIZE = 14
 
 export function FigureStepControls({
 	playing,

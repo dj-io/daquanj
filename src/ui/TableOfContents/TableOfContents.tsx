@@ -8,7 +8,7 @@ type TableOfContentsProps = { label: string; children: ReactNode }
 export function TableOfContents({ label, children }: TableOfContentsProps) {
 	return (
 		<Stack as='nav' aria-label={label} gap='md'>
-			<Text size='xs' tone='muted' mono caps className='tracking-wider'>
+			<Text size='xs' tone='muted' mono caps spaced>
 				{label}
 			</Text>
 			<Box as='ol' className='space-y-2.5'>

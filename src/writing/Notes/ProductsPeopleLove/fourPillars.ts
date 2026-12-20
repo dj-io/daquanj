@@ -5,4 +5,4 @@ export const FOUR_PILLARS = [
 	'Engine',
 ] as const
 
-export type Pillar = (typeof FOUR_PILLARS)[number]
+export type PillarName = (typeof FOUR_PILLARS)[number]

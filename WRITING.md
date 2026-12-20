@@ -85,9 +85,12 @@ The caption is plain Markdown, so the figure still reads as a sentence in
 - **Named for what a reader sees.** A figure's steps are data in a `.ts`
   file beside it (`pushFlowSteps.ts`), so the drawing only maps steps to
   shapes.
-- **Staged with the kit.** `FigureStage` holds a figure, `FigureDrawing` its
-  SVG, `useFigureSteps` with `FigureStepCaption` and `FigureStepControls` a
-  stepped one, and `FigureSliders` of `FigureSlider` one that takes input.
+- **Staged with the kit.** A stepped figure is `useFigureSteps` and a
+  `SteppedFigure` around its shapes; one that takes input is a `FigureStage`
+  with a `FigureDrawing` and `FigureSliders` of `FigureSlider`, started by
+  `useFigureAnimates`. Shapes take their colour from `figureStroke` and
+  `figureFill`, and `FigureRule`, `FigureBracket` and `FigureLabel` draw the
+  lines, brackets and labels.
 
 ### How the pipeline carries it
 
