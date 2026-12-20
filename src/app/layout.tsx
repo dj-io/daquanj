@@ -11,8 +11,8 @@ import { IntroProvider } from '@/site/intro/IntroProvider'
 import { SITE_URL } from '@/site/siteUrl'
 
 const crimsonText = Crimson_Text({
-	weight: ['400', '600', '700'],
-	style: ['normal', 'italic'],
+	weight: '400',
+	style: 'italic',
 	subsets: ['latin'],
 	variable: '--font-crimson',
 })
