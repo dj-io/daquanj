@@ -33,8 +33,9 @@ export class Avatar extends StruckPixels {
 
 	constructor() {
 		const cells = headCells()
-		super('avatar', cells)
-		this.pupils = eyeCells(cells, 'pupil')
+		const pupils = eyeCells(cells, 'pupil')
+		super('avatar', cells, pupils)
+		this.pupils = pupils
 		this.pupilHomes = new Float32Array(
 			this.pupils.flatMap((index) => [cells[index].x, cells[index].y]),
 		)

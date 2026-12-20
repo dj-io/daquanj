@@ -36,6 +36,7 @@ export class Medallion extends Group {
 	count = 0
 	seeds = new Uint32Array(0)
 	isScattered = false
+	private drawnAtRest = false
 	private readonly wornLayers: MedallionLayer[] = []
 	private readonly pixelScatters = new ScatteredPixels()
 
@@ -73,6 +74,7 @@ export class Medallion extends Group {
 		)
 		this.count = this.seeds.length
 		this.pixelScatters.resize(this.count)
+		this.drawnAtRest = false
 	}
 
 	place({ x, y, diameter }: Placement) {
@@ -84,14 +86,21 @@ export class Medallion extends Group {
 		this.place(slot)
 		this.spin.rotation.set(0, 0, 0)
 		this.disc.scale.setScalar(1)
-		this.scatterPixels()
+		this.restPixels()
+	}
+
+	restPixels() {
+		if (this.drawnAtRest) return this.drawLayers('drawMoving')
+		this.scatterPixels(NO_SCATTER, () => 0, 0)
+		this.drawnAtRest = true
 	}
 
 	scatterPixels(
-		scatter: Scatter = NO_SCATTER,
-		scatteredBy: (pixel: number) => number = () => 0,
-		swirl = 0,
+		scatter: Scatter,
+		scatteredBy: (pixel: number) => number,
+		swirl: number,
 	) {
+		this.drawnAtRest = false
 		const { offsets, tumbles } = scatter
 		let farthest = 0
 		for (let pixel = 0; pixel < this.count; pixel++) {
@@ -100,16 +109,20 @@ export class Medallion extends Group {
 			farthest = Math.max(farthest, amount)
 			this.pixelScatters.write(pixel, offsets, tumbles, at, amount, swirl)
 		}
-		let from = 0
-		for (const layer of this.wornLayers) {
-			layer.draw(this.pixelScatters, from)
-			from += layer.rests.length / 3
-		}
+		this.drawLayers('draw')
 		this.isScattered = farthest > SCATTERED
 	}
 
 	dispose() {
 		this.disc.dispose()
 		for (const layer of this.wornLayers) layer.dispose()
+	}
+
+	private drawLayers(drawing: 'draw' | 'drawMoving') {
+		let from = 0
+		for (const layer of this.wornLayers) {
+			layer[drawing](this.pixelScatters, from)
+			from += layer.rests.length / 3
+		}
 	}
 }

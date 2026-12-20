@@ -179,6 +179,10 @@ export class SantaHat implements MedallionLayer {
 		}
 	}
 
+	drawMoving(posed: ScatteredPixels, from: number) {
+		this.draw(posed, from)
+	}
+
 	dispose() {
 		this.group.removeFromParent()
 		for (const cast of this.casts) cast.dispose()
