@@ -58,7 +58,7 @@ export const metadata: Metadata = {
 		title: TITLE,
 		description: DESCRIPTION,
 		images: [IMAGE],
-		creator: '@djdoesproduct',
+		creator: '@djdoesai',
 	},
 	alternates: { canonical: SITE_URL },
 }
