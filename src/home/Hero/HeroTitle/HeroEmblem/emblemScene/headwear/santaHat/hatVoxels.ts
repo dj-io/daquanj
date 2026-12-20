@@ -26,7 +26,11 @@ export type HatVoxel = {
 
 type Cell = { column: number; row: number; key: string }
 
+type Neighbour = { across: number; down: number; distance: number }
+
 const DEEPEST = 4
+const GRID_STRIDE = 1024
+const NEIGHBOURS_NEAREST_FIRST = neighboursNearestFirst()
 const FUR_REACH = 0.35
 const CLEARANCE = 0.1
 const OFF_SPINE = {
@@ -44,7 +48,7 @@ export function hatVoxels(center: number, spine: SpineCurve): HatVoxel[] {
 	const { layers, palette } = SANTA_HAT_ART
 	const sculpted = layers.flatMap((layer) => {
 		const cells = layerCells(layer)
-		const filled = new Set(cells.map(({ column, row }) => `${column},${row}`))
+		const filled = new Set(cells.map(({ column, row }) => gridKey(column, row)))
 		return cells.map((cell): HatVoxel => {
 			const x = cell.column - center
 			const y = center - cell.row
@@ -69,21 +73,30 @@ function layerCells({ rows }: HatLayer): Cell[] {
 	)
 }
 
-function reliefFront({ relief }: HatLayer, cell: Cell, filled: Set<string>) {
+function reliefFront({ relief }: HatLayer, cell: Cell, filled: Set<number>) {
 	const { edge, swell, reach } = relief
 	const inward = Math.min(1, distanceFromEdge(cell, filled) / reach)
 	return COIN_GRID.front + edge + swell * Math.sqrt(1 - (1 - inward) ** 2)
 }
 
-function distanceFromEdge({ column, row }: Cell, filled: Set<string>) {
-	let nearest = DEEPEST + 1
-	for (let across = -DEEPEST; across <= DEEPEST; across++) {
-		for (let down = -DEEPEST; down <= DEEPEST; down++) {
-			if (filled.has(`${column + across},${row + down}`)) continue
-			nearest = Math.min(nearest, Math.hypot(across, down))
-		}
-	}
-	return nearest - 1
+function distanceFromEdge({ column, row }: Cell, filled: Set<number>) {
+	const empty = NEIGHBOURS_NEAREST_FIRST.find(
+		({ across, down }) => !filled.has(gridKey(column + across, row + down)),
+	)
+	return (empty?.distance ?? DEEPEST + 1) - 1
+}
+
+function gridKey(column: number, row: number) {
+	return (row + DEEPEST) * GRID_STRIDE + column + DEEPEST
+}
+
+function neighboursNearestFirst(): Neighbour[] {
+	const reach = Array.from({ length: 2 * DEEPEST + 1 }, (_, at) => at - DEEPEST)
+	return reach
+		.flatMap((across) =>
+			reach.map((down) => ({ across, down, distance: Math.hypot(across, down) })),
+		)
+		.sort((a, b) => a.distance - b.distance)
 }
 
 function spineAnchor(spine: SpineCurve, x: number, y: number) {
