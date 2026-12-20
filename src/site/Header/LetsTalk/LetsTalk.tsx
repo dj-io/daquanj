@@ -1,7 +1,6 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { captureEvent } from '@/analytics/captureEvent'
 import { SwatchLink } from '@/ui/SwatchButton/SwatchLink'
 import { useHeroHash } from '@/home/Hero/useHeroHash'
 import { HERO_EMAIL_COPY } from '@/home/Hero/HeroTitle/HeroHeading/HeroEmail/heroEmailCopy'
@@ -24,9 +23,6 @@ export function LetsTalk() {
 			href={hrefFor(onHome, open, slug)}
 			label={open ? LETS_TALK_COPY.back : LETS_TALK_COPY.talk}
 			swatch='apollo'
-			onClick={() =>
-				captureEvent(open ? 'contact_talk_closed' : 'contact_talk_requested')
-			}
 			onPointerEnter={letsTalkInterest.show}
 			onFocus={letsTalkInterest.show}
 		/>

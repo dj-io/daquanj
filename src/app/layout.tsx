@@ -6,7 +6,6 @@ import { ThemeProvider } from 'next-themes'
 import { PageBody } from '@/ui/layout/PageBody'
 import { SiteBody } from '@/ui/layout/SiteBody'
 import { FullHeightColumn } from '@/ui/primitives/FullHeightColumn'
-import { PostHogProvider } from '@/analytics/PostHogProvider'
 import { Header } from '@/site/Header/Header'
 import { IntroProvider } from '@/site/intro/IntroProvider'
 import { SITE_URL } from '@/site/siteUrl'
@@ -88,20 +87,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 			className={crimsonText.variable}
 		>
 			<SiteBody>
-				<PostHogProvider>
-					<ThemeProvider
-						attribute='class'
-						defaultTheme='system'
-						disableTransitionOnChange
-					>
-						<FullHeightColumn>
-							<IntroProvider>
-								<Header />
-								<PageBody>{children}</PageBody>
-							</IntroProvider>
-						</FullHeightColumn>
-					</ThemeProvider>
-				</PostHogProvider>
+				<ThemeProvider
+					attribute='class'
+					defaultTheme='system'
+					disableTransitionOnChange
+				>
+					<FullHeightColumn>
+						<IntroProvider>
+							<Header />
+							<PageBody>{children}</PageBody>
+						</IntroProvider>
+					</FullHeightColumn>
+				</ThemeProvider>
 			</SiteBody>
 
 		</html>

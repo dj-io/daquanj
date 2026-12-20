@@ -1,4 +1,3 @@
-import { trackLinkClick } from '@/analytics/trackLinkClick'
 import { BrandInk } from '@/ui/primitives/BrandInk'
 import { DashedLink } from '@/ui/primitives/DashedLink'
 import type { Project } from '@/home/ProjectRow/projects'
@@ -15,9 +14,6 @@ export function HeroStatement({ project }: { project: Project }) {
 					href={url}
 					target='_blank'
 					rel='noreferrer'
-					onClick={() =>
-						trackLinkClick({ name: project.name, url }, 'hero_statement')
-					}
 				>
 					{ink}
 				</DashedLink>
