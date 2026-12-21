@@ -16,6 +16,7 @@ import { letsTalkInterest } from '@/site/Header/LetsTalk/letsTalkInterest'
 import { useIntro } from '@/site/intro/useIntro'
 import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { EmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemScene'
+import { createEmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/createEmblemScene'
 import type { Placement } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 import { EMBLEM_SLOT } from '@/home/Hero/HeroTitle/HeroEmblem/emblemSlot'
 import { INTRO_STAGE } from '@/home/Hero/HeroTitle/HeroEmblem/introStage'
@@ -75,10 +76,8 @@ function useEmblemScene(
 			introStart: () => placementOf(introStage.current),
 			slot: () => placementOf(slot.current),
 		}
-		import('@/home/Hero/HeroTitle/HeroEmblem/emblemScene/createEmblemScene')
-			.then(async ({ createEmblemScene }) => {
-				if (!mounted) return
-				const scene = await createEmblemScene(canvas, layout, season)
+		createEmblemScene(canvas, layout, season)
+			.then((scene) => {
 				if (!mounted) return scene.dispose()
 				built = scene
 				onLoad(scene)

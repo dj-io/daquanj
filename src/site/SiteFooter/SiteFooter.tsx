@@ -1,6 +1,5 @@
 'use client'
 
-import { trackLinkClick } from '@/analytics/trackLinkClick'
 import { IconLink } from '@/ui/IconLink/IconLink'
 import { FooterBar } from '@/ui/layout/FooterBar'
 
@@ -41,7 +40,6 @@ export function SiteFooter() {
 					link={link}
 					icon={SOCIAL_ICON_MAP[link.name as SocialName]}
 					brand={SOCIAL_BRAND_MAP[link.name as SocialBrandName]}
-					onClick={() => trackLinkClick(link, 'footer')}
 				/>
 			))}
 		</FooterBar>

@@ -2,7 +2,7 @@ import nextVitals from 'eslint-config-next/core-web-vitals'
 import nextTypescript from 'eslint-config-next/typescript'
 import { placementOnlyClassName } from './eslint/placementOnlyClassName.mjs'
 
-const FEATURES = ['home', 'writing', 'analytics', 'site']
+const FEATURES = ['home', 'writing', 'site']
 
 // DOM elements only primitives in ui/ may style. SVG internals are artwork.
 const STYLED_ELEMENTS = [
