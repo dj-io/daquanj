@@ -1,6 +1,6 @@
 import type { Motion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/Motion'
 
-type Playing = { motion: Motion; startedAt: number; finish: () => void }
+type Playing = { motion: Motion; elapsedSeconds: number; finish: () => void }
 
 export class MotionPlayer {
 	private current: Playing | undefined
@@ -11,15 +11,16 @@ export class MotionPlayer {
 
 	play(motion: Motion) {
 		return new Promise<void>((finish) => {
-			this.current = { motion, startedAt: performance.now(), finish }
+			this.current = { motion, elapsedSeconds: 0, finish }
 			motion(0)
 		})
 	}
 
-	step(now: number) {
+	step(seconds: number) {
 		const { current } = this
 		if (!current) return false
-		if (current.motion((now - current.startedAt) / 1000)) return true
+		current.elapsedSeconds += seconds
+		if (current.motion(current.elapsedSeconds)) return true
 		this.current = undefined
 		current.finish()
 		return true
