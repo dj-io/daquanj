@@ -1,26 +1,14 @@
 import type { ReactNode } from 'react'
-import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
 
-type StageProps = {
-	clip: boolean
-	children: ReactNode
-}
-
-export function Stage({ clip, children }: StageProps) {
+export function Stage({ children }: { children: ReactNode }) {
 	return (
-		<Box
-			as='section'
-			className={cn(
-				'relative z-10 w-full',
-				clip ? 'overflow-x-clip' : 'overflow-visible',
-			)}
-		>
+		<Box as='section' className='relative z-10 w-full overflow-x-clip'>
 			<Box
-				className={cn(
-					'mx-auto max-w-5xl space-y-12',
-					'px-4 py-14 sm:px-6 md:py-28 lg:px-8',
-				)}
+				className={
+					'mx-auto max-w-5xl space-y-12 ' +
+					'px-4 py-14 sm:px-6 md:py-28 lg:px-8'
+				}
 			>
 				{children}
 			</Box>

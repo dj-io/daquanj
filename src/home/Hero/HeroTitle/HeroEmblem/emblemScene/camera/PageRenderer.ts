@@ -7,7 +7,6 @@ import {
 	type Object3D,
 	type Scene,
 } from 'three'
-import type { ViewSize } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import { aimCamera } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/camera/aimCamera'
 import { pageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
 
@@ -29,20 +28,15 @@ export class PageRenderer {
 		this.renderer = renderer
 	}
 
-	render(scene: Scene, focus: Object3D, viewport: ViewSize) {
+	render(scene: Scene, focus: Object3D) {
 		const frame = pageBox(this.canvas)
 		this.renderer.getSize(this.size)
 		if (this.size.x !== frame.width || this.size.y !== frame.height) {
 			this.renderer.setSize(frame.width, frame.height, false)
 		}
 		const { x, y } = focus.position
-		aimCamera(this.camera, frame, viewport, x, y)
+		aimCamera(this.camera, frame, x, y)
 		this.renderer.render(scene, this.camera)
-	}
-
-	renderToPng(scene: Scene, focus: Object3D, viewport: ViewSize) {
-		this.render(scene, focus, viewport)
-		return this.canvas.toDataURL('image/png')
 	}
 
 	compile(scene: Scene) {

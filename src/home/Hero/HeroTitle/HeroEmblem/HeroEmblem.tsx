@@ -1,50 +1,24 @@
 'use client'
 
-import {
-	useCallback,
-	useEffect,
-	useEffectEvent,
-	useRef,
-	useState,
-	type RefObject,
-} from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { SceneCanvas } from '@/ui/media/SceneCanvas'
-import { ScenePoster } from '@/ui/media/ScenePoster'
-import { ViewportFrame } from '@/ui/layout/ViewportFrame'
+import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 import { Box } from '@/ui/primitives/Box'
 import { letsTalkInterest } from '@/site/Header/LetsTalk/letsTalkInterest'
-import { useIntro } from '@/site/intro/useIntro'
-import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
-import type { EmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemScene'
-import { createEmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/createEmblemScene'
-import type { Placement } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
-import { EMBLEM_SLOT } from '@/home/Hero/HeroTitle/HeroEmblem/emblemSlot'
-import { INTRO_STAGE } from '@/home/Hero/HeroTitle/HeroEmblem/introStage'
+import { EmblemRunner } from '@/home/Hero/HeroTitle/HeroEmblem/EmblemRunner'
 import { pageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
-import { EMBLEM_POSTERS } from '@/home/Hero/HeroTitle/HeroEmblem/emblemPosters'
+import type { Placement } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
 
-type Phase = 'poster' | 'intro' | 'flat' | 'live'
-
 type HeroEmblemProps = {
-	reduceMotion: boolean
 	season?: Season
-	onSettling: () => void
-	onSettled: () => void
 	gazeTarget?: HTMLElement
 	onPress?: () => void
 }
 
-type SceneLoaders = {
-	onLoad: (scene: EmblemScene) => void
-	onFail: () => void
-}
+const EMBLEM_LABEL = 'DaquanJ'
 
-const AVATAR_ALT = 'DaquanJ'
-const POSTER_WAIT_MS = 2500
-
-function placementOf(element: HTMLElement | null): Placement {
-	if (!element) return { x: 0, y: 0, diameter: 0 }
+function placementOf(element: HTMLElement): Placement {
 	const { left, top, width, height } = pageBox(element)
 	return { x: left + width / 2, y: top + height / 2, diameter: width }
 }
@@ -54,172 +28,59 @@ function centerOf(element: HTMLElement) {
 	return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
 }
 
-function useEmblemScene(
-	canvas: HTMLCanvasElement | null,
-	introStage: RefObject<HTMLElement | null>,
-	slot: RefObject<HTMLElement | null>,
-	season: Season | undefined,
-	loaders: SceneLoaders,
-) {
-	const onLoad = useEffectEvent(loaders.onLoad)
-	const onFail = useEffectEvent(loaders.onFail)
-
-	useEffect(() => {
-		if (!canvas) return
-		let mounted = true
-		let built: EmblemScene | undefined
-		const layout: EmblemLayout = {
-			viewport: () => ({
-				width: window.innerWidth,
-				height: window.innerHeight,
-			}),
-			introStart: () => placementOf(introStage.current),
-			slot: () => placementOf(slot.current),
-		}
-		createEmblemScene(canvas, layout, season)
-			.then((scene) => {
-				if (!mounted) return scene.dispose()
-				built = scene
-				onLoad(scene)
-			})
-			.catch(() => mounted && onFail())
-		return () => {
-			mounted = false
-			built?.dispose()
-		}
-	}, [canvas, introStage, slot, season])
-}
-
-function useEmblem(
-	{ reduceMotion, season, onSettling, onSettled }: HeroEmblemProps,
-	canvas: HTMLCanvasElement | null,
-	introStage: RefObject<HTMLElement | null>,
-	slot: RefObject<HTMLElement | null>,
-) {
-	const { isIntroComplete } = useIntro()
-	const [phase, setPhase] = useState<Phase>(
-		isIntroComplete ? 'flat' : 'poster',
-	)
-	const [scene, setScene] = useState<EmblemScene>()
-	const latest = useRef({ phase, scene, posterShown: false })
-	const awaitingScene = phase === 'poster' && !reduceMotion
-
-	const enter = useCallback((next: Phase) => {
-		latest.current.phase = next
-		setPhase(next)
-	}, [])
-
-	const startIntro = useCallback(() => {
-		const now = latest.current
-		if (now.phase !== 'poster' || !now.scene || !now.posterShown) return
-		const playing = now.scene.playIntro(onSettling)
-		enter('intro')
-		void playing.then(() => {
-			enter('live')
-			onSettled()
-		})
-	}, [enter, onSettled, onSettling])
-
-	const onLoad = useCallback(
-		(loaded: EmblemScene) => {
-			latest.current.scene = loaded
-			setScene(loaded)
-			if (latest.current.phase !== 'flat') return startIntro()
-			loaded.goLive()
-			enter('live')
-		},
-		[enter, startIntro],
-	)
-
-	const onPosterShown = useCallback(() => {
-		latest.current.posterShown = true
-		startIntro()
-	}, [startIntro])
-
-	const fallBackToFlat = useCallback(() => {
-		if (latest.current.phase !== 'poster') return
-		enter('flat')
-		onSettling()
-		onSettled()
-	}, [enter, onSettled, onSettling])
-
-	useEmblemScene(canvas, introStage, slot, season, {
-		onLoad,
-		onFail: fallBackToFlat,
-	})
-
-	useEffect(() => {
-		if (!awaitingScene) return
-		const timer = window.setTimeout(fallBackToFlat, POSTER_WAIT_MS)
-		return () => window.clearTimeout(timer)
-	}, [fallBackToFlat, awaitingScene])
-
-	useEffect(() => {
-		if (!scene) return
-		return letsTalkInterest.subscribe(() => scene.cheer())
-	}, [scene])
-
+function useEmblem(season: Season | undefined, gazeTarget?: HTMLElement) {
+	const still = usePrefersReducedMotion()
+	const slot = useRef<HTMLDivElement>(null)
+	const canvas = useRef<HTMLCanvasElement>(null)
+	const runner = useRef<EmblemRunner>(undefined)
 	const [flying, setFlying] = useState(false)
+
+	useEffect(() => {
+		const element = slot.current
+		if (!canvas.current || !element) return
+		const running = new EmblemRunner(canvas.current, {
+			slot: () => placementOf(element),
+			season,
+			still,
+		})
+		runner.current = running
+		return () => running.dispose()
+	}, [season, still])
+
+	useEffect(() => {
+		runner.current?.holdGazeOn(gazeTarget && (() => centerOf(gazeTarget)))
+	}, [gazeTarget, season, still])
+
+	useEffect(
+		() => letsTalkInterest.subscribe(() => runner.current?.cheer()),
+		[],
+	)
+
 	const burst = useCallback(() => {
-		const landing = latest.current.scene?.burst()
+		const landing = runner.current?.burst()
 		if (!landing) return
 		setFlying(true)
 		void landing.then(() => setFlying(false))
 	}, [])
 
-	return { phase, scene, onPosterShown, flying, burst }
+	return { slot, canvas, flying, burst }
 }
 
-export function HeroEmblem(props: HeroEmblemProps) {
-	const introStage = useRef<HTMLDivElement>(null)
-	const slot = useRef<HTMLDivElement>(null)
-	const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null)
-	const { phase, scene, onPosterShown, flying, burst } = useEmblem(
-		props,
-		canvas,
-		introStage,
-		slot,
-	)
-	const { reduceMotion, season, gazeTarget, onPress } = props
-	const introPlaying = phase === 'poster' || phase === 'intro'
-	const reach = introPlaying || flying ? 'viewport' : 'around'
-	const posters = EMBLEM_POSTERS[season ?? 'everyday']
-
-	useEffect(() => {
-		scene?.holdGazeOn(gazeTarget && (() => centerOf(gazeTarget)))
-	}, [scene, gazeTarget])
+export function HeroEmblem({ season, gazeTarget, onPress }: HeroEmblemProps) {
+	const { slot, canvas, flying, burst } = useEmblem(season, gazeTarget)
 
 	return (
 		<Box
 			ref={slot}
-			className={EMBLEM_SLOT.className}
+			className='relative h-28 w-28'
 			onPointerEnter={burst}
 			onClick={onPress}
 		>
-			<ScenePoster
-				src={posters.resting}
-				alt={AVATAR_ALT}
-				bleed={EMBLEM_SLOT.posterBleed}
-				sizes={EMBLEM_SLOT.posterSizes}
-				loading='eager'
-				fetchPriority={reduceMotion ? 'high' : 'low'}
-				shown={reduceMotion || phase === 'flat'}
+			<SceneCanvas
+				ref={canvas}
+				label={EMBLEM_LABEL}
+				reach={flying ? 'viewport' : 'around'}
 			/>
-			{!reduceMotion && <SceneCanvas ref={setCanvas} reach={reach} />}
-			{!reduceMotion && phase === 'poster' && (
-				<ViewportFrame className='z-[60]'>
-					<Box ref={introStage} className={INTRO_STAGE.className}>
-						<ScenePoster
-							src={posters.intro}
-							alt=''
-							bleed={INTRO_STAGE.posterBleed}
-							sizes={INTRO_STAGE.posterSizes}
-							priority
-							onShown={onPosterShown}
-						/>
-					</Box>
-				</ViewportFrame>
-			)}
 		</Box>
 	)
 }

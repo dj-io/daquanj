@@ -14,6 +14,7 @@ const REACHES = {
 
 type SceneCanvasProps = {
 	ref: Ref<HTMLCanvasElement>
+	label: string
 	reach: keyof typeof REACHES
 }
 
@@ -33,7 +34,7 @@ function clearViewportFit(canvas: HTMLCanvasElement) {
 	}
 }
 
-export function SceneCanvas({ ref, reach }: SceneCanvasProps) {
+export function SceneCanvas({ ref, label, reach }: SceneCanvasProps) {
 	const canvas = useRef<HTMLCanvasElement>(null)
 	const attach = useCallback(
 		(node: HTMLCanvasElement | null) => {
@@ -59,7 +60,8 @@ export function SceneCanvas({ ref, reach }: SceneCanvasProps) {
 	return (
 		<canvas
 			ref={attach}
-			aria-hidden
+			role='img'
+			aria-label={label}
 			className={cn(ANCHORED, REACHES[reach])}
 		/>
 	)

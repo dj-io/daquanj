@@ -1,6 +1,3 @@
-'use client'
-
-import { motion, type HTMLMotionProps } from 'motion/react'
 import { cn } from '@/ui/cn'
 
 const MASK =
@@ -15,18 +12,17 @@ const LAYERS = {
 
 type BottomFadeProps = {
 	layer: keyof typeof LAYERS
-} & HTMLMotionProps<'div'>
+}
 
-export function BottomFade({ layer, ...props }: BottomFadeProps) {
+export function BottomFade({ layer }: BottomFadeProps) {
 	return (
-		<motion.div
+		<div
 			aria-hidden
 			className={cn(
 				'pointer-events-none fixed left-0 right-0 h-26',
 				LAYERS[layer],
 			)}
 			style={{ bottom: '-2px', WebkitMaskImage: MASK, maskImage: MASK }}
-			{...props}
 		/>
 	)
 }

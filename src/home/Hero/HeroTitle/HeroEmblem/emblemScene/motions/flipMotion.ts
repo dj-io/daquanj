@@ -1,5 +1,7 @@
-import type { Medallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
-import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
+import type {
+	Medallion,
+	Placement,
+} from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 import type { Motion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/Motion'
 import { dampedSpring } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/dampedSpring'
 import { progressThrough } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/progressThrough'
@@ -30,15 +32,18 @@ export type FlipMood = keyof typeof FLIPS
 
 export function flipMotion(
 	medallion: Medallion,
-	layout: EmblemLayout,
+	slot: () => Placement,
 	mood: FlipMood,
 ): Motion {
 	const { hops, tipBackRadians, turns, turnSpring, seconds } = FLIPS[mood]
 	const highest = hops[0].height
 	return (elapsed) => {
-		const slot = layout.slot()
+		const resting = slot()
 		const lift = hops.reduce((sum, hop) => sum + hopHeight(hop, elapsed), 0)
-		medallion.place({ ...slot, y: slot.y - lift * slot.diameter })
+		medallion.place({
+			...resting,
+			y: resting.y - lift * resting.diameter,
+		})
 		medallion.restPixels()
 		const running = elapsed < seconds
 		const turned = running ? dampedSpring(elapsed, turnSpring) : 1

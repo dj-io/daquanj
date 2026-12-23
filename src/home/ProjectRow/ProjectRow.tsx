@@ -2,16 +2,14 @@
 
 import { useEffect, useRef } from 'react'
 import { IconAnchor } from '@/ui/IconLink/IconAnchor'
-import { RiseIn } from '@/ui/motion/RiseIn'
+import { Box } from '@/ui/primitives/Box'
 import { Stack } from '@/ui/primitives/Stack'
-import { INTRO_FADE } from '@/site/intro/introFade'
 import { PROJECT_ICON_MAP } from '@/home/ProjectRow/projectIconMap'
 import { PROJECTS, type Project } from '@/home/ProjectRow/projects'
 import type { ProjectPick } from '@/home/ProjectRow/ProjectPick'
 import { useHeroHash } from '@/home/Hero/useHeroHash'
 
 type ProjectRowProps = {
-	introComplete: boolean
 	onPick: (pick?: ProjectPick) => void
 }
 
@@ -21,7 +19,7 @@ function projectSlug(project: Project) {
 	return project.name.toLowerCase().replaceAll(' ', '-')
 }
 
-export function ProjectRow({ introComplete, onPick }: ProjectRowProps) {
+export function ProjectRow({ onPick }: ProjectRowProps) {
 	const hash = useHeroHash()
 	const picked = PROJECTS.find((project) => projectSlug(project) === hash)
 	const links = useRef(new Map<Project, HTMLElement>())
@@ -35,12 +33,7 @@ export function ProjectRow({ introComplete, onPick }: ProjectRowProps) {
 		project === picked ? '#' : (`#${projectSlug(project)}` as const)
 
 	return (
-		<RiseIn
-			shown={introComplete}
-			durationSeconds={INTRO_FADE.durationSeconds}
-			delaySeconds={0.4}
-			className='z-10 mt-18 sm:mt-20'
-		>
+		<Box className='z-10 mt-18 sm:mt-20'>
 			<Stack
 				direction='columnThenRow'
 				align='center'
@@ -63,6 +56,6 @@ export function ProjectRow({ introComplete, onPick }: ProjectRowProps) {
 					/>
 				))}
 			</Stack>
-		</RiseIn>
+		</Box>
 	)
 }

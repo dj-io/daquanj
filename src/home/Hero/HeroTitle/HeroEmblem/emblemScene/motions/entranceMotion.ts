@@ -1,14 +1,10 @@
-import type {
-	EmblemLayout,
-	ViewSize,
-} from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { Motion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/Motion'
 import type {
 	Medallion,
 	Placement,
 	Scatter,
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
-import { eyeDistance } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/camera/eyeDistance'
+import { EYE_DISTANCE_PX } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/camera/eyeDistance'
 import { dampedSpring } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/dampedSpring'
 import { EASE } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/ease'
 import {
@@ -19,33 +15,32 @@ import { progressThrough } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/ti
 
 const SEED = 1884
 
-const HOMECOMING_SECONDS = { first: 0.35, last: 0.8, duration: 0.85 }
+const DISC_GROWTH_SECONDS = 0.5
+const HOMECOMING_SECONDS = { first: 0, last: 0.6, duration: 0.9 }
 const SWIRL_RADIANS = { atStart: 0.4, perSecond: 0.6 }
-const SPIN = { start: 1.4, angularFrequency: 9, dampingRatio: 0.5 }
-const SHRINK_SECONDS = { start: 2.4, duration: 1 }
+const SPIN = { start: 1.1, angularFrequency: 9, dampingRatio: 0.5 }
+const SECONDS = 2.6
 const SPREAD = {
-	outInCoins: { least: 0.7, most: 1.5 },
+	outInCoins: { least: 2.2, most: 3.2 },
 	strayRadians: 0.45,
-	depthInEyes: { least: -0.5, most: 0.35 },
+	depthInEyes: { least: -0.3, most: 0.3 },
 }
 
-export function introMotion(
+export function entranceMotion(
 	medallion: Medallion,
-	layout: EmblemLayout,
-	onShrinking: () => void,
+	slot: () => Placement,
 ): Motion {
-	const start = layout.introStart()
 	const randoms = Array.from(medallion.seeds, (seed) =>
 		seededRandom(SEED ^ seed),
 	)
-	const scatter = introScatter(medallion, layout.viewport(), start, randoms)
+	const scatter = scatterAboveAndBeside(medallion, slot().diameter, randoms)
 	const { first, last, duration } = HOMECOMING_SECONDS
 	const homeStarts = Float32Array.from(randoms, (random) =>
 		random(first, last),
 	)
-	let shrinking = false
 
 	return (elapsed) => {
+		medallion.place(slot())
 		const homeProgress = (voxel: number) =>
 			EASE.outCubic(progressThrough(elapsed, homeStarts[voxel], duration))
 		medallion.scatterPixels(
@@ -53,31 +48,24 @@ export function introMotion(
 			(voxel) => 1 - homeProgress(voxel),
 			SWIRL_RADIANS.atStart + SWIRL_RADIANS.perSecond * elapsed,
 		)
-
-		const shrunk = progressThrough(
-			elapsed,
-			SHRINK_SECONDS.start,
-			SHRINK_SECONDS.duration,
+		medallion.disc.scale.setScalar(
+			EASE.outCubic(progressThrough(elapsed, 0, DISC_GROWTH_SECONDS)),
 		)
-		if (shrunk > 0 && !shrinking) {
-			shrinking = true
-			onShrinking()
-		}
-		medallion.place(blendPlacement(start, layout.slot(), EASE.outQuint(shrunk)))
-		const spun = dampedSpring(Math.max(0, elapsed - SPIN.start), SPIN)
+		const running = elapsed < SECONDS
+		const spun = running
+			? dampedSpring(Math.max(0, elapsed - SPIN.start), SPIN)
+			: 1
 		medallion.spin.rotation.set(0, 2 * Math.PI * spun, 0)
-		return shrunk < 1
+		return running
 	}
 }
 
-function introScatter(
+function scatterAboveAndBeside(
 	{ rests, count, radius }: Medallion,
-	viewport: ViewSize,
-	start: Placement,
+	diameter: number,
 	randoms: SeededRandom[],
 ): Scatter {
-	const eye = eyeDistance(viewport)
-	const screenToArt = (2 * radius) / start.diameter
+	const pageToArt = (2 * radius) / diameter
 	const offsets = new Float32Array(count * 3)
 	const tumbles = new Float32Array(count * 3)
 	const { outInCoins, strayRadians, depthInEyes } = SPREAD
@@ -87,31 +75,18 @@ function introScatter(
 		const angle =
 			Math.atan2(rests[at + 1], rests[at]) +
 			random(-strayRadians, strayRadians)
-		const out = random(outInCoins.least, outInCoins.most) * start.diameter
-		const depth = random(depthInEyes.least, depthInEyes.most) * eye
-		const outOnPage = (out * (eye - depth)) / eye
+		const nearness = random(depthInEyes.least, depthInEyes.most)
+		const out =
+			random(outInCoins.least, outInCoins.most) * diameter * (1 - nearness)
 		offsets.set(
 			[
-				Math.cos(angle) * outOnPage * screenToArt - rests[at],
-				Math.sin(angle) * outOnPage * screenToArt - rests[at + 1],
-				depth * screenToArt - rests[at + 2],
+				Math.cos(angle) * out * pageToArt - rests[at],
+				Math.abs(Math.sin(angle)) * out * pageToArt - rests[at + 1],
+				nearness * EYE_DISTANCE_PX * pageToArt - rests[at + 2],
 			],
 			at,
 		)
 		tumbles.set([0, 0, 0].map(() => random(-1, 1) * Math.PI), at)
 	}
 	return { offsets, tumbles }
-}
-
-function blendPlacement(
-	from: Placement,
-	to: Placement,
-	amount: number,
-): Placement {
-	const lerp = (a: number, b: number) => a + (b - a) * amount
-	return {
-		x: lerp(from.x, to.x),
-		y: lerp(from.y, to.y),
-		diameter: lerp(from.diameter, to.diameter),
-	}
 }

@@ -1,8 +1,8 @@
 import type {
 	Medallion,
+	Placement,
 	Scatter,
 } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
-import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { Motion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/Motion'
 import { dampedSpring } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/dampedSpring'
 import { EASE } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/timing/ease'
@@ -23,7 +23,7 @@ const SECONDS = 2.5
 
 export function burstMotion(
 	medallion: Medallion,
-	layout: EmblemLayout,
+	slot: () => Placement,
 ): Motion {
 	const scatter = burstScatter(medallion)
 	const { first, last, duration } = HOMECOMING_SECONDS
@@ -33,7 +33,7 @@ export function burstMotion(
 	const swirlSeconds = last + duration
 
 	return (elapsed) => {
-		medallion.place(layout.slot())
+		medallion.place(slot())
 		const out = EASE.outCubic(progressThrough(elapsed, 0, BURST_SECONDS))
 		const homeProgress = (voxel: number) =>
 			EASE.outCubic(progressThrough(elapsed, homeStarts[voxel], duration))

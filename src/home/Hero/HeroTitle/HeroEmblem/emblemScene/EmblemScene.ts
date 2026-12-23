@@ -1,15 +1,17 @@
 import type { Scene } from 'three'
-import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { PageRenderer } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/camera/PageRenderer'
 import { Blinking } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/gaze/Blinking'
 import { Gaze } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/gaze/Gaze'
 import { PointerGust } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/gust/PointerGust'
-import type { Medallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
+import type {
+	Medallion,
+	Placement,
+} from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 import type { Motion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/Motion'
 import { MotionPlayer } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/MotionPlayer'
 import { burstMotion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/burstMotion'
+import { entranceMotion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/entranceMotion'
 import { flipMotion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/flipMotion'
-import { introMotion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/motions/introMotion'
 import { randomBetween } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/random/randomBetween'
 import type { Christmas } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/christmas/Christmas'
 import type { Studio } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/studio/lightStudio'
@@ -21,7 +23,7 @@ export type EmblemBuild = {
 	medallion: Medallion
 	studio: Studio
 	seasonDecor: Christmas | undefined
-	layout: EmblemLayout
+	slot: () => Placement
 }
 
 const SECONDS_BETWEEN_IDLE_FLIPS = { least: 7, most: 13 }
@@ -33,7 +35,7 @@ export class EmblemScene {
 	private readonly medallion: Medallion
 	private readonly studio: Studio
 	private readonly seasonDecor: Christmas | undefined
-	private readonly layout: EmblemLayout
+	private readonly slot: () => Placement
 	private readonly gaze: Gaze
 	private readonly blinking: Blinking
 	private readonly loop: FrameLoop
@@ -54,7 +56,7 @@ export class EmblemScene {
 		this.medallion = build.medallion
 		this.studio = build.studio
 		this.seasonDecor = build.seasonDecor
-		this.layout = build.layout
+		this.slot = build.slot
 		this.gaze = new Gaze(build.medallion)
 		this.blinking = new Blinking(build.medallion)
 		this.loop = new FrameLoop(build.view.renderer.domElement, (seconds) =>
@@ -66,34 +68,26 @@ export class EmblemScene {
 		this.resizing.observe(build.view.renderer.domElement)
 	}
 
-	playIntro(onShrinking: () => void) {
-		return this.play(this.prepareIntro(onShrinking)).then(() => this.goLive())
-	}
-
-	renderRestingPoster() {
-		this.medallion.placeAtRest(this.layout.slot())
-		return this.renderPoster()
-	}
-
-	renderIntroPoster() {
-		this.motions.play(this.prepareIntro(() => undefined))
-		return this.renderPoster()
-	}
-
-	goLive() {
+	async playEntrance() {
+		this.seasonDecor?.startSnow()
+		await this.play(entranceMotion(this.medallion, this.slot))
 		this.live = true
 		this.seasonDecor?.settleSnow()
 		this.scheduleFlip()
-		this.loop.start()
+	}
+
+	drawStill() {
+		this.medallion.placeAtRest(this.slot())
+		this.redraw()
 	}
 
 	burst() {
-		return this.playIfIdle(() => burstMotion(this.medallion, this.layout))
+		return this.playIfIdle(() => burstMotion(this.medallion, this.slot))
 	}
 
 	cheer() {
 		void this.playIfIdle(() =>
-			flipMotion(this.medallion, this.layout, 'happy'),
+			flipMotion(this.medallion, this.slot, 'happy'),
 		)
 	}
 
@@ -112,25 +106,14 @@ export class EmblemScene {
 		this.view.dispose()
 	}
 
-	private prepareIntro(onShrinking: () => void) {
-		this.seasonDecor?.startSnow()
-		return introMotion(this.medallion, this.layout, onShrinking)
-	}
-
 	private redraw() {
 		this.studio.follow(this.medallion)
-		this.view.render(this.scene, this.medallion, this.layout.viewport())
-	}
-
-	private renderPoster() {
-		this.studio.follow(this.medallion)
-		const viewport = this.layout.viewport()
-		return this.view.renderToPng(this.scene, this.medallion, viewport)
+		this.view.render(this.scene, this.medallion)
 	}
 
 	private renderFrame(seconds: number) {
 		if (this.live) this.updateLive(seconds)
-		if (!this.motions.step(seconds)) this.medallion.placeAtRest(this.layout.slot())
+		if (!this.motions.step(seconds)) this.medallion.placeAtRest(this.slot())
 		this.seasonDecor?.step(seconds)
 		this.redraw()
 	}
@@ -143,7 +126,7 @@ export class EmblemScene {
 		this.secondsToFlip -= seconds
 		const idle = !this.motions.playing && !this.gaze.isFixed
 		if (!idle || this.secondsToFlip > 0) return
-		const flip = flipMotion(this.medallion, this.layout, 'idle')
+		const flip = flipMotion(this.medallion, this.slot, 'idle')
 		void this.play(flip).then(() => this.scheduleFlip())
 	}
 

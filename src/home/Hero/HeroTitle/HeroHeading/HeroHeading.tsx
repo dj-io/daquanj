@@ -1,9 +1,8 @@
 'use client'
 
-import { RiseIn } from '@/ui/motion/RiseIn'
 import { SwapStack } from '@/ui/motion/SwapStack'
+import { Box } from '@/ui/primitives/Box'
 import { SerifDisplay } from '@/ui/typography/SerifDisplay'
-import { INTRO_FADE } from '@/site/intro/introFade'
 import { PROJECTS, type Project } from '@/home/ProjectRow/projects'
 import { HERO_COPY } from '@/home/Hero/HeroTitle/HeroHeading/heroCopy'
 import { LinkedCopy } from '@/home/Hero/HeroTitle/HeroHeading/LinkedCopy'
@@ -11,7 +10,6 @@ import { HeroStatement } from '@/home/Hero/HeroTitle/HeroHeading/HeroStatement'
 import { HeroEmail } from '@/home/Hero/HeroTitle/HeroHeading/HeroEmail/HeroEmail'
 
 type HeroHeadingProps = {
-	visible: boolean
 	project?: Project
 	showingEmail: boolean
 }
@@ -32,22 +30,16 @@ const STATEMENTS = [
 ]
 
 export function HeroHeading({
-	visible,
 	project,
 	showingEmail,
 }: HeroHeadingProps) {
 	const active = showingEmail ? EMAIL : (project?.name ?? SELF)
 
 	return (
-		<RiseIn
-			shown={visible}
-			durationSeconds={INTRO_FADE.durationSeconds}
-			delaySeconds={0.15}
-			className='w-full'
-		>
+		<Box className='w-full'>
 			<SerifDisplay>
 				<SwapStack active={active} items={STATEMENTS} />
 			</SerifDisplay>
-		</RiseIn>
+		</Box>
 	)
 }
