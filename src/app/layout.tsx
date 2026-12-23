@@ -7,7 +7,6 @@ import { PageBody } from '@/ui/layout/PageBody'
 import { SiteBody } from '@/ui/layout/SiteBody'
 import { FullHeightColumn } from '@/ui/primitives/FullHeightColumn'
 import { Header } from '@/site/Header/Header'
-import { IntroProvider } from '@/site/intro/IntroProvider'
 import { SITE_URL } from '@/site/siteUrl'
 
 const crimsonText = Crimson_Text({
@@ -93,10 +92,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 					disableTransitionOnChange
 				>
 					<FullHeightColumn>
-						<IntroProvider>
-							<Header />
-							<PageBody>{children}</PageBody>
-						</IntroProvider>
+						<Header />
+						<PageBody>{children}</PageBody>
 					</FullHeightColumn>
 				</ThemeProvider>
 			</SiteBody>

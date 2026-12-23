@@ -1,16 +1,18 @@
 import { Scene } from 'three'
 import { EmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemScene'
-import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import { PageRenderer } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/camera/PageRenderer'
 import { Cap } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/headwear/cap/Cap'
-import { Medallion } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
+import {
+	Medallion,
+	type Placement,
+} from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 import { Christmas } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/christmas/Christmas'
 import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
 import { lightStudio } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/studio/lightStudio'
 
 export async function createEmblemScene(
 	canvas: HTMLCanvasElement,
-	layout: EmblemLayout,
+	slot: () => Placement,
 	season?: Season,
 ): Promise<EmblemScene> {
 	const view = new PageRenderer(canvas)
@@ -24,7 +26,7 @@ export async function createEmblemScene(
 	const seasonDecor =
 		season === 'christmas' ? new Christmas(scene, medallion) : undefined
 	medallion.addLayer(seasonDecor?.hat ?? new Cap())
-	medallion.placeAtRest(layout.slot())
+	medallion.placeAtRest(slot())
 	await view.compile(scene)
 	return new EmblemScene({
 		view,
@@ -32,7 +34,7 @@ export async function createEmblemScene(
 		medallion,
 		studio,
 		seasonDecor,
-		layout,
+		slot,
 	})
 }
 

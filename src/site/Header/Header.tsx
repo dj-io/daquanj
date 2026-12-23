@@ -2,20 +2,17 @@
 
 import { motion } from 'motion/react'
 import { usePathname } from 'next/navigation'
-import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
 import { Stack } from '@/ui/primitives/Stack'
-import { INTRO_FADE } from '@/site/intro/introFade'
-import { useIntroOver } from '@/site/intro/useIntroOver'
 import { WRITING_PATH } from '@/site/writingPath'
 import { LetsTalk } from '@/site/Header/LetsTalk/LetsTalk'
 import { Theme } from '@/site/Header/Theme/Theme'
 import { useEffect, useState } from 'react'
 
 const CONTENT_START_ID = 'blog-content-start'
-const WAITING = { opacity: 0, y: 0 }
 const SHOWN = { opacity: 1, y: 0 }
 const SLID_AWAY = { opacity: 0, y: '-120%' }
 const SLIDE_SECONDS = 0.3
+const RETURN_SECONDS = 0.45
 
 function useScrolledPastSentinel(
 	sentinelId: string,
@@ -46,20 +43,18 @@ function useScrolledPastSentinel(
 
 export function Header() {
 	const pathname = usePathname()
-	const reduceMotion = usePrefersReducedMotion()
 	const onWriting = pathname.startsWith(WRITING_PATH)
 	const hidden = useScrolledPastSentinel(CONTENT_START_ID, onWriting, pathname)
-	const shown = useIntroOver() && !hidden
 
 	return (
 		<motion.nav
-			initial={reduceMotion ? false : WAITING}
-			animate={hidden ? SLID_AWAY : shown ? SHOWN : WAITING}
+			initial={false}
+			animate={hidden ? SLID_AWAY : SHOWN}
 			transition={{
-				duration: hidden ? SLIDE_SECONDS : INTRO_FADE.durationSeconds,
+				duration: hidden ? SLIDE_SECONDS : RETURN_SECONDS,
 				ease: 'easeOut',
 			}}
-			inert={!shown}
+			inert={hidden}
 			className='fixed left-4 top-2 z-50'
 		>
 			<Stack align='center'>

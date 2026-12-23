@@ -1,44 +1,20 @@
 import Image from 'next/image'
-import type { ComponentProps, SyntheticEvent } from 'react'
+import type { ComponentProps } from 'react'
 import { cn } from '@/ui/cn'
 import { Box } from '@/ui/primitives/Box'
 
-type ScenePosterProps = Omit<
-	ComponentProps<typeof Image>,
-	'fill' | 'onLoad' | 'onError'
-> & {
+type ScenePosterProps = Omit<ComponentProps<typeof Image>, 'fill'> & {
 	bleed: number
-	shown?: boolean
-	onShown?: () => void
+	shown: boolean
 }
 
-function onceDecoded(onShown: () => void) {
-	return (event: SyntheticEvent<HTMLImageElement>) =>
-		void event.currentTarget
-			.decode()
-			.catch(() => undefined)
-			.then(() => requestAnimationFrame(onShown))
-}
-
-export function ScenePoster({
-	bleed,
-	shown = true,
-	onShown,
-	alt,
-	...image
-}: ScenePosterProps) {
+export function ScenePoster({ bleed, shown, alt, ...image }: ScenePosterProps) {
 	return (
 		<Box
 			className={cn('pointer-events-none absolute', !shown && 'invisible')}
 			style={{ inset: `${50 - 50 * bleed}%` }}
 		>
-			<Image
-				alt={alt}
-				fill
-				onLoad={onShown && onceDecoded(onShown)}
-				onError={onShown}
-				{...image}
-			/>
+			<Image alt={alt} fill {...image} />
 		</Box>
 	)
 }

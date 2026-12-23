@@ -4,11 +4,9 @@ import { useEffect, useState } from 'react'
 import { SceneCanvas } from '@/ui/media/SceneCanvas'
 import { Box } from '@/ui/primitives/Box'
 import { createEmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/createEmblemScene'
-import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { Placement } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
 import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
 import { EMBLEM_SLOT } from '@/home/Hero/HeroTitle/HeroEmblem/emblemSlot'
-import { INTRO_STAGE } from '@/home/Hero/HeroTitle/HeroEmblem/introStage'
 import { pageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
 
 export type PosterFrame = {
@@ -17,11 +15,9 @@ export type PosterFrame = {
 	size: number
 }
 
-type SeasonPosters = { intro: PosterFrame; resting: PosterFrame }
-
 declare global {
 	interface Window {
-		emblemPosters?: Record<string, SeasonPosters>
+		emblemPosters?: Record<string, PosterFrame>
 	}
 }
 
@@ -56,34 +52,23 @@ async function captureSeason(
 	canvas: HTMLCanvasElement,
 	slotBox: HTMLElement,
 	season: Season | undefined,
-): Promise<SeasonPosters> {
-	const viewport = { width: window.innerWidth, height: window.innerHeight }
-	const center = {
-		x: window.scrollX + viewport.width / 2,
-		y: window.scrollY + viewport.height / 2,
+): Promise<PosterFrame> {
+	const slot = {
+		x: window.scrollX + window.innerWidth / 2,
+		y: window.scrollY + window.innerHeight / 2,
+		diameter: pageBox(slotBox).width,
 	}
-	const stage = { ...center, diameter: INTRO_STAGE.diameter(viewport) }
-	const slot = { ...center, diameter: pageBox(slotBox).width }
-	const layout: EmblemLayout = {
-		viewport: () => viewport,
-		introStart: () => stage,
-		slot: () => slot,
-	}
-	const scene = await createEmblemScene(canvas, layout, season)
-	const resting = scene.renderRestingPoster()
-	const intro = scene.renderIntroPoster()
+	const scene = await createEmblemScene(canvas, () => slot, season)
+	const png = scene.renderPoster()
 	scene.dispose()
-	return {
-		resting: framePoster(canvas, resting, slot, EMBLEM_SLOT.posterBleed),
-		intro: framePoster(canvas, intro, stage, INTRO_STAGE.posterBleed),
-	}
+	return framePoster(canvas, png, slot, EMBLEM_SLOT.posterBleed)
 }
 
 async function capturePosters(
 	canvas: HTMLCanvasElement,
 	slotBox: HTMLElement,
 ) {
-	const posters: Record<string, SeasonPosters> = {}
+	const posters: Record<string, PosterFrame> = {}
 	for (const [name, season] of Object.entries(DRESSES)) {
 		posters[name] = await captureSeason(canvas, slotBox, season)
 	}

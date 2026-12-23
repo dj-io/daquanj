@@ -1,10 +1,8 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Stage } from '@/ui/layout/Stage'
 import { Stack } from '@/ui/primitives/Stack'
-import { usePrefersReducedMotion } from '@/ui/motion/usePrefersReducedMotion'
-import { useIntro } from '@/site/intro/useIntro'
 import { heroHash } from '@/home/Hero/heroHash'
 import { useHeroHash } from '@/home/Hero/useHeroHash'
 import { HERO_EMAIL_COPY } from '@/home/Hero/HeroTitle/HeroHeading/HeroEmail/heroEmailCopy'
@@ -17,37 +15,20 @@ type HeroProps = {
 	season?: Season
 }
 
-function useIntroSequence() {
-	const reduceMotion = usePrefersReducedMotion()
-	const { isIntroComplete, completeIntro } = useIntro()
-	const [settling, setSettling] = useState(false)
-	const settle = useCallback(() => setSettling(true), [])
-
-	useEffect(() => {
-		if (reduceMotion) completeIntro()
-	}, [completeIntro, reduceMotion])
-
-	return { settled: settling || reduceMotion || isIntroComplete, settle }
-}
-
 export function Hero({ season }: HeroProps) {
-	const { isIntroComplete } = useIntro()
-	const { settled, settle } = useIntroSequence()
 	const [picked, setPicked] = useState<ProjectPick>()
 	const showingEmail = useHeroHash() === HERO_EMAIL_COPY.slug
 
 	return (
-		<Stage clip={isIntroComplete}>
+		<Stage>
 			<Stack align='center' justify='center' textAlign='center'>
 				<HeroTitle
-					introComplete={settled}
 					season={season}
-					onSettling={settle}
 					picked={picked}
 					showingEmail={showingEmail}
 					onUnpick={heroHash.clear}
 				/>
-				<ProjectRow introComplete={settled} onPick={setPicked} />
+				<ProjectRow onPick={setPicked} />
 			</Stack>
 		</Stage>
 	)
