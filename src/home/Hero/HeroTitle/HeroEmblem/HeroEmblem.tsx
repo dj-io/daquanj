@@ -1,7 +1,6 @@
 'use client'
 
 import {
-	useCallback,
 	useEffect,
 	useEffectEvent,
 	useRef,
@@ -12,11 +11,14 @@ import { SceneCanvas } from '@/ui/media/SceneCanvas'
 import { Box } from '@/ui/primitives/Box'
 import { letsTalkInterest } from '@/site/Header/LetsTalk/letsTalkInterest'
 import { useIntro } from '@/site/intro/useIntro'
-import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
+import type {
+	EmblemLayout,
+	ViewSize,
+} from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
 import type { EmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemScene'
 import { createEmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/createEmblemScene'
 import type { Placement } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
-import { INTRO_STAGE } from '@/home/Hero/HeroTitle/HeroEmblem/introStage'
+import { introDiameter } from '@/home/Hero/HeroTitle/HeroEmblem/introDiameter'
 import { pageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
 import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
 
@@ -31,9 +33,30 @@ type HeroEmblemProps = {
 
 const EMBLEM_LABEL = 'DaquanJ'
 
+function viewSize(): ViewSize {
+	return { width: window.innerWidth, height: window.innerHeight }
+}
+
+function introPlacement(): Placement {
+	const viewport = viewSize()
+	return {
+		x: window.scrollX + viewport.width / 2,
+		y: window.scrollY + viewport.height / 2,
+		diameter: introDiameter(viewport),
+	}
+}
+
 function placementOf(element: HTMLElement): Placement {
 	const { left, top, width, height } = pageBox(element)
 	return { x: left + width / 2, y: top + height / 2, diameter: width }
+}
+
+function emblemLayout(slot: HTMLElement): EmblemLayout {
+	return {
+		viewport: viewSize,
+		introStart: introPlacement,
+		slot: () => placementOf(slot),
+	}
 }
 
 function centerOf(element: HTMLElement) {
@@ -62,28 +85,24 @@ function useEmblemScene(
 	})
 
 	useEffect(() => {
-		const element = slot.current
-		if (!canvas.current || !element) return
-		let mounted = true
+		if (!canvas.current || !slot.current) return
+		const teardown = new AbortController()
+		const { signal } = teardown
 		let built: EmblemScene | undefined
-		const layout: EmblemLayout = {
-			viewport: () => ({
-				width: window.innerWidth,
-				height: window.innerHeight,
-			}),
-			introStart: INTRO_STAGE.placement,
-			slot: () => placementOf(element),
-		}
-		createEmblemScene(canvas.current, layout, season)
+		const layout = emblemLayout(slot.current)
+		createEmblemScene(canvas.current, layout, season, signal)
 			.then((loaded) => {
-				if (!mounted) return loaded.dispose()
+				if (signal.aborted) return loaded.dispose()
 				built = loaded
 				onLoad(loaded)
 			})
-			.catch(() => mounted && onFail())
+			.catch(() => {
+				if (!signal.aborted) onFail()
+			})
 		return () => {
-			mounted = false
+			teardown.abort()
 			built?.dispose()
+			setScene(undefined)
 		}
 	}, [canvas, slot, season, reduceMotion])
 
@@ -107,12 +126,12 @@ export function HeroEmblem(props: HeroEmblemProps) {
 		return letsTalkInterest.subscribe(() => scene.cheer())
 	}, [scene])
 
-	const burst = useCallback(() => {
+	function burst() {
 		const landing = scene?.burst()
 		if (!landing) return
 		setFlying(true)
 		void landing.then(() => setFlying(false))
-	}, [scene])
+	}
 
 	return (
 		<Box

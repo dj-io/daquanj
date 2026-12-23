@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useLayoutEffect, useRef, type Ref } from 'react'
+import { useLayoutEffect, type RefObject } from 'react'
 import { cn } from '@/ui/cn'
 
 const ANCHORED = 'pointer-events-none absolute top-1/2 left-1/2 z-50'
@@ -13,7 +13,7 @@ const REACHES = {
 }
 
 type SceneCanvasProps = {
-	ref: Ref<HTMLCanvasElement>
+	ref: RefObject<HTMLCanvasElement | null>
 	label: string
 	reach: keyof typeof REACHES
 }
@@ -35,18 +35,8 @@ function clearViewportFit(canvas: HTMLCanvasElement) {
 }
 
 export function SceneCanvas({ ref, label, reach }: SceneCanvasProps) {
-	const canvas = useRef<HTMLCanvasElement>(null)
-	const attach = useCallback(
-		(node: HTMLCanvasElement | null) => {
-			canvas.current = node
-			if (typeof ref === 'function') ref(node)
-			else if (ref) ref.current = node
-		},
-		[ref],
-	)
-
 	useLayoutEffect(() => {
-		const node = canvas.current
+		const node = ref.current
 		if (!node || reach !== 'viewport') return
 		const fit = () => fitViewport(node)
 		fit()
@@ -55,11 +45,11 @@ export function SceneCanvas({ ref, label, reach }: SceneCanvasProps) {
 			window.removeEventListener('resize', fit)
 			clearViewportFit(node)
 		}
-	}, [reach])
+	}, [ref, reach])
 
 	return (
 		<canvas
-			ref={attach}
+			ref={ref}
 			role='img'
 			aria-label={label}
 			className={cn(ANCHORED, REACHES[reach])}

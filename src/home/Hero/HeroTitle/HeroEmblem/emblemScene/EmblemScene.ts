@@ -116,7 +116,8 @@ export class EmblemScene {
 
 	private renderFrame(seconds: number) {
 		if (this.live) this.updateLive(seconds)
-		if (!this.motions.step(seconds)) this.medallion.placeAtRest(this.layout.slot())
+		const moving = this.motions.step(seconds)
+		if (!moving) this.medallion.placeAtRest(this.layout.slot())
 		this.seasonDecor?.step(seconds)
 		this.redraw()
 	}
