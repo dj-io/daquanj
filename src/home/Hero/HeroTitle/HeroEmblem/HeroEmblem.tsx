@@ -6,17 +6,13 @@ import {
 	useEffectEvent,
 	useRef,
 	useState,
-	type RefObject,
 } from 'react'
 import { SceneCanvas } from '@/ui/media/SceneCanvas'
 import { Box } from '@/ui/primitives/Box'
 import { letsTalkInterest } from '@/site/Header/LetsTalk/letsTalkInterest'
 import { useIntro } from '@/site/intro/useIntro'
-import type { EmblemLayout } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemLayout'
-import type { EmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/EmblemScene'
-import { createEmblemScene } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/createEmblemScene'
+import { EmblemRunner } from '@/home/Hero/HeroTitle/HeroEmblem/EmblemRunner'
 import type { Placement } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/medallion/Medallion'
-import { INTRO_STAGE } from '@/home/Hero/HeroTitle/HeroEmblem/introStage'
 import { pageBox } from '@/home/Hero/HeroTitle/HeroEmblem/pageBox'
 import type { Season } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/season/currentSeason'
 
@@ -41,91 +37,69 @@ function centerOf(element: HTMLElement) {
 	return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
 }
 
-function useEmblemScene(
-	canvas: RefObject<HTMLCanvasElement | null>,
-	slot: RefObject<HTMLElement | null>,
-	{ reduceMotion, season, onSettling, onSettled }: HeroEmblemProps,
-) {
+function useEmblem({
+	reduceMotion,
+	season,
+	onSettling,
+	onSettled,
+	gazeTarget,
+}: HeroEmblemProps) {
 	const { isIntroComplete } = useIntro()
-	const [scene, setScene] = useState<EmblemScene>()
-
-	const onLoad = useEffectEvent((loaded: EmblemScene) => {
-		setScene(loaded)
-		if (reduceMotion) return loaded.drawStill()
-		if (isIntroComplete) return loaded.goLive()
-		void loaded.playIntro(onSettling).then(onSettled)
-	})
-
-	const onFail = useEffectEvent(() => {
-		onSettling()
-		onSettled()
-	})
+	const slot = useRef<HTMLDivElement>(null)
+	const canvas = useRef<HTMLCanvasElement>(null)
+	const runner = useRef<EmblemRunner>(undefined)
+	const [flying, setFlying] = useState(false)
+	const isIntroOver = useEffectEvent(() => isIntroComplete)
+	const showCopy = useEffectEvent(onSettling)
+	const finishIntro = useEffectEvent(onSettled)
 
 	useEffect(() => {
 		const element = slot.current
 		if (!canvas.current || !element) return
-		let mounted = true
-		let built: EmblemScene | undefined
-		const layout: EmblemLayout = {
-			viewport: () => ({
-				width: window.innerWidth,
-				height: window.innerHeight,
-			}),
-			introStart: INTRO_STAGE.placement,
+		const running = new EmblemRunner(canvas.current, {
 			slot: () => placementOf(element),
-		}
-		createEmblemScene(canvas.current, layout, season)
-			.then((loaded) => {
-				if (!mounted) return loaded.dispose()
-				built = loaded
-				onLoad(loaded)
-			})
-			.catch(() => mounted && onFail())
-		return () => {
-			mounted = false
-			built?.dispose()
-		}
-	}, [canvas, slot, season, reduceMotion])
-
-	return scene
-}
-
-export function HeroEmblem(props: HeroEmblemProps) {
-	const { gazeTarget, onPress } = props
-	const slot = useRef<HTMLDivElement>(null)
-	const canvas = useRef<HTMLCanvasElement>(null)
-	const { isIntroComplete } = useIntro()
-	const scene = useEmblemScene(canvas, slot, props)
-	const [flying, setFlying] = useState(false)
+			season,
+			still: reduceMotion,
+			isIntroOver: () => isIntroOver(),
+			onShrinking: () => showCopy(),
+			onSettled: () => finishIntro(),
+		})
+		runner.current = running
+		return () => running.dispose()
+	}, [season, reduceMotion])
 
 	useEffect(() => {
-		scene?.holdGazeOn(gazeTarget && (() => centerOf(gazeTarget)))
-	}, [scene, gazeTarget])
+		runner.current?.holdGazeOn(gazeTarget && (() => centerOf(gazeTarget)))
+	}, [gazeTarget, season, reduceMotion])
 
-	useEffect(() => {
-		if (!scene) return
-		return letsTalkInterest.subscribe(() => scene.cheer())
-	}, [scene])
+	useEffect(
+		() => letsTalkInterest.subscribe(() => runner.current?.cheer()),
+		[],
+	)
 
 	const burst = useCallback(() => {
-		const landing = scene?.burst()
+		const landing = runner.current?.burst()
 		if (!landing) return
 		setFlying(true)
 		void landing.then(() => setFlying(false))
-	}, [scene])
+	}, [])
+
+	const reach: 'around' | 'viewport' =
+		isIntroComplete && !flying ? 'around' : 'viewport'
+	return { slot, canvas, reach, burst }
+}
+
+export function HeroEmblem(props: HeroEmblemProps) {
+	const { slot, canvas, reach, burst } = useEmblem(props)
 
 	return (
 		<Box
 			ref={slot}
 			className='relative h-28 w-28'
 			onPointerEnter={burst}
-			onClick={onPress}
+			onClick={props.onPress}
 		>
-			<SceneCanvas
-				ref={canvas}
-				label={EMBLEM_LABEL}
-				reach={isIntroComplete && !flying ? 'around' : 'viewport'}
-			/>
+			<SceneCanvas ref={canvas} label={EMBLEM_LABEL} reach={reach} />
 		</Box>
 	)
 }
