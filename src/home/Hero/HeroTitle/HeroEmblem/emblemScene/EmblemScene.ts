@@ -67,17 +67,14 @@ export class EmblemScene {
 	}
 
 	playIntro(onShrinking: () => void) {
-		return this.play(this.prepareIntro(onShrinking)).then(() => this.goLive())
+		this.seasonDecor?.startSnow()
+		const intro = introMotion(this.medallion, this.layout, onShrinking)
+		return this.play(intro).then(() => this.goLive())
 	}
 
-	renderRestingPoster() {
+	drawStill() {
 		this.medallion.placeAtRest(this.layout.slot())
-		return this.renderPoster()
-	}
-
-	renderIntroPoster() {
-		this.motions.play(this.prepareIntro(() => undefined))
-		return this.renderPoster()
+		this.redraw()
 	}
 
 	goLive() {
@@ -112,20 +109,9 @@ export class EmblemScene {
 		this.view.dispose()
 	}
 
-	private prepareIntro(onShrinking: () => void) {
-		this.seasonDecor?.startSnow()
-		return introMotion(this.medallion, this.layout, onShrinking)
-	}
-
 	private redraw() {
 		this.studio.follow(this.medallion)
 		this.view.render(this.scene, this.medallion, this.layout.viewport())
-	}
-
-	private renderPoster() {
-		this.studio.follow(this.medallion)
-		const viewport = this.layout.viewport()
-		return this.view.renderToPng(this.scene, this.medallion, viewport)
 	}
 
 	private renderFrame(seconds: number) {
