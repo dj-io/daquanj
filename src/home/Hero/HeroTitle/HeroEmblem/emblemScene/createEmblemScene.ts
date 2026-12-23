@@ -11,8 +11,11 @@ import { lightStudio } from '@/home/Hero/HeroTitle/HeroEmblem/emblemScene/studio
 export async function createEmblemScene(
 	canvas: HTMLCanvasElement,
 	layout: EmblemLayout,
-	season?: Season,
+	season: Season | undefined,
+	signal: AbortSignal,
 ): Promise<EmblemScene> {
+	await yieldToBrowser()
+	signal.throwIfAborted()
 	const view = new PageRenderer(canvas)
 	const scene = new Scene()
 	await yieldToBrowser()

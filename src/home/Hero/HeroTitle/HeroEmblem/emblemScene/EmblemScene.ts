@@ -42,7 +42,7 @@ export class EmblemScene {
 	private readonly pointerGust = new PointerGust()
 	private live = false
 	private aliveness = 0
-	private nextFlipAt = 0
+	private secondsToFlip = 0
 	private readonly followPointer = (event: PointerEvent) => {
 		this.gaze.lookAt({ x: event.clientX, y: event.clientY })
 		this.seasonDecor?.applyWind(this.pointerGust.gustFrom(event))
@@ -57,10 +57,8 @@ export class EmblemScene {
 		this.layout = build.layout
 		this.gaze = new Gaze(build.medallion)
 		this.blinking = new Blinking(build.medallion)
-		this.loop = new FrameLoop(
-			build.view.renderer.domElement,
-			(now, seconds) => this.renderFrame(now, seconds),
-			() => this.scheduleFlip(),
+		this.loop = new FrameLoop(build.view.renderer.domElement, (seconds) =>
+			this.renderFrame(seconds),
 		)
 		window.addEventListener('pointermove', this.followPointer, {
 			passive: true,
@@ -69,17 +67,14 @@ export class EmblemScene {
 	}
 
 	playIntro(onShrinking: () => void) {
-		return this.play(this.prepareIntro(onShrinking)).then(() => this.goLive())
+		this.seasonDecor?.startSnow()
+		const intro = introMotion(this.medallion, this.layout, onShrinking)
+		return this.play(intro).then(() => this.goLive())
 	}
 
-	renderRestingPoster() {
+	drawStill() {
 		this.medallion.placeAtRest(this.layout.slot())
-		return this.renderPoster()
-	}
-
-	renderIntroPoster() {
-		this.motions.play(this.prepareIntro(() => undefined))
-		return this.renderPoster()
+		this.redraw()
 	}
 
 	goLive() {
@@ -114,36 +109,27 @@ export class EmblemScene {
 		this.view.dispose()
 	}
 
-	private prepareIntro(onShrinking: () => void) {
-		this.seasonDecor?.startSnow()
-		return introMotion(this.medallion, this.layout, onShrinking)
-	}
-
 	private redraw() {
 		this.studio.follow(this.medallion)
 		this.view.render(this.scene, this.medallion, this.layout.viewport())
 	}
 
-	private renderPoster() {
-		this.studio.follow(this.medallion)
-		const viewport = this.layout.viewport()
-		return this.view.renderToPng(this.scene, this.medallion, viewport)
-	}
-
-	private renderFrame(now: number, seconds: number) {
-		if (this.live) this.updateLive(now, seconds)
-		if (!this.motions.step(now)) this.medallion.placeAtRest(this.layout.slot())
+	private renderFrame(seconds: number) {
+		if (this.live) this.updateLive(seconds)
+		const moving = this.motions.step(seconds)
+		if (!moving) this.medallion.placeAtRest(this.layout.slot())
 		this.seasonDecor?.step(seconds)
 		this.redraw()
 	}
 
-	private updateLive(now: number, seconds: number) {
+	private updateLive(seconds: number) {
 		const waking = 1 - Math.exp(-WAKE_RATE_PER_SECOND * seconds)
 		this.aliveness += (1 - this.aliveness) * waking
 		this.gaze.step(seconds, this.centerOnScreen(), this.aliveness)
 		this.blinking.step(seconds)
+		this.secondsToFlip -= seconds
 		const idle = !this.motions.playing && !this.gaze.isFixed
-		if (!idle || now < this.nextFlipAt) return
+		if (!idle || this.secondsToFlip > 0) return
 		const flip = flipMotion(this.medallion, this.layout, 'idle')
 		void this.play(flip).then(() => this.scheduleFlip())
 	}
@@ -168,6 +154,6 @@ export class EmblemScene {
 
 	private scheduleFlip() {
 		const { least, most } = SECONDS_BETWEEN_IDLE_FLIPS
-		this.nextFlipAt = performance.now() + randomBetween(least, most) * 1000
+		this.secondsToFlip = randomBetween(least, most)
 	}
 }
