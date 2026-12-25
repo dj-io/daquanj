@@ -1,12 +1,15 @@
 import type { BlogAuthorId } from '@/writing/authors/blogAuthors'
 import type { BlogTopicSlug } from '@/writing/topics/blogTopics'
 
-export type EssayCover = { src: string; alt: string }
+export type EssayCover = { src: string; alt: string; inArticle?: false }
+
+export type EssayHeadings = 'plain' | 'numbered'
 
 export type WritingNavEssay = {
 	slug: string
 	date: `${number}-${number}-${number}`
 	cover?: EssayCover
+	headings?: EssayHeadings
 	authors?: BlogAuthorId[]
 	draft?: boolean
 }

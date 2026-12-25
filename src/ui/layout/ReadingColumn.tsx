@@ -3,7 +3,7 @@ import { Box } from '@/ui/primitives/Box'
 
 export function ReadingColumn({ children }: { children: ReactNode }) {
 	return (
-		<Box as='article' className='mx-auto w-full max-w-3xl pb-28'>
+		<Box as='article' className='mx-auto w-full max-w-3xl pb-20'>
 			{children}
 		</Box>
 	)

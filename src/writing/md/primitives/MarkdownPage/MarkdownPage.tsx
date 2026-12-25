@@ -15,8 +15,8 @@ export function MarkdownPage({ slug }: { slug: string }) {
 			<ArticleJsonLd entry={entry} />
 			<ReadingColumn>
 				<Article entry={entry} document={document} />
+				<ArticlePager older={older} newer={newer} />
 			</ReadingColumn>
-			<ArticlePager older={older} newer={newer} />
 		</>
 	)
 }

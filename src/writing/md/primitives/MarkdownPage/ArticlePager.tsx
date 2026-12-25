@@ -1,11 +1,13 @@
 'use client'
 
-import { FloatingBar } from '@/ui/FloatingBar/FloatingBar'
-import { FloatingBarAction } from '@/ui/FloatingBar/FloatingBarAction'
 import { useState } from 'react'
+import { PostPager } from '@/ui/PostPager/PostPager'
+import { PostPagerLink } from '@/ui/PostPager/PostPagerLink'
+import { PostPagerLinks } from '@/ui/PostPager/PostPagerLinks'
+import { PostPagerShare } from '@/ui/PostPager/PostPagerShare'
 import { ARTICLE_COPY } from '@/writing/md/primitives/MarkdownPage/articleCopy'
 
-type AdjacentEssay = { href: string }
+type AdjacentEssay = { href: string; title: string }
 
 type ArticlePagerProps = {
 	older?: AdjacentEssay
@@ -47,12 +49,30 @@ export function ArticlePager({ older, newer }: ArticlePagerProps) {
 	const { copied, share } = useShareLink()
 
 	return (
-		<FloatingBar label={PAGER.label}>
-			<FloatingBarAction href={older?.href}>{PAGER.older}</FloatingBarAction>
-			<FloatingBarAction onClick={share}>
+		<PostPager label={PAGER.label}>
+			<PostPagerShare onClick={share}>
 				{copied ? PAGER.copied : PAGER.share}
-			</FloatingBarAction>
-			<FloatingBarAction href={newer?.href}>{PAGER.newer}</FloatingBarAction>
-		</FloatingBar>
+			</PostPagerShare>
+			{(older || newer) && (
+				<PostPagerLinks>
+					{older && (
+						<PostPagerLink
+							href={older.href}
+							side='previous'
+							kicker={PAGER.older}
+							title={older.title}
+						/>
+					)}
+					{newer && (
+						<PostPagerLink
+							href={newer.href}
+							side='next'
+							kicker={PAGER.newer}
+							title={newer.title}
+						/>
+					)}
+				</PostPagerLinks>
+			)}
+		</PostPager>
 	)
 }
