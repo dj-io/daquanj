@@ -9,7 +9,11 @@ request.
 1. List it in `src/writing/catalog/writingNav.ts` under its topic, with its
    date. Add `draft: true` to keep it out of production builds, and
    `cover: { src, alt }` (an image in `public/images/writing/`) to show it on
-   its card, atop the essay and in link previews.
+   its card, atop the essay and in link previews. Add `inArticle: false` to
+   the cover to keep it to the card and link previews. Add
+   `headings: 'numbered'` to number its `##` sections, on the page and in the
+   "On this page" rail. End a heading with Pandoc's `{-}` to leave it
+   unnumbered, as for a conclusion: `## How the best start {-}`.
 2. Write `src/writing/<Topic>/<Essay>/<essay>.md`. For `my-essay` under Notes
    that's `Notes/MyEssay/myEssay.md`.
 3. Add `MyEssay.tsx` beside it: `<MarkdownPage slug='my-essay' />`.
@@ -19,8 +23,8 @@ request.
 
 - `# Title` first, then one paragraph: the lead, which is also the description
   on cards, feeds and search results.
-- `##` and `###` sections. An essay with no `##` is navigated by its pull
-  quotes instead.
+- `##` and `###` sections, the `##` ones listed in the "On this page" rail.
+  An essay with no `##` is navigated by its pull quotes instead.
 - Paragraphs, lists (one level), tables, code fences and `---` rules.
 - `> A quote` is a pull quote; `> [!NOTE] …` is an aside.
 

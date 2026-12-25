@@ -1,3 +1,4 @@
+import { Box } from '@/ui/primitives/Box'
 import type { EssayEntry } from '@/writing/catalog/writingCatalog'
 import type { EssayDocument } from '@/writing/md/parseEssayMarkdown'
 import { MarkdownBody } from '@/writing/md/primitives/MarkdownBody/MarkdownBody'
@@ -14,9 +15,13 @@ export function Article({ entry, document }: ArticleProps) {
 	return (
 		<>
 			<ArticleHeader entry={entry} lead={document.lead} />
-			{entry.cover ? <ArticleCover cover={entry.cover} /> : null}
-			<ArticleToc toc={document.toc} />
-			<MarkdownBody blocks={document.blocks} />
+			{entry.cover && entry.cover.inArticle !== false ? (
+				<ArticleCover cover={entry.cover} />
+			) : null}
+			<Box className='relative'>
+				<ArticleToc toc={document.toc} headings={entry.headings} />
+				<MarkdownBody blocks={document.blocks} headings={entry.headings} />
+			</Box>
 		</>
 	)
 }

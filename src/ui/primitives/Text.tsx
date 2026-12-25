@@ -61,6 +61,7 @@ type TextProps<E extends ElementType> = {
 	mono?: boolean
 	caps?: boolean
 	tight?: boolean
+	spaced?: boolean
 	truncate?: boolean
 	tabular?: boolean
 	nowrap?: boolean
@@ -78,6 +79,7 @@ export function Text<E extends ElementType = 'span'>({
 	mono = false,
 	caps = false,
 	tight = false,
+	spaced = false,
 	truncate = false,
 	tabular = false,
 	nowrap = false,
@@ -98,6 +100,7 @@ export function Text<E extends ElementType = 'span'>({
 				mono && 'font-mono tabular-nums',
 				caps && 'uppercase',
 				tight && 'tracking-tight',
+				spaced && 'tracking-[0.1em]',
 				truncate && 'truncate',
 				tabular && 'tabular-nums',
 				nowrap && 'whitespace-nowrap',

@@ -1,9 +1,17 @@
-import { lexer, type Token, type Tokens } from 'marked'
+import { Lexer, lexer, type Token, type Tokens } from 'marked'
 
-export type TocEntry = { id: string; text: string }
+export type TocEntry = { id: string; text: string; number?: number }
 
 export type EssayBlock =
-	| { kind: 'heading'; id: string; text: string; depth: 2 | 3; tokens: Token[] }
+	| {
+			kind: 'heading'
+			id: string
+			text: string
+			depth: 2 | 3
+			unnumbered: boolean
+			number?: number
+			tokens: Token[]
+	  }
 	| { kind: 'paragraph'; tokens: Token[] }
 	| { kind: 'list'; ordered: boolean; items: Token[][] }
 	| { kind: 'quote'; id: string; text: string; tokens: Token[] }
@@ -22,6 +30,7 @@ export type EssayDocument = {
 }
 
 const NOTE_ALERT = /^\[!NOTE\]\s*/
+const PANDOC_UNNUMBERED_MARK = /\s*\{-\}\s*$/
 const TOC_LABEL_LENGTH = 72
 
 export function parseEssayMarkdown(markdown: string): EssayDocument {
@@ -33,7 +42,7 @@ export function parseEssayMarkdown(markdown: string): EssayDocument {
 	if (lead?.type !== 'paragraph') {
 		throw new Error(`"${title.text}" needs a lead paragraph after its title.`)
 	}
-	const blocks = withUniqueIds(rest.map(toBlock))
+	const blocks = numberSections(withUniqueIds(rest.map(toBlock)))
 	return {
 		title: title.text,
 		lead: (lead as Tokens.Paragraph).tokens,
@@ -72,13 +81,16 @@ function heading(token: Tokens.Heading): EssayBlock {
 	if (token.depth !== 2 && token.depth !== 3) {
 		throw new Error(`Essay headings are ## or ###: ${token.raw.trim()}`)
 	}
-	const text = plainText(token.text)
+	const unnumbered = PANDOC_UNNUMBERED_MARK.test(token.text)
+	const markdown = token.text.replace(PANDOC_UNNUMBERED_MARK, '')
+	const text = plainText(markdown)
 	return {
 		kind: 'heading',
 		depth: token.depth,
 		id: slugify(text),
 		text,
-		tokens: token.tokens,
+		unnumbered,
+		tokens: unnumbered ? Lexer.lexInline(markdown) : token.tokens,
 	}
 }
 
@@ -159,6 +171,15 @@ function freeId(id: string, taken: ReadonlySet<string>) {
 	return `${id}-${suffix}`
 }
 
+function numberSections(blocks: EssayBlock[]): EssayBlock[] {
+	let sections = 0
+	return blocks.map((block) =>
+		block.kind === 'heading' && block.depth === 2 && !block.unnumbered
+			? { ...block, number: ++sections }
+			: block,
+	)
+}
+
 function tableOfContents(blocks: EssayBlock[]): TocEntry[] {
 	const sections = sectionEntries(blocks)
 	return sections.length > 0 ? sections : pullQuoteEntries(blocks)
@@ -167,7 +188,7 @@ function tableOfContents(blocks: EssayBlock[]): TocEntry[] {
 function sectionEntries(blocks: EssayBlock[]): TocEntry[] {
 	return blocks.flatMap((block) =>
 		block.kind === 'heading' && block.depth === 2
-			? [{ id: block.id, text: block.text }]
+			? [{ id: block.id, text: block.text, number: block.number }]
 			: [],
 	)
 }
