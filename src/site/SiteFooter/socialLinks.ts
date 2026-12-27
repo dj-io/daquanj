@@ -20,7 +20,7 @@ export const SOCIAL_LINKS: NavLink[] = [
 	},
 	{
 		name: 'X',
-		url: 'https://x.com/djdoesai',
-		handle: '@DJDOESAI',
+		url: 'https://x.com/djblds',
+		handle: '@DJBLDS',
 	},
 ]
